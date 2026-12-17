@@ -177,6 +177,37 @@ var _hudSyncN=0;var _hudSyncT=setInterval(function(){renderHUD();if(++_hudSyncN>
 var hudClose=document.getElementById('hudClose');if(hudClose)hudClose.addEventListener('click',function(){if(hud)hud.classList.remove('show');sstore('atlas-hud-off','1');});
 window.addEventListener('scroll',function(){if(window.scrollY>240)showHUD();},{passive:true});
 if(window.scrollY>240)showHUD();
+/* v8.4.1: HUD gets out of the way while scrolling down through content
+   (it covered stat cards on phones); it returns on scroll up / near top. */
+var _hudLastY=window.scrollY,_hudTick=false;
+window.addEventListener('scroll',function(){
+ if(_hudTick)return;_hudTick=true;
+ requestAnimationFrame(function(){
+  _hudTick=false;
+  if(!hud||!hud.classList.contains('show')){_hudLastY=window.scrollY;return;}
+  var y=window.scrollY;
+  if(y>560&&y>_hudLastY+6)hud.classList.add('hud-hide');
+  else if(y<_hudLastY-4||y<=560)hud.classList.remove('hud-hide');
+  _hudLastY=y;
+ });
+},{passive:true});
+/* v8.4.1.1 (auditor D2): hologram cluster gets out of the way while
+   scrolling down through content on phones — it shrinks/fades and the
+   chat pill compacts (html.holo-quiet / html.holo-compact, styled in
+   shiv.css); scrolling up or returning near the top restores it. Runs
+   independently of the HUD state so it works even with the HUD off. */
+var _holoLastY=window.scrollY,_holoTick=false;
+window.addEventListener('scroll',function(){
+ if(_holoTick)return;_holoTick=true;
+ requestAnimationFrame(function(){
+  _holoTick=false;
+  var y=window.scrollY,root=document.documentElement;
+  root.classList.toggle('holo-compact',y>560);
+  if(y>560&&y>_holoLastY+6)root.classList.add('holo-quiet');
+  else if(y<_holoLastY-4||y<=560)root.classList.remove('holo-quiet');
+  _holoLastY=y;
+ });
+},{passive:true});
 /* Markers + small-screen zone buttons */
 var markers=Array.prototype.slice.call(document.querySelectorAll('.marker'));
 function goZone(btn){award('First Click');btn.classList.add('pop','stamped');var zone=btn.getAttribute('data-zone');seeZone(zone);
@@ -302,10 +333,10 @@ var ring=document.getElementById('cursorRing');if(ring){ring.hidden=false;docume
   if(state.loading)return Promise.resolve(false);
   state.loading=true;state.error=null;setPill('loading');
   if(openOnLoad)window.__shivOpenOnLoad=true;
-  return loadStyle('shiv.css?v=16').catch(function(){return true;})
-   .then(function(){if(document.getElementById('hero-canvas'))return loadScript('hero.js?v=16',4000).catch(function(){return true;});return true;})
-   .then(function(){return loadScript('assets/shiv-app/shiv-engine.js?v=16',8000);})
-   .then(function(){return loadScript('shiv.js?v=16',8000);})
+  return loadStyle('shiv.css?v=18').catch(function(){return true;})
+   .then(function(){if(document.getElementById('hero-canvas'))return loadScript('hero.js?v=18',4000).catch(function(){return true;});return true;})
+   .then(function(){return loadScript('assets/shiv-app/shiv-engine.js?v=18',8000);})
+   .then(function(){return loadScript('shiv.js?v=18',8000);})
    .then(function(){state.loaded=true;state.loading=false;document.documentElement.classList.add('shiv-loaded');if(pill)pill.remove();return true;})
    .catch(function(e){state.loading=false;state.error=String(e&&e.message||e);setPill('paused');return false;});
  }

@@ -18,7 +18,7 @@ en:{
  'ui.greet':"Hi! I'm Suryansh — well, Shiv, my virtual self. Ask me anything about my work!",
  'ui.greetSub':"I can talk about my projects, skills and experience — or walk you around the Atlas. Type your question below.",
  'ui.note':"I'm Shiv — my virtual self, scripted from my verified CV facts. For anything else, talk to the real me on email.",
- 'ui.privacy':"Shiv answers in text with gestures for now — voice answers are coming soon. Shiv stores no audio.",
+ 'ui.privacy':"Shiv answers in text with gestures. Shiv stores no audio.",
  'ui.voiceOn':'Voice: On','ui.voiceOff':'Voice: Off','ui.modeText':'Chat mode','ui.musicOn':'Background music on','ui.musicOff':'Background music off','ui.music':'Music','ui.modeVoice':'Voice mode','ui.modeHint':'Type your question — Shiv answers in text with gestures.','ui.modeTextNote':'Chat mode: silent, typing only.','ui.voiceHint':'Voice mode is on — tap the mic to speak. Shiv answers in my own recorded voice; questions without a recording get a text answer.','ui.silentTip':'Tip: if you can\u2019t hear Shiv, check your device isn\u2019t on silent.','ui.voiceInputUnsupported':'Voice input isn\u2019t supported in this browser — type your question and Shiv will still answer out loud.','ui.voiceOutputUnsupported':'Spoken answers aren\u2019t available in this browser, so Shiv will reply in text.','ui.audioRetry':'Sound couldn\u2019t start in this browser. Tap retry to enable Shiv\u2019s voice.','ui.retry':'Retry sound','ui.musicTitle':'Background music','ui.mic':'Voice input','ui.listening':'Listening… speak now',
  'ui.micDenied':"I couldn't access the microphone — no problem, typing works just as well.",
  'ui.micUnsupported':"Voice input isn't supported in this browser — typing works just as well.",
@@ -27,7 +27,7 @@ en:{
  'ui.speaking':'Shiv is speaking…','ui.voiceAuto':'Shiv voice','ui.retryVoice':'Play my voice','ui.askShiv':'Ask Shiv →','ui.expand':'Expand chat','ui.pageTitle':'Shiv AI — the Virtual Suryansh','ui.pageSub':"I'm Shiv — Suryansh's virtual self. Ask me anything.",'ui.backAtlas':'← Back to the Atlas','ui.dragHint':'Drag Shiv anywhere — tap him to chat',
  'ui.hintMove':'Use \u2190 \u2192 or tap a zone to move Shiv. Click Shiv to chat.',
  'ui.hintSwipe':'Tap a zone to send Shiv there. Tap Shiv to chat.',
- 'ui.fallback':"I don't have that in my guidebook yet. Try one of these, or email the real me directly:",
+ 'ui.fallback':"That's outside what I can answer from Suryansh's profile. Ask me about his projects, skills, experience, education or availability — or reach the real Suryansh directly:",
  'ui.suggest':'Closest matches:',
  'chip.who':'Who are you?','chip.projects':'Show me projects','chip.hire':'Are you available to hire?','chip.cv':'Download CV','chip.contact':'Contact','chip.soc':"What's the SOC demo?",'chip.why':'Why hire you?','chip.tour':'Give me a tour',
  'act.openDemo':'Open demo','act.toggleTheme':'Switch theme','act.switchLang':'Switch to Japanese','act.github':'GitHub','act.cv':'Download CV','act.whatsapp':'WhatsApp','act.email':'Email','act.linkedin':'LinkedIn','act.goZone':'Take me there','act.certs':'See certificates','act.hire':'Hiring page',
@@ -133,7 +133,7 @@ en:{
  'a.strengths':"My strengths: I convert and keep customers happy (60%+ conversion, 100% CSAT), I build proof instead of promises (ten live demos), I communicate clearly under pressure (debate champion, support floor), and I learn fast across tech and business. My growth edge: I'm early-career — which means hungry, coachable and shipping weekly.",
  'a.badge':"Badge unlocked! Nice exploring.",
  'act.cvEn':'CV (English)','act.cvJa':'履歴書（日本語）','chip.runner':'Play the game',
- 'a.voiceHelp':"Voice is paused for now — type your question and I'll answer in text with gestures. My recorded voice will be back soon.",
+ 'a.voiceHelp':"Voice is paused — type your question and I'll answer in text with gestures.",
  "a.pitch60":"I'm Suryansh Thakur — a Delhi NCR technologist who builds proof. B.Tech in Cyber Security from LPU (2026), Tech Support Executive at Kochar Tech with 60%+ conversion and 100% CSAT, and a self-employed web developer. I've shipped ten live products you can click right now — AI tools, a CRM dashboard, a SOC triage console, even a 3D game. I can build the page, explain the page, and stay calm when it breaks. I'm looking for my next role in Noida, Gurgaon or Delhi, and I can join within 15 days.",
  "a.whyChange":"I'm proud of my Kochar Tech results — 60%+ conversion and 100% CSAT — but I want to grow toward building: front-end, AI automation and security work where my demos already point. Support taught me customers; now I want a role that uses both halves of me — the builder and the people person. That's the honest reason I'm looking.",
  "a.weakness":"Honestly? I'm early-career, so my production-scale depth is still growing — I haven't yet run systems serving millions. I close that gap the way I built this portfolio: small real projects, shipped weekly, with honest limits stated. My ten demos are my homework made public. I'm coachable, and I learn in the open.",
@@ -168,8 +168,8 @@ ja:{
  'ui.greet':'こんにちは！スーリヤンシュです——シヴ、私のバーチャルな分身です。私の仕事について何でも聞いてください！',
  'ui.greetSub':'プロジェクト、スキル、職務経験についてお答えできます。アトラスの案内もお任せください。下に入力してください。',
  'ui.note':"私はシヴ、私のバーチャルな分身で、確認済みのCV情報に基づいて作られています。その他のご質問はメールでどうぞ。",
- 'ui.privacy':"現在はテキストとジェスチャーでお答えします。音声での回答は準備中です。シヴは音声を保存しません。",
- 'ui.voiceOn':'音声：オン','ui.voiceOff':'音声：オフ','ui.modeText':'チャットモード','ui.musicOn':'BGM オン','ui.musicOff':'BGM オフ','ui.music':'音楽','ui.modeVoice':'音声モード','ui.modeHint':'質問を入力してください。シヴはテキストとジェスチャーで答えます。','ui.modeTextNote':'チャットモード：無音、入力のみです。','ui.voiceHint':'音声モードがオンです。マイクをタップして話してください。日本語では現在テキストでお答えします（日本語の音声は準備中です）。','ui.silentTip':'ヒント：シヴの声が聞こえない場合は、端末が消音になっていないか確認してください。','ui.voiceInputUnsupported':'このブラウザでは音声入力に対応していません。質問を入力してください。テキストでお答えします。','ui.voiceOutputUnsupported':'このブラウザでは音声での回答に対応していないため、シヴはテキストでお答えします。','ui.audioRetry':'このブラウザで音声を開始できませんでした。再試行をタップしてシヴの声を有効にしてください。','ui.retry':'音声を再試行','ui.musicTitle':'BGM','ui.mic':'音声入力','ui.listening':'聞き取り中…話してください',
+ 'ui.privacy':"テキストとジェスチャーでお答えします。シヴは音声を保存しません。",
+ 'ui.voiceOn':'音声：オン','ui.voiceOff':'音声：オフ','ui.modeText':'チャットモード','ui.musicOn':'BGM オン','ui.musicOff':'BGM オフ','ui.music':'音楽','ui.modeVoice':'音声モード','ui.modeHint':'質問を入力してください。シヴはテキストとジェスチャーで答えます。','ui.modeTextNote':'チャットモード：無音、入力のみです。','ui.voiceHint':'音声モードがオンです。マイクをタップして話してください。日本語ではテキストでお答えします。','ui.silentTip':'ヒント：シヴの声が聞こえない場合は、端末が消音になっていないか確認してください。','ui.voiceInputUnsupported':'このブラウザでは音声入力に対応していません。質問を入力してください。テキストでお答えします。','ui.voiceOutputUnsupported':'このブラウザでは音声での回答に対応していないため、シヴはテキストでお答えします。','ui.audioRetry':'このブラウザで音声を開始できませんでした。再試行をタップしてシヴの声を有効にしてください。','ui.retry':'音声を再試行','ui.musicTitle':'BGM','ui.mic':'音声入力','ui.listening':'聞き取り中…話してください',
  'ui.micDenied':'マイクにアクセスできませんでした。入力でのご質問でも問題ありません。',
  'ui.micUnsupported':'このブラウザでは音声入力に対応していません。入力でのご質問でも問題ありません。',
  'ui.micError':'うまく聞き取れませんでした。もう一度お試しいただくか、入力でご質問ください。',
@@ -177,7 +177,7 @@ ja:{
  'ui.speaking':'シヴが話しています…','ui.voiceAuto':'シヴの声','ui.retryVoice':'声を再生','ui.askShiv':'シヴに聞く →','ui.expand':'チャットを広げる','ui.pageTitle':'Shiv AI — バーチャル・スーリヤンシュ','ui.pageSub':'スーリヤンシュについて何でも聞いてください','ui.backAtlas':'← アトラスへ戻る','ui.dragHint':'シヴはドラッグで移動できます。タップで会話',
  'ui.hintMove':'\u2190 \u2192 キー、またはゾーンをタップしてシヴを移動できます。シヴをクリックすると会話できます。',
  'ui.hintSwipe':'ゾーンをタップするとシヴが移動します。シヴをタップすると会話できます。',
- 'ui.fallback':'その情報はガイドブックにありません。こちらをお試しいただくか、スーリヤンシュへ直接メールしてください：',
+ 'ui.fallback':'その質問はスーリヤンシュのプロフィールからはお答えできません。プロジェクト、スキル、職務経験、学歴、入社可能時期について聞いてください。または、スーリヤンシュ本人へ直接ご連絡ください：',
  'ui.suggest':'近い候補：',
  'chip.who':'スーリヤンシュとは？','chip.projects':'プロジェクトを見せて','chip.hire':'採用可能ですか？','chip.cv':'CVをダウンロード','chip.contact':'お問い合わせ','chip.soc':'SOCデモとは？','chip.why':'採用する理由は？','chip.tour':'案内して',
  'act.openDemo':'ライブデモ','act.toggleTheme':'テーマを切り替える','act.switchLang':'Switch to English','act.github':'GitHub','act.cv':'CVをダウンロード','act.whatsapp':'WhatsApp','act.email':'メール','act.linkedin':'LinkedIn','act.goZone':'そこへ行く','act.certs':'資格を見る','act.hire':'採用ページ',
@@ -283,7 +283,7 @@ ja:{
  'a.strengths':'私の強みです：顧客を獲得し満足させる力（コンバージョン率60%以上、CSAT 100%）。約束ではなく証拠を作る力（10のライブデモ）。プレッシャーの中でも明確に伝える力（ディベート優勝、サポート現場）。技術とビジネスの両面で速く学ぶ力。成長の余地は、キャリア初期であること——つまり意欲的で、学びやすく、毎週リリースしています。',
  'a.badge':'バッジ解除！探索ありがとうございます。',
  'act.cvEn':'CV（英語）','act.cvJa':'履歴書（日本語）','chip.runner':'ゲームで遊ぶ',
- 'a.voiceHelp':"このパネル上部のチャットモード／音声モード切替をご利用ください。音声モードではマイクをタップして話すと、録音がある質問には私自身の声で、まだない質問にはテキストでお答えします。チャットモードでは無音で入力のみです。",
+ 'a.voiceHelp':"現在、音声は停止しています。質問を入力してください。テキストとジェスチャーでお答えします。",
  "a.pitch60":"私はスーリヤンシュ・タークルです。証拠を作ることで示す、デリーNCRのテクノロジストです。LPUでサイバーセキュリティの学士号（2026年）を取得し、Kochar Techでテクニカルサポートを担当（コンバージョン率60%以上、CSAT 100%）、自営のウェブ開発者でもあります。今すぐクリックできる10のライブ製品——AIツール、CRMダッシュボード、SOCトリアージコンソール、3Dゲームまで——をリリースしています。ページを作り、説明し、壊れても冷静に対応できます。ノイダ、グルグラム、デリーで次の職を探しており、15日以内に入社可能です。",
  "a.whyChange":"Kochar Techでの実績（コンバージョン率60%以上、CSAT 100%）には誇りを持っていますが、次は「作る」方向——フロントエンド、AI自動化、セキュリティ——へ成長したいのです。サポートで顧客対応を学びました。今は、作り手としての私と人と関わる私の両方を活かせる職を求めています。それが転職を考える正直な理由です。",
  "a.weakness":"正直にお答えします。私はキャリア初期のため、大規模システムの運用経験はまだ成長中です。その差は、このポートフォリオを作ったのと同じ方法で埋めています。小さな実物を毎週リリースし、限界を正直に示すことです。10のデモは私の宿題を公開したものです。学びやすく、オープンに学びます。",
@@ -353,7 +353,7 @@ var KB=[
 {id:"toolBoundary.elementor",p:["elementor","woocommerce","shopify","elementorは","woocommerceは"],a:"a.toolElementor",act:[{label:"act.whatsapp",href:WA}],gesture:"shrug"},
 {id:"toolBoundary.siem",p:["siem","wazuh","splunk","qradar","sentinel","siem経験","siemは"],a:"a.toolSiem",act:[{label:"act.openDemo",href:"https://beingcrazyasalways.github.io/soc-log-triage/"}],follow:[{label:"chip.soc",q:"what is the soc demo"}],gesture:"thinking"},
 {id:"toolBoundary.cloud",p:["aws","azure","docker","kubernetes","database","mysql","mongodb","sql experience","awsは","dockerは","データベース"],a:"a.toolCloud",act:[{label:"act.whatsapp",href:WA}],gesture:"shrug"},
-{id:"japaneseAbility",p:["speak japanese","japanese speaking","jlpt","japanese level","japanese fluency","日本語を話せ","日本語レベル","jlptは"],a:"a.japaneseAbility",act:[{label:"act.cvJa",href:"resume-ja.pdf",dl:1}],gesture:"wave"},
+{id:"japaneseAbility",p:["speak japanese","do you speak japanese","japanese speaking","japanese language","jlpt","japanese level","japanese fluency","日本語を話せ","日本語が話せますか","日本語は話せますか","日本語レベル","jlptは"],a:"a.japaneseAbility",act:[{label:"act.cvJa",href:"resume-ja.pdf",dl:1}],gesture:"wave"},
 {id:"currentSalary",p:["current salary","current ctc","current pay","present salary","現在の給与","現在の年収"],a:"a.currentSalary",act:[{label:"act.whatsapp",href:WA}],gesture:"thinking"},
 {id:"salaryRange",p:["salary range","budget fit","within budget","give a range","expected range","給与の範囲","予算内"],a:"a.salaryRange",act:[{label:"act.whatsapp",href:WA},{label:"act.email",href:MAIL}],gesture:"beckon"},
 {id:"offersInHand",p:["other offers","offer in hand","interviewing elsewhere","other interviews","他のオファー","他社の選考"],a:"a.offersInHand",act:[{label:"act.whatsapp",href:WA}],gesture:"thumbs-up"},
@@ -367,16 +367,16 @@ var KB=[
 {id:"references",p:["references","reference check","推薦","リファレンス"],a:"a.references",act:[{label:"act.email",href:MAIL}],gesture:"thumbs-up"},
 {id:"workAuth",p:["work authorization","work authorisation","eligible to work","visa","documents","就労資格","ビザ","書類"],a:"a.workAuth",act:[{label:"act.email",href:MAIL}],gesture:"thumbs-up"},
 {id:"demoHow",p:["how did you build","hardest part","challenges building","build process","作り方","難しかった"],a:"a.demoHow",act:[{label:"act.github",href:GH}],follow:[{label:"chip.projects",q:"show me projects"}],gesture:"point"},
-{id:'greeting',p:['hi','hello','hey','namaste','good morning','good afternoon','yo','こんにちは','やあ'],a:'a.greeting'},
-{id:'who',p:['who is suryansh','who are you','tell me about suryansh','tell me about yourself','about him','introduce','profile','スーリヤンシュとは','自己紹介','どんな人','誰ですか','あなたは誰','名前は'],a:'a.who',act:[{label:'act.cv',href:'resume.pdf',dl:1},{label:'act.whatsapp',href:WA}],follow:[{label:'chip.projects',q:'show me projects'},{label:'chip.why',q:'why hire you'}]},
+{id:'greeting',p:['hi','hello','hey','hey there','hello there','hii','namaste','good morning','good afternoon','good evening','yo','sup','whats up','greetings','help','what can i ask','こんにちは','やあ','おはよう','こんばんは','やっほー','もしもし'],a:'a.greeting'},
+{id:'who',p:['who is suryansh','who are you','who is he','about you','tell me about suryansh','tell me about yourself','about him','introduce','profile','スーリヤンシュとは','自己紹介','どんな人','誰ですか','あなたは誰','名前は'],a:'a.who',act:[{label:'act.cv',href:'resume.pdf',dl:1},{label:'act.whatsapp',href:WA}],follow:[{label:'chip.projects',q:'show me projects'},{label:'chip.why',q:'why hire you'}]},
 {id:'background',p:['background','journey','career path','history','story','経歴','これまで','歩み'],a:'a.background',zone:'#story'},
-{id:'education',p:['education','degree','college','university','btech','b.tech','cgpa','study','studied','school','学歴','大学','学位','成績'],a:'a.education',zone:'#library'},
-{id:'experience',p:['experience','work history','jobs','career','worked','職務経験','仕事の経験','職歴','経験を教えて','経験は'],a:'a.experience',zone:'#experience'},
-{id:'kochar',p:['kochar','current job','current role','tech support executive','csat','conversion','現在の仕事','今の仕事'],a:'a.kochar',act:demoActions('copilot')},
+{id:'education',p:['education','educational background','degree','your degree','qualification','最終学歴','college','university','btech','b.tech','cgpa','study','studied','school','学歴','大学','学位','成績'],a:'a.education',zone:'#library'},
+{id:'experience',p:['experience','work experience','your experience','work history','仕事経験','jobs','career','worked','職務経験','仕事の経験','職歴','経験を教えて','経験は'],a:'a.experience',zone:'#experience'},
+{id:'kochar',p:['kochar','where do you work','where are you working','your job','current company','current job','current role','tech support executive','csat','conversion','現在の仕事','今の仕事'],a:'a.kochar',act:demoActions('copilot')},
 {id:'selfemployed',p:['freelance','self employed','self-employed','wordpress developer work','own practice','フリーランス','自営'],a:'a.selfemployed',act:demoActions('seo')},
 {id:'youthcapital',p:['youth capital','division of youth','sales and marketing head','head of sales','営業責任者'],a:'a.youthcapital',act:demoActions('crm')},
 {id:'vidyut',p:['vidyut','marketing manager','website manager'],a:'a.vidyut'},
-{id:'projects',p:['projects','show me projects','portfolio work','what has he built','built','demos','workshops','プロジェクト','作品','デモを見せて',"best work","your work","作品を見せて","制作物"],a:'a.projects',zone:'#projects',act:[{label:'act.goZone',zone:'#projects'}]},
+{id:'projects',p:['projects','your projects','what have you built','show me projects','プロジェクトを教えて','portfolio work','what has he built','built','demos','workshops','プロジェクト','作品','デモを見せて',"best work","your work","作品を見せて","制作物"],a:'a.projects',zone:'#projects',act:[{label:'act.goZone',zone:'#projects'}]},
 {id:'demo.echo',demo:'echo',p:['echo','echo ai','task assistant','dawn desk','plan my day','capstone','タスクアシスタント'],a:'a.demo.echo'},
 {id:'demo.seo',demo:'seo',p:['seo toolkit','seo audit','geo audit','audit toolkit','inspector ledger','seo tool','seoツール','監査ツール'],a:'a.demo.seo'},
 {id:'demo.phishing',demo:'phishing',p:['phishing','phishing trainer','case file','red flags','フィッシング'],a:'a.demo.phishing'},
@@ -389,22 +389,22 @@ var KB=[
 {id:'demo.atlas',demo:'atlas',p:['atlas runner','endless runner','runner game','trail run','playable game','the game','play the game','game demo','ランナー','エンドレスランナー','ゲームで遊ぶ'],a:'a.demo.atlas'},
 {id:'demoTech',p:['how are demos built','tech stack','technology used','built with','real ai','live ai','backend','are the demos real','demos real','real demos','sample data','技術','何で作','デモは本物'],a:'a.demoTech'},
 {id:'roles',p:['what roles','roles looking for','roles is he looking','job roles','positions','looking for work','open to work','どんな仕事','希望職種','職種'],a:'a.roles',act:[{label:'act.hire',href:'hire-me.html'},{label:'act.cv',href:'resume.pdf',dl:1}]},
-{id:'skills',p:['skills','skill set','technologies','tools','what can he do','スキル','技術'],a:'a.skills',zone:'#skills'},
-{id:'skills.web',p:['web skills','frontend skills','front end','javascript','html','css','wordpress skills','ウェブ開発スキル'],a:'a.skills.web'},
-{id:'skills.ai',p:['ai skills','automation skills','prompt engineering','ai自動化スキル'],a:'a.skills.ai'},
-{id:'skills.seo',p:['seo skills','geo skills','seo experience','seoスキル'],a:'a.skills.seo'},
-{id:'skills.security',p:['security skills','cyber skills','nmap','wireshark','metasploit','kali','セキュリティスキル'],a:'a.skills.security'},
+{id:'skills',p:['skills','your skills','skill set','technologies','tools','what can he do','what can you do','python','java','スキル','スキルを教えて','できること','技術'],a:'a.skills',zone:'#skills'},
+{id:'skills.web',p:['web skills','web development','website development','front-end development','frontend development','web developer','frontend skills','front end','javascript','html','css','wordpress','wordpress skills','ウェブ開発','ウェブ開発スキル','フロントエンド開発','ホームページ制作'],a:'a.skills.web'},
+{id:'skills.ai',p:['ai skills','ai automation','automation','automation skills','ai tools','prompt engineering','ai自動化','自動化','ai自動化スキル'],a:'a.skills.ai'},
+{id:'skills.seo',p:['seo','geo','seo skills','geo skills','seo experience','seoスキル'],a:'a.skills.seo'},
+{id:'skills.security',p:['security skills','cybersecurity','cyber security','security experience','security tools','soc skills','cyber skills','nmap','wireshark','metasploit','kali','サイバーセキュリティ','セキュリティスキル','セキュリティ経験'],a:'a.skills.security'},
 {id:'skills.support',p:['support skills','crm skills','customer support','サポートスキル'],a:'a.skills.support'},
 {id:'skills.marketing',p:['marketing skills','sales skills','social media skills','マーケティングスキル'],a:'a.skills.marketing'},
 {id:'certifications',p:['certifications','certificates','google cybersecurity','certified','資格','修了証'],a:'a.certifications',act:[{label:'act.certs',href:'certificates.html'}]},
-{id:'availability',p:['available','availability','notice period','when can he join','joining','start date','入社可能','いつから','通知期間','いつ入社','入社できます',"immediate joiner","join immediately","when can you start","start immediately","即入社できますか","すぐ入社"],a:'a.availability',act:[{label:'act.cv',href:'resume.pdf',dl:1},{label:'act.whatsapp',href:WA}]},
+{id:'availability',p:['available','are you available','availability','notice period','notice','入社可能時期','when can he join','joining','start date','入社可能','いつから','通知期間','いつ入社','入社できます',"immediate joiner","join immediately","when can you start","start immediately","即入社できますか","すぐ入社"],a:'a.availability',act:[{label:'act.cv',href:'resume.pdf',dl:1},{label:'act.whatsapp',href:WA}]},
 {id:'salary',p:['salary','pay','expected salary','ctc','compensation','how much','給与','年収','希望給与','給料','いくら',"package","hike","appraisal","salary expectation","希望年収","給与希望"],a:'a.salary'},
 {id:'location',p:['location','where','based','relocate','relocation','noida','gurgaon','gurugram','delhi','勤務地','転居','所在地','どこに住んで','住んでいます'],a:'a.location'},
 {id:'workstyle',p:['working days','five day','5 day','six day','night shift','rotational','shifts','勤務日','夜勤','シフト'],a:'a.workstyle'},
-{id:'hiring',p:['hire','hiring process','next steps','how to hire','recruit','採用','採用プロセス','次のステップ'],a:'a.hiring',act:[{label:'act.hire',href:'hire-me.html'},{label:'act.cv',href:'resume.pdf',dl:1},{label:'act.whatsapp',href:WA}]},
+{id:'hiring',p:['hire','hire you','want to hire','hiring process','採用したい','next steps','how to hire','recruit','採用','採用プロセス','次のステップ'],a:'a.hiring',act:[{label:'act.hire',href:'hire-me.html'},{label:'act.cv',href:'resume.pdf',dl:1},{label:'act.whatsapp',href:WA}]},
 {id:'interview',p:['interview','interview availability','schedule a call','meet','面接',"schedule interview","interview slot","first round","hr round","面接の日程調整"],a:'a.interview',act:[{label:'act.whatsapp',href:WA},{label:'act.email',href:MAIL}]},
 {id:'socials',p:['instagram','socials','social media','connect','follow','insta','handles','profiles','インスタ','ソーシャル','つながる','フォロー'],a:'a.socials',act:SOCIAL_ACTS},
-{id:'contact',p:['contact','reach','email','phone','whatsapp','call','連絡','メール','電話',"get in touch","reach you","how to contact","連絡方法","連絡先"],a:'a.contact',act:SOCIAL_ACTS},
+{id:'contact',p:['contact','reach','email','your email','email address','phone','phone number','whatsapp','call','連絡先を教えて','連絡','メール','電話',"get in touch","reach you","how to contact","連絡方法","連絡先"],a:'a.contact',act:SOCIAL_ACTS},
 {id:'cv',p:['cv','resume','download cv','download resume','履歴書','cvをダウンロード',"share your cv","send cv","send resume","cvを送って","履歴書を送って"],a:'a.cv',act:[{label:'act.cv',href:'resume.pdf',dl:1}]},
 {id:'why',p:['why hire','why suryansh','strengths','best candidate','why should we','採用する理由','強み'],a:'a.why',act:[{label:'act.cv',href:'resume.pdf',dl:1},{label:'act.whatsapp',href:WA}]},
 {id:'github',p:['github','repos','repositories','code','ソースコード'],a:'a.github',act:[{label:'act.github',href:GH}]},
@@ -418,8 +418,8 @@ var KB=[
 {id:'debate',p:['debate','debating','champion','ディベート'],a:'a.debate'},
 {id:'hobbies',p:['hobbies','hobby','fun','personal','free time','趣味'],a:'a.hobbies',act:[{label:'act.email',href:MAIL}]},
 {id:'voiceHelp',p:['voice','mic','microphone','speak','talk to you','音声','マイク'],a:'a.voiceHelp'},
-{id:'thanks',p:['thanks','thank you','great','awesome','ありがとう'],a:'a.thanks'},
-{id:'bye',p:['bye','goodbye','see you','さようなら','またね'],a:'a.bye',act:[{label:'act.whatsapp',href:WA}]},
+{id:'thanks',p:['thanks','thank you','thank u','great','awesome','arigato','ありがとう','ありがとうございます'],a:'a.thanks'},
+{id:'bye',p:['bye','goodbye','see you','see ya','good night','さようなら','またね','じゃあね'],a:'a.bye',act:[{label:'act.whatsapp',href:WA}]},
 {id:'why_shiv',p:['why shiv','why not suryansh','shiv or suryansh','your name','pet name','なぜシヴ','名前の由来'],a:'a.whyShiv'},
 {id:'virtual',p:['are you real','are you ai','are you a bot','virtual','real suryansh','本物','AIですか'],a:'a.virtual',act:[{label:'act.whatsapp',href:WA},{label:'act.email',href:MAIL}]},
 {id:'achievements',p:['achievements','accomplishments','results','proof','metrics','実績','成果'],a:'a.achievements',zone:'#trophies',follow:[{label:'chip.projects',q:'show me projects'},{label:'chip.hire',q:'are you available to hire'}]},
@@ -460,8 +460,8 @@ function scoreEntry(entry,q,qt){
  var best=0,cjk=isCJK(q);
  entry.p.forEach(function(ph){
   var p=norm(ph);
-  if(cjk||isCJK(ph)){ if(q.indexOf(ph)>=0||norm(q).indexOf(p)>=0) best=Math.max(best,2.2); return; }
-  if(q.indexOf(p)>=0&&p.length>2){best=Math.max(best,2+Math.min(p.length/24,.8));return;}
+  if(cjk||isCJK(ph)){ if(q.indexOf(ph)>=0||norm(q).indexOf(p)>=0) best=Math.max(best,2.2+Math.min(ph.length/40,.5)); return; } /* longer CJK phrase = more specific intent wins ties */
+  if(p.length>2&&(' '+q).indexOf(' '+p)>=0){best=Math.max(best,2+Math.min(p.length/24,.8));return;} /* word-start substring: 'they' must not match 'hey'; 'skillset' still matches 'skills' */
   var pt=toks(ph);if(!pt.length)return;
   var sum=0;pt.forEach(function(w){var m=0;qt.forEach(function(x){m=Math.max(m,tokMatch(x,w));});sum+=m;});
   var sc=sum/pt.length; var strong=pt.some(function(w){return qt.some(function(x){return tokMatch(x,w)>=.85;});}); if(!strong)sc*=.55; if(sc>best)best=sc;
@@ -651,8 +651,8 @@ try{if(localStorage.getItem('atlas-shiv-wide')==='1')panel.classList.add('wide')
  renderChips();
 }
 var logPinned=true;
-log.addEventListener('scroll',function(){logPinned=(log.scrollHeight-log.scrollTop-log.clientHeight)<90;});
-function scrollLog(force){if(force||logPinned){log.scrollTop=log.scrollHeight;logPinned=true;}}
+var _lastLogTop=0;log.addEventListener('scroll',function(){var d=log.scrollHeight-log.scrollTop-log.clientHeight;if(log.scrollTop<_lastLogTop-2&&d>=90)logPinned=false;else if(d<90)logPinned=true;_lastLogTop=log.scrollTop;}); /* unpin only on a real upward scroll: layout shrinks (keyboard/chips) grow the distance without moving scrollTop and must not unpin, or the answer lands below the fold */
+function scrollLog(force){if(force||logPinned){log.scrollTop=log.scrollHeight;logPinned=true;requestAnimationFrame(function(){if(logPinned)log.scrollTop=log.scrollHeight;});setTimeout(function(){if(logPinned)log.scrollTop=log.scrollHeight;},320);}} /* settle re-scrolls: chips/speak-status layout can shrink the log after append, leaving the answer bottom clipped */
 function cvActions(){var en={label:'act.cvEn',href:'resume.pdf',dl:1},ja={label:'act.cvJa',href:'resume-ja.pdf',dl:1};return lang==='ja'?[ja,en]:[en,ja];}
 function expandActions(actions){var out=[],seen={};function push(a){if(!a)return;var k=(a.label||'')+'|'+(a.href||'')+'|'+(a.fn||'')+'|'+(a.zone||'')+'|'+(a.q||'');if(seen[k])return;seen[k]=1;out.push(a);}(actions||[]).forEach(function(a){if(a&&a.href==='resume.pdf'&&a.label!=='act.cvEn'&&a.label!=='act.cvJa'){cvActions().forEach(push);}else push(a);});return out;}
 function addMsg(text,who,actions,meta){
@@ -880,7 +880,8 @@ function answerFor(m){
  if(m.id==='followup'){var d=DEMOS[m.demo];return{text:t('a.linkFollow')+' '+d.name,key:'a.linkFollow',suffix:' '+d.name,actions:demoActions(m.demo)};}
  if(m.id==='fallback'){
   var acts=[];var seen={};
-  (m.suggestions||[]).forEach(function(s){var e=s.e;if(!e||seen[e.id])return;seen[e.id]=1;acts.push({label:'chip.who',fn:'ask',q:e.p[0],rawLabel:e.p[0]});});
+  (m.suggestions||[]).forEach(function(s){var e=s.e;if(!e||seen[e.id]||s.s<0.25)return;seen[e.id]=1;acts.push({label:'chip.who',fn:'ask',q:e.p[0],rawLabel:e.p[0]});});
+  if(!acts.length)acts=[{label:'chip.who',fn:'ask',q:'who are you',rawLabel:t('chip.who')},{label:'chip.projects',fn:'ask',q:'show me projects',rawLabel:t('chip.projects')},{label:'chip.hire',fn:'ask',q:'are you available to hire',rawLabel:t('chip.hire')},{label:'chip.cv',fn:'ask',q:'download cv',rawLabel:t('chip.cv')}];
   return{text:t('ui.fallback'),key:'ui.fallback',actions:[{label:'act.email',href:MAIL},{label:'act.whatsapp',href:WA}],suggestions:acts};
  }
  var e=m.entry;var acts=[];
@@ -893,6 +894,7 @@ function answerFor(m){
 }
 function ask(raw,fromChip,opts){
  var q=String(raw||'').trim().slice(0,300);if(!q)return Promise.resolve(null); /* cap: matcher cost bounded */
+ if(isCJK(q)&&lang!=='ja'){if(window.AtlasI18n&&window.AtlasI18n.setLang)window.AtlasI18n.setLang('ja');else setLang('ja');} /* Japanese question -> Japanese answer + UI */
  if(state.voiceOn)unlockAudio();
  _suppressGreeting=true;openChat(true);_suppressGreeting=false;
  if(!opts||!opts.skipUserEcho)addMsg(q,'user');input.value='';
@@ -1769,8 +1771,8 @@ function staticFallbackShiv(){
   if(!_c){canvasHost.textContent='';_c=document.createElement('canvas');_c.width=100;_c.height=180;_c.style.width='100%';_c.style.height='100%';_c.setAttribute('aria-hidden','true');canvasHost.appendChild(_c);}
   var _im=new Image();
   _im.onload=function(){try{var _x=_c.getContext('2d');if(_x)_x.drawImage(_im,0,0,100,180,0,0,100,180);}catch(e){}};
-  _im.onerror=function(){var _p=new Image();_p.onload=function(){try{var _x=_c.getContext('2d');if(_x)_x.drawImage(_p,0,0,_p.width,_p.height,0,0,100,180);}catch(e){}};_p.src='assets/shiv-app/sprites/poster.webp?v=16';};
-  _im.src='assets/shiv-app/sprites/idle.webp?v=16';
+  _im.onerror=function(){var _p=new Image();_p.onload=function(){try{var _x=_c.getContext('2d');if(_x)_x.drawImage(_p,0,0,_p.width,_p.height,0,0,100,180);}catch(e){}};_p.src='assets/shiv-app/sprites/poster.webp?v=18';};
+  _im.src='assets/shiv-app/sprites/idle.webp?v=18';
   webglStatus='static-fallback';
  }catch(e){}
 }
@@ -1883,7 +1885,7 @@ function ensureAnalyser(audio){
 var clipEnvelopes=null,currentClipKey=null;
 function loadEnvelopes(){
  if(clipEnvelopes||typeof fetch!=='function')return;
- try{fetch('assets/voice/envelopes.json?v=16').then(function(r){return r.json();}).then(function(j){
+ try{fetch('assets/voice/envelopes.json?v=18').then(function(r){return r.json();}).then(function(j){
   /* S2: keep only arrays of finite numbers, clamped 0..1 */
   var clean=Object.create(null);
   if(j&&typeof j==='object'){Object.keys(j).forEach(function(k){if(Array.isArray(j[k]))clean[k]=j[k].map(function(v){v=+v;return isFinite(v)?Math.max(0,Math.min(1,v)):0;});});}

@@ -445,3 +445,50 @@ html.dock-hidden .dock{visibility:hidden;transition:transform .35s ease,opacity 
  .hud>*{flex:0 0 auto}
  html.dock-hidden .hud{top:calc(10px + env(safe-area-inset-top,0px))}
 }
+
+/* ===== v8.4.1 mobile fixes (user iPhone test 18 Dec) ===== */
+/* Contact cards: long emails/URLs must wrap inside the card, never spill */
+.contact-grid{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.contact-item{min-width:0;border-radius:var(--radius)}
+.contact-item strong{display:block;overflow-wrap:anywhere;word-break:break-word;font-size:clamp(.95rem,4.4vw,1.12rem);line-height:1.35;margin-top:2px}
+.contact-item small{overflow-wrap:anywhere}
+/* Text always inside its bracket: long words/URLs wrap everywhere */
+.card,.proj,.stat,.zone-btn,.faq details,.t-item{min-width:0;overflow-wrap:break-word}
+.zone-btn span{min-width:0;overflow-wrap:anywhere}
+.stat .lbl{overflow-wrap:anywhere}
+/* HUD: hide while scrolling down through content, return on scroll up
+   (JS toggles .hud-hide). Top-docked regimes slide up; the >=1200px EN
+   bottom HUD slides down. */
+.hud{transition:transform .35s ease,top .35s ease,opacity .3s ease}
+@media(max-width:1199px){.hud.hud-hide{transform:translateY(-220%);opacity:0;pointer-events:none}}
+@media(min-width:1200px){.hud.hud-hide{transform:translateY(220%);opacity:0;pointer-events:none}html[lang="ja"] .hud.hud-hide{transform:translateY(-220%)}}
+/* Anchored sections clear the floating dock + top HUD on phones */
+@media(max-width:700px){
+ section{scroll-margin-top:150px}
+ html{scroll-padding-top:150px;scroll-padding-bottom:230px}
+ footer{padding-bottom:calc(230px + env(safe-area-inset-bottom,0px))}
+ main{padding-bottom:24px}
+ .stat{padding:14px 10px}
+ .mapboard{padding:16px 12px}
+ .zone-btn{border-radius:var(--radius)}
+}
+/* Map lane: keep zone buttons fully clear of the hologram cluster */
+@media(max-width:480px){.map-list{padding-right:118px}}
+@media(min-width:481px) and (max-width:700px){.map-list{padding-right:140px}}
+/* Consistency: one radius + tighter mobile rhythm */
+@media(max-width:480px){
+ h2{font-size:clamp(1.6rem,7vw,2rem)}
+ .card,.proj{padding:18px}
+ .contact-grid{gap:10px}
+}
+/* v8.4.1: JA HUD labels are wider — let the pill shrink its items so the
+   close button never leaves the viewport at phone widths. */
+@media(max-width:700px){
+ .hud>*{flex:0 1 auto;min-width:0}
+ .hud{overflow:hidden}
+ .hud button{flex:0 0 auto}
+}
+@media(max-width:480px){
+ .hud{font-size:.68rem;gap:5px;padding:2px 8px}
+ .hud .shiv-player-card{display:none}
+}
