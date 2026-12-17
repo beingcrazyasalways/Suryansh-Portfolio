@@ -1,34 +1,24 @@
 # Suryansh Thakur — Portfolio
 
-Personal portfolio website of **Suryansh Thakur**, B.Tech CSE (Cyber Security) '26 from Lovely Professional University.
+Premium 3D portfolio of **Suryansh Thakur** — Front-End Developer · AI Automation · SEO & GEO · Cyber Security.
 
-**Live site:** https://beingcrazyasalways.github.io/Suryansh-Portfolio/
+🌐 Live: https://beingcrazyasalways.github.io/Suryansh-Portfolio/
 
-## About
+## Highlights
+- B.Tech CSE (Cyber Security), Lovely Professional University (2026) · CGPA 7.67/10
+- Tech Support Executive at Kochar Tech — 60%+ first-month conversion, 100% CSAT
+- Google Cybersecurity Professional Certificate (Jan 2026)
+- Builder of ECHO AI (intelligent work assistant capstone)
 
-- 🎧 Tech Support Executive at Kochar Tech, Gurugram — 60%+ conversion in the first month, 100% CSAT
-- 🌐 Self-employed WordPress / web & security developer
-- 🛡️ Google Cybersecurity Professional Certificate (Jan 2026)
-- 📍 Based in Delhi NCR — open to tech roles in Noida, Gurgaon and Delhi
+## Featured projects
+- [ECHO AI — Intelligent Work Assistant](https://github.com/beingcrazyasalways/echo-ai-assistant) · [Live demo](https://beingcrazyasalways.github.io/echo-ai-assistant/)
+- [SEO + GEO Audit Toolkit](https://github.com/beingcrazyasalways/seo-geo-audit-toolkit) · [Live demo](https://beingcrazyasalways.github.io/seo-geo-audit-toolkit/)
+- [Phishing Awareness Trainer](https://github.com/beingcrazyasalways/phishing-awareness-trainer) · [Live demo](https://beingcrazyasalways.github.io/phishing-awareness-trainer/)
 
-## Tech used for this site
+## Built with
+HTML · CSS · JavaScript · Three.js (WebGL) · GSAP + ScrollTrigger · Lenis smooth scroll · Simple Icons
 
-Static HTML/CSS/JavaScript with CDN libraries — no build step:
-
-- [Three.js](https://threejs.org/) — animated 3D hero background (particle field + wireframe geometry with mouse parallax)
-- [GSAP + ScrollTrigger](https://gsap.com/) — scroll reveal animations
-- [Simple Icons](https://simpleicons.org/) — tech-stack logos
-- Custom 3D tilt cards, animated counters and a typing role rotator
-
-## Pages
-
-- `index.html` — main portfolio (hero, about, experience, projects, skills, certifications, education, contact)
-- `certificates.html` — certificates & achievements
-- `hire-me.html` — hire-me pitch with key metrics
-- `resume.pdf` — downloadable résumé
+Static site — no build step. Open `index.html` or serve the folder with any static server.
 
 ## Contact
-
-- Email: suryanshthakurwk@gmail.com
-- LinkedIn: https://www.linkedin.com/in/suryanshthakur1811
-- GitHub: https://github.com/beingcrazyasalways
+suryanshthakurwk@gmail.com · [LinkedIn](https://www.linkedin.com/in/suryanshthakur1811) · Delhi NCR, India
