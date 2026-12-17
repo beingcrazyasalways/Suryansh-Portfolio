@@ -3,7 +3,7 @@
   "w": 100,
   "h": 180
  },
- "baseline": 173,
+ "baseline": 172,
  "states": {
   "idle": {
    "frames": 16,
@@ -254,7 +254,7 @@
   "w": 248,
   "h": 446
  },
- "baselineHi": 429,
+ "baselineHi": 426,
  "mouths": {
   "w": 12,
   "h": 7,
