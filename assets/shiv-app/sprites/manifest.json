@@ -1,17 +1,17 @@
 {
  "canvas": {
-  "w": 248,
-  "h": 446
+  "w": 100,
+  "h": 180
  },
- "baseline": 429,
+ "baseline": 173,
  "states": {
   "idle": {
    "frames": 16,
    "source": "1350",
    "scale": 0.991,
    "mouth": [
-    124,
-    90
+    50,
+    36
    ],
    "mouthFrame": 0,
    "keys": [
@@ -20,15 +20,17 @@
     3,
     5
    ],
-   "strip": "idle.webp"
+   "fps": 12,
+   "strip": "idle.webp",
+   "stripHi": "idle-hi.webp"
   },
   "count": {
    "frames": 24,
    "source": "1351",
    "scale": 0.99,
    "mouth": [
-    128,
-    93
+    51,
+    37
    ],
    "mouthFrame": 0,
    "keys": [
@@ -39,16 +41,19 @@
     4,
     5
    ],
+   "fps": 24,
    "strip": "count.webp",
-   "bridge": "bridge-count.webp"
+   "stripHi": "count-hi.webp",
+   "bridge": "bridge-count.webp",
+   "bridgeHi": "bridge-count-hi.webp"
   },
   "present": {
    "frames": 24,
    "source": "1352",
    "scale": 0.984,
    "mouth": [
-    125,
-    94
+    50,
+    38
    ],
    "mouthFrame": 0,
    "keys": [
@@ -59,16 +64,19 @@
     4,
     5
    ],
+   "fps": 24,
    "strip": "present.webp",
-   "bridge": "bridge-present.webp"
+   "stripHi": "present-hi.webp",
+   "bridge": "bridge-present.webp",
+   "bridgeHi": "bridge-present-hi.webp"
   },
   "hop": {
    "frames": 16,
    "source": "1353",
    "scale": 0.988,
    "mouth": [
-    120,
-    94
+    48,
+    38
    ],
    "mouthFrame": 3,
    "keys": [
@@ -77,16 +85,19 @@
     2,
     3
    ],
+   "fps": 18,
    "strip": "hop.webp",
-   "bridge": "bridge-hop.webp"
+   "stripHi": "hop-hi.webp",
+   "bridge": "bridge-hop.webp",
+   "bridgeHi": "bridge-hop-hi.webp"
   },
   "celebrate": {
    "frames": 16,
    "source": "1354",
    "scale": 0.991,
    "mouth": [
-    128,
-    106
+    52,
+    42
    ],
    "mouthFrame": 2,
    "keys": [
@@ -95,16 +106,19 @@
     2,
     3
    ],
+   "fps": 18,
    "strip": "celebrate.webp",
-   "bridge": "bridge-celebrate.webp"
+   "stripHi": "celebrate-hi.webp",
+   "bridge": "bridge-celebrate.webp",
+   "bridgeHi": "bridge-celebrate-hi.webp"
   },
   "think": {
    "frames": 24,
    "source": "1355",
    "scale": 0.991,
    "mouth": [
-    124,
-    93
+    50,
+    37
    ],
    "mouthFrame": 2,
    "keys": [
@@ -115,16 +129,19 @@
     4,
     5
    ],
+   "fps": 24,
    "strip": "think.webp",
-   "bridge": "bridge-think.webp"
+   "stripHi": "think-hi.webp",
+   "bridge": "bridge-think.webp",
+   "bridgeHi": "bridge-think-hi.webp"
   },
   "thumbsup": {
    "frames": 16,
    "source": "1356",
    "scale": 0.988,
    "mouth": [
-    124,
-    99
+    50,
+    40
    ],
    "mouthFrame": 0,
    "keys": [
@@ -133,16 +150,19 @@
     2,
     3
    ],
+   "fps": 18,
    "strip": "thumbsup.webp",
-   "bridge": "bridge-thumbsup.webp"
+   "stripHi": "thumbsup-hi.webp",
+   "bridge": "bridge-thumbsup.webp",
+   "bridgeHi": "bridge-thumbsup-hi.webp"
   },
   "wave": {
    "frames": 16,
    "source": "1357",
    "scale": 0.99,
    "mouth": [
-    126,
-    90
+    51,
+    36
    ],
    "mouthFrame": 0,
    "keys": [
@@ -151,16 +171,19 @@
     2,
     3
    ],
+   "fps": 18,
    "strip": "wave.webp",
-   "bridge": "bridge-wave.webp"
+   "stripHi": "wave-hi.webp",
+   "bridge": "bridge-wave.webp",
+   "bridgeHi": "bridge-wave-hi.webp"
   },
   "speak": {
    "frames": 24,
    "source": "1358",
    "scale": 0.991,
    "mouth": [
-    130,
-    96
+    52,
+    38
    ],
    "mouthFrame": 0,
    "keys": [
@@ -172,41 +195,44 @@
     5
    ],
    "openness": [
-    1.0,
-    0.86,
-    0.72,
-    0.59,
-    0.45,
-    0.37,
-    0.29,
-    0.2,
+    0.12,
     0.12,
     0.14,
+    0.14,
     0.15,
+    0.15,
+    0.16,
     0.16,
     0.18,
-    0.16,
-    0.15,
-    0.14,
-    0.12,
+    0.2,
     0.2,
     0.29,
+    0.29,
+    0.37,
     0.37,
     0.45,
+    0.45,
     0.59,
+    0.59,
+    0.72,
     0.73,
-    0.86
+    0.86,
+    0.86,
+    1.0
    ],
+   "fps": 24,
    "strip": "speak.webp",
-   "bridge": "bridge-speak.webp"
+   "stripHi": "speak-hi.webp",
+   "bridge": "bridge-speak.webp",
+   "bridgeHi": "bridge-speak-hi.webp"
   },
   "listen": {
    "frames": 24,
    "source": "1359",
    "scale": 1.038,
    "mouth": [
-    126,
-    93
+    51,
+    37
    ],
    "mouthFrame": 0,
    "keys": [
@@ -217,16 +243,38 @@
     4,
     5
    ],
+   "fps": 24,
    "strip": "listen.webp",
-   "bridge": "bridge-listen.webp"
+   "stripHi": "listen-hi.webp",
+   "bridge": "bridge-listen.webp",
+   "bridgeHi": "bridge-listen-hi.webp"
   }
  },
+ "canvasHi": {
+  "w": 248,
+  "h": 446
+ },
+ "baselineHi": 429,
  "mouths": {
+  "w": 12,
+  "h": 7,
+  "dy": -3
+ },
+ "mouthsHi": {
   "w": 29,
   "h": 17,
   "dy": -7
  },
  "blink": {
+  "w": 23,
+  "h": 6,
+  "eyeDy": -16,
+  "off": [
+   0,
+   -1
+  ]
+ },
+ "blinkHi": {
   "w": 57,
   "h": 16,
   "eyeDy": -39,
