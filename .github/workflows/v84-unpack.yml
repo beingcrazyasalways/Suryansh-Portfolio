@@ -1,0 +1,23 @@
+name: v84 unpack
+on:
+  push:
+    paths: ["shiv-v84-bundle.zip"]
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack in four commits
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          unzip -q shiv-v84-bundle.zip
+          cp -r c1/. . && git add -A assets/shiv-app/sprites && git commit -m "v8.4: optical-flow sprites, poster, manifest 426"
+          cp -r c2/. . && git add -A assets/shiv-app && git commit -m "v8.4: hardened engine + app shell"
+          cp -r c3/. . && git add shiv.js main.js i18n.js style.css shiv.css && git commit -m "v8.4: gesture brain 95/95, hologram layout, a11y/security fixes"
+          cp -r c4/. . && git add index.html shiv.html shiv-app.html hire-me.html certificates.html sitemap.xml resume.pdf && git commit -m "v8.4: pages — perfected hologram Shiv"
+          rm -rf c1 c2 c3 c4 shiv-v84-bundle.zip .github/workflows/v84-unpack.yml
+          git add -A && git commit -m "v8.4: cleanup bundle"
+          git push
