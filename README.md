@@ -1,41 +1,17 @@
-# Suryansh Thakur — Portfolio
+# Suryansh Thakur — Portfolio v5 "The Builder's Atlas"
 
-A warm, editorial portfolio of **Suryansh Thakur** — Web Developer · AI Automation · SEO & GEO · Social & Marketing · CRM · Cyber Security. Hand-designed with a paper-and-ink feel, a 3D WebGL hero, and eight live project demos.
+Playable portfolio: explore 8 zones, visit 8 workshops, collect stamps and badges. Dark "Midnight Atlas" by default, light "Daylight Atlas" alternate (◐ Theme in nav, persisted as `atlas-theme`).
 
-🌐 Live: https://beingcrazyasalways.github.io/Suryansh-Portfolio/
+## Files
+- `index.html` — Basecamp + Zones 01–08 + Trailhead Café, Person/FAQPage/WebSite JSON-LD
+- `style.css?v=5` — dual-theme variables, responsive (360→2560+), reduced-motion
+- `main.js?v=5` — game layer: Press Start, HUD, badges, toasts, filters, shortcuts
+- `hero.js?v=5` — Three.js thin-line ridge + compass rings + ember sun (drag to orbit)
+- `theme-init.js?v=5` — pre-paint theme (localStorage → prefers-color-scheme → dark)
+- `certificates.html`, `hire-me.html` — Atlas-styled subpages
+- `sitemap.xml`, `robots.txt`, `resume.pdf`, `assets/profile-v3.jpg`
 
-## Highlights
-- B.Tech CSE (Cyber Security), Lovely Professional University (2026) · CGPA 7.67/10
-- Tech Support Executive at Kochar Tech — 60%+ first-month conversion, 100% CSAT
-- Google Cybersecurity Professional Certificate (Jan 2026)
-- Builder of ECHO AI (intelligent work assistant capstone)
-
-## Project suite — 8 live demos across 6 domains
-
-### 🤖 AI & Automation
-- [ECHO AI — Intelligent Work Assistant](https://github.com/beingcrazyasalways/echo-ai-assistant) · [Live demo](https://beingcrazyasalways.github.io/echo-ai-assistant/)
-- [AI Workflow Automation Builder](https://github.com/beingcrazyasalways/ai-workflow-automation) · [Live demo](https://beingcrazyasalways.github.io/ai-workflow-automation/)
-- [AI Support Copilot](https://github.com/beingcrazyasalways/ai-support-copilot) · [Live demo](https://beingcrazyasalways.github.io/ai-support-copilot/)
-
-### 🔎 SEO & GEO
-- [SEO + GEO Audit Toolkit](https://github.com/beingcrazyasalways/seo-geo-audit-toolkit) · [Live demo](https://beingcrazyasalways.github.io/seo-geo-audit-toolkit/)
-
-### 📱 Social & Marketing
-- [Social Media Content Planner](https://github.com/beingcrazyasalways/social-media-planner) · [Live demo](https://beingcrazyasalways.github.io/social-media-planner/)
-- [Marketing Campaign ROI Planner](https://github.com/beingcrazyasalways/campaign-roi-calculator) · [Live demo](https://beingcrazyasalways.github.io/campaign-roi-calculator/)
-
-### 🎯 CRM & Sales
-- [CRM Sales Pipeline Dashboard](https://github.com/beingcrazyasalways/crm-pipeline-dashboard) · [Live demo](https://beingcrazyasalways.github.io/crm-pipeline-dashboard/)
-
-### 🛡️ Cybersecurity
-- [Phishing Awareness Trainer](https://github.com/beingcrazyasalways/phishing-awareness-trainer) · [Live demo](https://beingcrazyasalways.github.io/phishing-awareness-trainer/)
-
-All demos are honest front-end builds (vanilla HTML/CSS/JS, data in localStorage) — working products you can open and try, with no fake backends.
-
-## Built with
-HTML · CSS · JavaScript · Three.js (WebGL) · GSAP + ScrollTrigger · Lenis smooth scroll · Fraunces + Inter + Caveat · Simple Icons
-
-Static site — no build step. Open `index.html` or serve the folder with any static server.
-
-## Contact
-suryanshthakurwk@gmail.com · [LinkedIn](https://www.linkedin.com/in/suryanshthakur1811) · Delhi NCR, India
+## Notes
+- All content is plain HTML; the game is a layer on top (works with JS off).
+- Demos are honest front-end demos with sample data.
+- Live: https://beingcrazyasalways.github.io/Suryansh-Portfolio/

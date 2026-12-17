@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://beingcrazyasalways.github.io/Suryansh-Portfolio/sitemap.xml

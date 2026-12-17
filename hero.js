@@ -1,162 +1,36 @@
-/* Hero 3D — soft floating forms in the v4 palette (amber / deep green / clay).
-   Light-background friendly: transparent canvas over the cream paper hero.
-   Original code. Respects prefers-reduced-motion and pauses off-screen. */
-(function () {
-  var canvas = document.getElementById('hero-canvas');
-  if (!canvas || typeof THREE === 'undefined') return;
-
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var isMobile = window.innerWidth < 820;
-
-  var scene = new THREE.Scene();
-  var camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
-  camera.position.z = 14;
-
-  var renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
-  } catch (e) { return; }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-
-  scene.add(new THREE.AmbientLight(0xfff3d6, 0.9));
-  var key = new THREE.DirectionalLight(0xffffff, 0.9);
-  key.position.set(4, 6, 6);
-  scene.add(key);
-  var warm = new THREE.PointLight(0xf6c667, 0.7, 40);
-  warm.position.set(-6, -3, 5);
-  scene.add(warm);
-
-  var group = new THREE.Group();
-  scene.add(group);
-
-  function mat(color, opts) {
-    var o = { color: color, roughness: 0.55, metalness: 0.08, flatShading: true };
-    if (opts) for (var k in opts) o[k] = opts[k];
-    return new THREE.MeshStandardMaterial(o);
-  }
-
-  // Main form: amber torus knot, right side
-  var knot = new THREE.Mesh(
-    new THREE.TorusKnotGeometry(1.55, 0.5, isMobile ? 90 : 140, 14),
-    mat(0xd97706)
-  );
-  knot.position.set(4.6, 0.6, -1);
-  group.add(knot);
-
-  // Deep-green icosahedron wireframe
-  var ico = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(1.15, 0),
-    new THREE.MeshBasicMaterial({ color: 0x1e5b3f, wireframe: true, transparent: true, opacity: 0.75 })
-  );
-  ico.position.set(-5.4, 1.9, -2);
-  group.add(ico);
-
-  // Clay dodecahedron
-  var dod = new THREE.Mesh(new THREE.DodecahedronGeometry(0.85, 0), mat(0xc2552b));
-  dod.position.set(-3.6, -2.4, -0.5);
-  group.add(dod);
-
-  // Small orbiting spheres
-  var spheres = [];
-  var sphereColors = [0x2e7d52, 0xf6c667, 0x6d4ac8, 0xc2407a];
-  var sphereCount = isMobile ? 4 : 7;
-  for (var i = 0; i < sphereCount; i++) {
-    var s = new THREE.Mesh(
-      new THREE.SphereGeometry(0.16 + Math.random() * 0.16, 20, 20),
-      mat(sphereColors[i % sphereColors.length])
-    );
-    s.userData = {
-      angle: Math.random() * Math.PI * 2,
-      radius: 2.6 + Math.random() * 2.6,
-      speed: 0.15 + Math.random() * 0.3,
-      yBase: -1.6 + Math.random() * 3.4,
-      bob: Math.random() * Math.PI * 2
-    };
-    group.add(s);
-    spheres.push(s);
-  }
-
-  // Ring accent
-  var ring = new THREE.Mesh(
-    new THREE.TorusGeometry(2.5, 0.05, 10, 80),
-    new THREE.MeshBasicMaterial({ color: 0x1e5b3f, transparent: true, opacity: 0.4 })
-  );
-  ring.position.set(4.6, 0.6, -1.6);
-  ring.rotation.x = 1.1;
-  group.add(ring);
-
-  var mouseX = 0, mouseY = 0, targetX = 0, targetY = 0;
-  window.addEventListener('pointermove', function (e) {
-    mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
-    mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
-  }, { passive: true });
-
-  function resize() {
-    var w = canvas.clientWidth || canvas.parentElement.clientWidth;
-    var h = canvas.clientHeight || canvas.parentElement.clientHeight;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    // keep main form visible on narrow screens
-    knot.position.x = w < 820 ? 2.2 : 4.6;
-    ring.position.x = knot.position.x;
-    ico.position.x = w < 820 ? -2.4 : -5.4;
-  }
-  resize();
-  window.addEventListener('resize', resize);
-
-  var visible = true;
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      visible = entries[0].isIntersecting;
-    }).observe(canvas);
-  }
-
-  var clock = new THREE.Clock();
-  function frame() {
-    requestAnimationFrame(frame);
-    if (!visible) return;
-    var t = clock.getElapsedTime();
-
-    targetX += (mouseX - targetX) * 0.04;
-    targetY += (mouseY - targetY) * 0.04;
-
-    knot.rotation.x = t * 0.22;
-    knot.rotation.y = t * 0.3;
-    knot.position.y = 0.6 + Math.sin(t * 0.7) * 0.22;
-
-    ico.rotation.x = t * 0.35;
-    ico.rotation.y = t * 0.25;
-    ico.position.y = 1.9 + Math.cos(t * 0.6) * 0.18;
-
-    dod.rotation.x = t * 0.4;
-    dod.rotation.z = t * 0.28;
-    dod.position.y = -2.4 + Math.sin(t * 0.8 + 1.4) * 0.2;
-
-    ring.rotation.z = t * 0.15;
-
-    for (var j = 0; j < spheres.length; j++) {
-      var s = spheres[j], u = s.userData;
-      u.angle += 0.0035 * u.speed * 4;
-      s.position.set(
-        Math.cos(u.angle) * u.radius,
-        u.yBase + Math.sin(t * 0.9 + u.bob) * 0.3,
-        Math.sin(u.angle) * u.radius * 0.45 - 1
-      );
-    }
-
-    group.rotation.y = targetX * 0.18;
-    group.rotation.x = targetY * 0.1;
-    camera.position.x = targetX * 0.5;
-    camera.position.y = -targetY * 0.35;
-    camera.lookAt(0, 0, 0);
-
-    renderer.render(scene, camera);
-  }
-
-  if (reduced) {
-    renderer.render(scene, camera); // one calm static frame
-  } else {
-    frame();
-  }
+(function(){
+"use strict";
+var canvas=document.getElementById('hero-canvas');if(!canvas||!window.THREE)return;
+var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function colors(){var light=document.documentElement.getAttribute('data-theme')==='light';return{line:light?0x17181A:0xEDE9E1,faint:light?0x8A8F96:0x6B7178,ember:light?0xB97A14:0xE9A13B};}
+var renderer;try{renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});}catch(e){return;}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+var scene=new THREE.Scene();var camera=new THREE.PerspectiveCamera(45,1,0.1,100);camera.position.set(0,2.2,9);
+var group=new THREE.Group();scene.add(group);
+/* Mountain ridge: thin line segments */
+function ridge(y,z,seed){var pts=[];var n=28;for(var i=0;i<n;i++){var x=-7+i*(14/(n-1));var h=Math.abs(Math.sin(i*1.7+seed))*2.2+Math.cos(i*.6+seed)*.5;pts.push(new THREE.Vector3(x,y+h,z));}var g=new THREE.BufferGeometry().setFromPoints(pts);return new THREE.Line(g,new THREE.LineBasicMaterial({color:colors().line,transparent:true,opacity:.85}));}
+var r1=ridge(-1.6,-1,1),r2=ridge(-1.9,0,4),r3=ridge(-2.2,1,8);r2.material.opacity=.5;r3.material.opacity=.3;group.add(r1,r2,r3);
+/* Contour verticals */
+var vpts=[];for(var i=0;i<28;i++){var x=-7+i*(14/27);var h=Math.abs(Math.sin(i*1.7+4))*2.2+Math.cos(i*.6+4)*.5;vpts.push(new THREE.Vector3(x,-2.4,0),new THREE.Vector3(x,-1.9+h,0));}
+var vg=new THREE.BufferGeometry().setFromPoints(vpts);var vlines=new THREE.LineSegments(vg,new THREE.LineBasicMaterial({color:colors().faint,transparent:true,opacity:.35}));group.add(vlines);
+/* Compass rings */
+function ring(rad,tilt){var pts=[];for(var i=0;i<=72;i++){var a=i/72*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*rad,Math.sin(a)*rad,0));}var g=new THREE.BufferGeometry().setFromPoints(pts);var l=new THREE.Line(g,new THREE.LineBasicMaterial({color:colors().faint,transparent:true,opacity:.8}));l.rotation.x=tilt;return l;}
+var ring1=ring(3.4,1.1),ring2=ring(4.1,.6);ring1.position.y=.6;ring2.position.y=.6;group.add(ring1,ring2);
+/* Ember sun */
+var sun=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshBasicMaterial({color:colors().ember}));sun.position.set(2.6,1.6,-1);group.add(sun);
+var sunRing=ring(.55,0);sunRing.position.copy(sun.position);group.add(sunRing);
+function recolor(){var c=colors();[r1].forEach(function(r){r.material.color.setHex(c.line);});[r2,r3,vlines,ring1,ring2].forEach(function(r){r.material.color.setHex(c.faint);});sun.material.color.setHex(c.ember);sunRing.material.color.setHex(c.ember);}
+document.addEventListener('atlas-theme',recolor);
+new MutationObserver(recolor).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+function resize(){var w=canvas.clientWidth||canvas.parentElement.clientWidth,h=canvas.clientHeight||400;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+window.addEventListener('resize',resize);resize();
+/* Drag to orbit + parallax */
+var dragging=false,px=0,py=0,ry=0,rx=0,mx=0,my=0;
+canvas.addEventListener('pointerdown',function(e){dragging=true;px=e.clientX;py=e.clientY;canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointermove',function(e){if(dragging){ry+=(e.clientX-px)*.008;rx+=(e.clientY-py)*.005;rx=Math.max(-.5,Math.min(.5,rx));px=e.clientX;py=e.clientY;}mx=(e.clientX/window.innerWidth-.5);my=(e.clientY/window.innerHeight-.5);});
+canvas.addEventListener('pointerup',function(){dragging=false;});
+var visible=true;if('IntersectionObserver' in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(visible&&!reduced)loop();}).observe(canvas);}
+function draw(t){group.rotation.y=ry+mx*.25+Math.sin(t*.0002)*.08;group.rotation.x=rx+my*.12;ring1.rotation.z=t*.00025;ring2.rotation.z=-t*.00018;sun.position.y=1.6+Math.sin(t*.0008)*.12;sunRing.position.copy(sun.position);renderer.render(scene,camera);}
+function loop(){if(!visible||reduced)return;requestAnimationFrame(loop);draw(performance.now());}
+if(reduced){draw(0);}else{loop();}
 })();
