@@ -1,36 +1,34 @@
-# Suryansh Thakur's Portfolio Website
+# Suryansh Thakur — Portfolio
 
-Live site: https://beingcrazyasalways.github.io/Suryansh-Portfolio/
+Personal portfolio website of **Suryansh Thakur**, B.Tech CSE (Cyber Security) '26 from Lovely Professional University.
 
-A modern, responsive portfolio website for Suryansh Thakur — B.Tech CSE (Cyber Security), Lovely Professional University (2026); Tech Support Executive at Kochar Tech, Gurugram; WordPress/web & security developer.
+**Live site:** https://beingcrazyasalways.github.io/Suryansh-Portfolio/
 
-## Highlights
+## About
 
-- 60%+ conversion in the first month at Kochar Tech, with 100% CSAT
-- Google Cybersecurity Professional Certificate (January 2026)
-- B.Tech capstone: ECHO AI intelligent work assistant
-- Open to tech roles in Noida, Gurgaon and Delhi (front-end/UI-UX, cybersecurity/SOC, technical support, IT sales)
+- 🎧 Tech Support Executive at Kochar Tech, Gurugram — 60%+ conversion in the first month, 100% CSAT
+- 🌐 Self-employed WordPress / web & security developer
+- 🛡️ Google Cybersecurity Professional Certificate (Jan 2026)
+- 📍 Based in Delhi NCR — open to tech roles in Noida, Gurgaon and Delhi
 
-## Features
+## Tech used for this site
 
-- Responsive design that works on all devices
-- Dark/light theme toggle
-- Downloadable resume (`resume.pdf`)
-- Sections: About, Experience, Skills, Projects, Certifications, Achievements, Education, Contact
-- Certificates gallery (`certificates.html`) and Hire Me page (`hire-me.html`)
+Static HTML/CSS/JavaScript with CDN libraries — no build step:
 
-## Structure
+- [Three.js](https://threejs.org/) — animated 3D hero background (particle field + wireframe geometry with mouse parallax)
+- [GSAP + ScrollTrigger](https://gsap.com/) — scroll reveal animations
+- [Simple Icons](https://simpleicons.org/) — tech-stack logos
+- Custom 3D tilt cards, animated counters and a typing role rotator
 
-- `index.html` — main portfolio page
-- `certificates.html` — certificates gallery
-- `hire-me.html` — hire-me page
-- `styles.css` — main theme; `portfolio-update.css` — additive styles for newer sections
-- `assets/` — profile photo and certificate images
-- `resume.pdf` — downloadable resume
+## Pages
+
+- `index.html` — main portfolio (hero, about, experience, projects, skills, certifications, education, contact)
+- `certificates.html` — certificates & achievements
+- `hire-me.html` — hire-me pitch with key metrics
+- `resume.pdf` — downloadable résumé
 
 ## Contact
 
 - Email: suryanshthakurwk@gmail.com
 - LinkedIn: https://www.linkedin.com/in/suryanshthakur1811
 - GitHub: https://github.com/beingcrazyasalways
-- Location: Delhi NCR, India

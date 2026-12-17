@@ -1,216 +1,94 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Certificates — Suryansh Thakur</title>
-    <meta name="description" content="Certificates of Suryansh Thakur, including the Google Cybersecurity Professional Certificate (January 2026).">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="certificates.css">
-    <link rel="stylesheet" href="portfolio-update.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certificates — Suryansh Thakur</title>
+<meta name="description" content="Certifications of Suryansh Thakur: Google Cybersecurity Professional Certificate (Jan 2026), programming, web development and digital marketing certificates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-<body class="certificates-page">
-    <header class="header">
-        <div class="container">
-            <nav class="navbar">
-                <a href="index.html" class="nav-brand">
-                    <span class="highlight">S</span>uryansh <span class="highlight">T</span>hakur
-                </a>
-                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
-                    <i class="fas fa-moon"></i>
-                </button>
-                <a href="index.html" class="back-btn">
-                    <i class="fas fa-arrow-left"></i> Back to Portfolio
-                </a>
-            </nav>
-        </div>
-    </header>
+<body>
 
-    <section class="certificates-showcase">
-        <div class="container">
-            <div class="section-header">
-                <i class="fas fa-certificate section-icon"></i>
-                <h2 class="section-title">My Certificates</h2>
-                <p class="section-subtitle">Professional certification and learning milestones</p>
-            </div>
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="logo" href="index.html">Suryansh<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="index.html#projects">Projects</a></li>
+      <li><a href="index.html#skills">Skills</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <a class="btn btn-primary btn-sm" href="resume.pdf" download>Download Résumé</a>
+    <button class="burger" aria-label="Menu">☰</button>
+  </div>
+</nav>
 
-            <div class="certificates-grid">
-                <!-- Google Cybersecurity Professional Certificate (featured) -->
-                <div class="certificate-card featured-cert">
-                    <div class="certificate-info">
-                        <h3><i class="fas fa-shield-alt"></i> Google Cybersecurity Professional Certificate</h3>
-                        <p class="issuer">Google</p>
-                        <p class="certificate-date">January 2026</p>
-                        <p>Professional certificate covering cybersecurity foundations including network security, threat detection and incident response — complementing my B.Tech specialisation in Cyber Security from Lovely Professional University.</p>
-                    </div>
-                </div>
+<header class="page-hero">
+  <div class="glow glow-a"></div>
+  <div class="container">
+    <span class="section-tag">Certifications</span>
+    <h1>Certificates &amp; <span class="grad-text">achievements</span></h1>
+    <p>Professional certification and continuous learning across cybersecurity, programming, web development and digital marketing.</p>
+  </div>
+</header>
 
-                <div class="certificate-card">
-                    <div class="certificate-image">
-                        <img src="assets/certificates/cipher-schools.jpg" alt="Web Development Certificate">
-                    </div>
-                    <div class="certificate-info">
-                        <h3>Web Development</h3>
-                        <p class="issuer">CipherSchools</p>
-                        <p class="certificate-date">July 2024</p>
-                        <div class="certificate-actions">
-                            <a href="assets/certificates/cipher-schools.jpg" class="view-certificate-btn" target="_blank">
-                                <i class="fas fa-external-link-alt"></i>
-                                View Certificate
-                            </a>
-                        </div>
-                    </div>
-                </div>
+<section style="padding-top:20px">
+  <div class="container">
+    <div class="cert-feature reveal">
+      <div class="cert-badge">🏅</div>
+      <div>
+        <h3>Google Cybersecurity Professional Certificate</h3>
+        <p>Completed January 2026. A multi-course program covering security foundations, network security, Linux and SQL basics, threat detection, and incident response — directly aligned with my B.Tech specialisation in Cyber Security.</p>
+      </div>
+    </div>
 
-                <div class="certificate-card">
-                    <div class="certificate-image">
-                        <img src="assets/certificates/google-digital.jpg" alt="Google Digital Marketing Certificate">
-                    </div>
-                    <div class="certificate-info">
-                        <h3>Google Digital Marketing</h3>
-                        <p class="issuer">Google Digital Garage</p>
-                        <p class="certificate-date">March 2023</p>
-                        <div class="certificate-actions">
-                            <a href="assets/certificates/google-digital.jpg" class="view-certificate-btn" target="_blank">
-                                <i class="fas fa-external-link-alt"></i>
-                                View Certificate
-                            </a>
-                        </div>
-                    </div>
-                </div>
+    <div class="cert-grid reveal-group" style="grid-template-columns:repeat(3,1fr)">
+      <figure class="cert-thumb"><img src="assets/certificates/cipher-schools.jpg" alt="CipherSchool C++ with DSA certificate"><figcaption>CipherSchool — C++ with DSA</figcaption></figure>
+      <figure class="cert-thumb"><img src="assets/certificates/hackerrank-python.jpg" alt="HackerRank Python certificate"><figcaption>HackerRank — Python</figcaption></figure>
+      <figure class="cert-thumb"><img src="assets/certificates/google-digital.jpg" alt="Google Digital Marketing certificate"><figcaption>Google Digital Garage — Digital Marketing</figcaption></figure>
+      <figure class="cert-thumb"><img src="assets/certificates/great-learning-html.jpg" alt="Great Learning HTML certificate"><figcaption>Great Learning — HTML</figcaption></figure>
+      <figure class="cert-thumb"><img src="assets/certificates/great-learning-css.jpg" alt="Great Learning CSS certificate"><figcaption>Great Learning — CSS</figcaption></figure>
+      <figure class="cert-thumb"><img src="assets/certificates/linkedin-cloud.jpg" alt="LinkedIn Learning cloud certificate"><figcaption>LinkedIn Learning — Cloud</figcaption></figure>
+    </div>
 
-                <div class="certificate-card">
-                    <div class="certificate-image">
-                        <img src="assets/certificates/great-learning-html.jpg" alt="Front End Development HTML Certificate">
-                    </div>
-                    <div class="certificate-info">
-                        <h3>Front End Development — HTML</h3>
-                        <p class="issuer">Great Learning Academy</p>
-                        <p class="certificate-date">January 2023</p>
-                        <div class="certificate-actions">
-                            <a href="assets/certificates/great-learning-html.jpg" class="view-certificate-btn" target="_blank">
-                                <i class="fas fa-external-link-alt"></i>
-                                View Certificate
-                            </a>
-                        </div>
-                    </div>
-                </div>
+    <div class="grid-3 reveal-group" style="margin-top:26px">
+      <article class="card tilt">
+        <div class="icon">🎓</div>
+        <h3>WordPress Development</h3>
+        <p>Certified WordPress development training — theme customisation, plugin integration and website optimisation, applied in freelance client work since 2025.</p>
+      </article>
+      <article class="card tilt">
+        <div class="icon">📈</div>
+        <h3>Sales &amp; Marketing</h3>
+        <p>HubSpot Introduction to Sales and digital marketing training, applied while leading sales &amp; marketing at LPU's Division of Youth Capital.</p>
+      </article>
+      <article class="card tilt">
+        <div class="icon">🏆</div>
+        <h3>Academic &amp; Leadership</h3>
+        <p>B.Tech CSE (Cyber Security), LPU 2026 — CGPA 7.67/10. Head of Sales &amp; Marketing, Division of Youth Capital (2023–2026); Marketing &amp; Website Manager, Vidyut Technology (2024–2025).</p>
+      </article>
+    </div>
 
-                <div class="certificate-card">
-                    <div class="certificate-image">
-                        <img src="assets/certificates/great-learning-css.jpg" alt="Front End Development CSS Certificate">
-                    </div>
-                    <div class="certificate-info">
-                        <h3>Front End Development — CSS</h3>
-                        <p class="issuer">Great Learning Academy</p>
-                        <p class="certificate-date">January 2023</p>
-                        <div class="certificate-actions">
-                            <a href="assets/certificates/great-learning-css.jpg" class="view-certificate-btn" target="_blank">
-                                <i class="fas fa-external-link-alt"></i>
-                                View Certificate
-                            </a>
-                        </div>
-                    </div>
-                </div>
+    <div style="text-align:center;margin-top:48px" class="reveal">
+      <a class="btn btn-primary" href="index.html#contact">Get in Touch</a>
+      <a class="btn btn-ghost" href="index.html">← Back to Portfolio</a>
+    </div>
+  </div>
+</section>
 
-                <div class="certificate-card">
-                    <div class="certificate-image">
-                        <img src="assets/certificates/great-learning-sql.jpg" alt="SQL for Data Science Certificate">
-                    </div>
-                    <div class="certificate-info">
-                        <h3>SQL for Data Science</h3>
-                        <p class="issuer">Great Learning Academy</p>
-                        <p class="certificate-date">May 2023</p>
-                        <div class="certificate-actions">
-                            <a href="assets/certificates/great-learning-sql.jpg" class="view-certificate-btn" target="_blank">
-                                <i class="fas fa-external-link-alt"></i>
-                                View Certificate
-                            </a>
-                        </div>
-                    </div>
-                </div>
+<footer>
+  <div class="container footer-inner">
+    <span>© 2026 Suryansh Thakur · Delhi NCR, India</span>
+    <span><a href="index.html">Home</a> · <a href="hire-me.html">Hire Me</a></span>
+  </div>
+</footer>
 
-                <div class="certificate-card">
-                    <div class="certificate-image">
-                        <img src="assets/certificates/hackerrank-python.jpg" alt="Python Basic Certificate">
-                    </div>
-                    <div class="certificate-info">
-                        <h3>Python (Basic)</h3>
-                        <p class="issuer">HackerRank</p>
-                        <p class="certificate-date">December 2022</p>
-                        <div class="certificate-actions">
-                            <a href="assets/certificates/hackerrank-python.jpg" class="view-certificate-btn" target="_blank">
-                                <i class="fas fa-external-link-alt"></i>
-                                View Certificate
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="certificate-card">
-                    <div class="certificate-image">
-                        <img src="assets/certificates/linkedin-cloud.jpg" alt="UI/UX Design Certificate">
-                    </div>
-                    <div class="certificate-info">
-                        <h3>UI/UX Design</h3>
-                        <p class="issuer">LinkedIn Learning</p>
-                        <p class="certificate-date">March 2023</p>
-                        <div class="certificate-actions">
-                            <a href="assets/certificates/linkedin-cloud.jpg" class="view-certificate-btn" target="_blank">
-                                <i class="fas fa-external-link-alt"></i>
-                                View Certificate
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-left">
-                    <div class="social-links">
-                        <a href="https://www.linkedin.com/in/suryanshthakur1811" target="_blank" rel="noopener" aria-label="LinkedIn">
-                            <i class="fab fa-linkedin-in"></i>
-                        </a>
-                        <a href="https://github.com/beingcrazyasalways" target="_blank" rel="noopener" aria-label="GitHub">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        <a href="mailto:suryanshthakurwk@gmail.com" aria-label="Email">
-                            <i class="fas fa-envelope"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="footer-center">
-                    <div class="footer-buttons">
-                        <a href="hire-me.html" class="footer-btn hire-btn">
-                            <i class="fas fa-heart"></i>
-                            Hire Me
-                        </a>
-                        <a href="resume.pdf" class="footer-btn resume-btn" download>
-                            <i class="fas fa-download"></i>
-                            Download Resume
-                        </a>
-                        <a href="certificates.html" class="footer-btn cert-btn">
-                            <i class="fas fa-certificate"></i>
-                            View Certificates
-                        </a>
-                    </div>
-                    <p class="copyright">© 2026 Suryansh Thakur. All rights reserved.</p>
-                </div>
-                <div class="footer-right">
-                    <a href="index.html#home" class="back-to-top">
-                        <i class="fas fa-arrow-up"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <script src="certificates.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
