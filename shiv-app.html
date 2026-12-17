@@ -12,8 +12,15 @@
   .title{position:relative;text-align:center;padding:22px 16px 4px}
   .title h1{margin:0;font-size:30px;letter-spacing:.02em}
   .title p{margin:6px 0 0;opacity:.85;font-size:15px}
-  .char{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);height:min(52dvh,460px);aspect-ratio:176/317}
+  .char{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);height:min(52dvh,460px);aspect-ratio:100/180}
   .char canvas{width:100%;height:100%;display:block}
+  /* hologram projection treatment */
+  .char{filter:drop-shadow(0 0 12px rgba(64,224,255,.55)) drop-shadow(0 0 30px rgba(64,224,255,.28)) brightness(1.06) saturate(1.08);opacity:.94;animation:holoFloat 4.2s ease-in-out infinite,holoFlicker 7s linear infinite}
+  .char::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(140,240,255,.12) 0 1px,transparent 1px 4px);mix-blend-mode:screen;pointer-events:none}
+  .char::before{content:"";position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);width:170%;height:40px;background:linear-gradient(to top,rgba(64,224,255,.32),rgba(64,224,255,0));clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);pointer-events:none}
+  @keyframes holoFloat{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-6px)}}
+  @keyframes holoFlicker{0%,92%,96.5%,100%{opacity:.94}93.5%{opacity:.76}95%{opacity:.87}}
+  @media(prefers-reduced-motion:reduce){.char{animation:none;opacity:.97}}
   .panel{background:#111a28;border-top:1px solid rgba(255,255,255,.08);padding:14px 16px 18px}
   .msgs{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:8px;min-height:74px}
   .m{max-width:82%;padding:9px 12px;border-radius:14px;font-size:15px;line-height:1.45}
@@ -31,7 +38,7 @@
     <img class="bg" src="assets/backdrop.webp" alt="">
     <div class="shade"></div>
     <div class="title"><h1>Shiv AI</h1><p>Hi, I'm Suryansh — Shiv is my pet name. Ask me anything about my work.</p></div>
-    <div class="char"><canvas id="shivCanvas" width="176" height="317" aria-label="Animated Shiv character"></canvas></div>
+    <div class="char"><canvas id="shivCanvas" width="100" height="180" aria-label="Animated Shiv character"></canvas></div>
   </section>
   <section class="panel" aria-label="Chat with Shiv">
     <div class="msgs" id="msgs">
@@ -39,12 +46,12 @@
     </div>
     <div class="row">
       <input id="q" type="text" placeholder="Ask about my projects, skills, experience…" aria-label="Your question">
-      <button class="ghost" id="micBtn" type="button">🎤 Speak</button>
+      <!-- voice paused: mic hidden until VOICE_ENABLED returns -->
       <button id="sendBtn" type="button">Send</button>
     </div>
-    <p class="hint">Shiv answers from Suryansh's real profile, in his own recorded voice.</p>
+    <p class="hint">Shiv answers from Suryansh's real profile. Voice is paused for now — text answers with gestures.</p>
   </section>
-<script src="assets/shiv-app/shiv-engine.js"></script>
+<script src="assets/shiv-app/shiv-engine.js?v=15"></script>
 <script>
   var engine = ShivEngine.create(document.getElementById('shivCanvas'), {
     sprites: 'assets/shiv-app/sprites/',
@@ -55,11 +62,10 @@
   });
   var msgs = document.getElementById('msgs');
   function add(text, who) { var d = document.createElement('div'); d.className = 'm ' + who; d.textContent = text; msgs.appendChild(d); }
+  var VOICE_ENABLED = false; /* voice paused: gesture-only answers, no lip-sync */
   function demoSpeak() {
-    engine.setState('speak');
-    var t0 = performance.now();
-    engine.setSpeaking(function () { var t = (performance.now() - t0) / 1000; return Math.max(0, Math.min(1, Math.abs(Math.sin(t * 7.3)) * (0.55 + 0.45 * Math.sin(t * 2.1)))); });
-    setTimeout(function () { engine.setSpeaking(null); engine.setState('present'); setTimeout(function () { engine.setState('idle'); }, 1400); }, 2600);
+    engine.setState('present');
+    setTimeout(function () { engine.setState('idle'); }, 1800);
   }
   document.getElementById('sendBtn').addEventListener('click', function () {
     var q = document.getElementById('q'); if (!q.value.trim()) return;
@@ -67,7 +73,6 @@
     add("Great question — here's the short version from my profile. (Full knowledge base wires in next.)", 'bot');
     demoSpeak();
   });
-  document.getElementById('micBtn').addEventListener('click', demoSpeak);
 </script>
 </body>
 </html>
