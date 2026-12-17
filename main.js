@@ -59,12 +59,16 @@ function dockScaleForDistance(d){d=Math.abs(d||0);if(d>=150)return 1;if(d<=50)re
   try{document.dispatchEvent(new CustomEvent('atlas:dockstate',{detail:{hidden:h}}));}catch(e){}
  }
  function show(){setHidden(false);}
+ var accumDown=0,accumUp=0;
  function onScroll(){
   var y=window.scrollY||0,dy=y-lastY;lastY=y;
-  if(y<80){show();return;}
+  if(y<80){accumDown=0;accumUp=0;show();return;}
   if(menu&&menu.classList.contains('open')){show();return;}
-  if(dy>4&&y>120)setHidden(true);
-  else if(dy<-8)show();
+  /* cumulative-distance thresholds: slow scrolls move <4px/frame, so a
+     per-frame delta test never hides the dock. Hide after 120px of
+     accumulated downward travel; show after 24px accumulated upward. */
+  if(dy>0){accumDown+=dy;accumUp=0;if(accumDown>=120&&y>120)setHidden(true);}
+  else if(dy<0){accumUp-=dy;accumDown=0;if(accumUp>=24)show();}
  }
  window.addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;onScroll();});},{passive:true});
  strip.addEventListener('pointerdown',function(){show();});
@@ -113,7 +117,7 @@ function legacyWorkshopSlugs(){
     canonical array, object maps {slug:true}, comma strings, per-demo keys
     (atlas-visited-<slug> etc.), and stamps already rendered in the DOM. */
  var found={};
- function add(slug){if(slug&&WORK_DOMAINS[slug])found[slug]=1;}
+ function add(slug){if(slug&&Object.prototype.hasOwnProperty.call(WORK_DOMAINS,slug))found[slug]=1;}
  function addAny(v){
   if(!v)return;
   if(Array.isArray(v)){v.forEach(add);return;}
@@ -142,24 +146,31 @@ function legacyWorkshopSlugs(){
 function syncWorkshops(){
  var seen={},out=[];
  legacyWorkshopSlugs().forEach(function(slug){if(!seen[slug]){seen[slug]=1;out.push(slug);}});
- workSeen.forEach(function(slug){if(WORK_DOMAINS[slug]&&!seen[slug]){seen[slug]=1;out.push(slug);}});
+ workSeen.forEach(function(slug){if(Object.prototype.hasOwnProperty.call(WORK_DOMAINS,slug)&&!seen[slug]){seen[slug]=1;out.push(slug);}});
  workSeen=out.slice(0,10);jstore('atlas-workshops',workSeen);
  var dseen={},dout=[];workSeen.forEach(function(slug){var d=WORK_DOMAINS[slug];if(d&&!dseen[d]){dseen[d]=1;dout.push(d);}});
  domainsSeen=dout;jstore('atlas-domains',domainsSeen);
  return workSeen.length;
 }
-function renderHUD(){syncWorkshops();if(hudZ)hudZ.textContent=zonesSeen.length+'/8';if(hudW)hudW.textContent=workSeen.length+'/10';if(hudDots){hudDots.innerHTML='';for(var i=0;i<8;i++){var d=document.createElement('i');if(i<zonesSeen.length)d.className='on';hudDots.appendChild(d);}}
+function renderHUD(){syncWorkshops();
 document.querySelectorAll('[data-workshop]').forEach(function(c){c.classList.toggle('visited',workSeen.indexOf(c.getAttribute('data-workshop'))>=0);});
+/* Two-phase count: stamps render from the first sync; recount AFTER they
+   are in the DOM so visible VISITED stamps and the counter can never
+   disagree (ordering bug: counting stamps before they render). */
+var before=workSeen.length;syncWorkshops();
+if(workSeen.length!==before)document.querySelectorAll('[data-workshop]').forEach(function(c){c.classList.toggle('visited',workSeen.indexOf(c.getAttribute('data-workshop'))>=0);});
+if(hudZ)hudZ.textContent=zonesSeen.length+'/8';if(hudW)hudW.textContent=workSeen.length+'/10';if(hudDots){hudDots.innerHTML='';for(var i=0;i<8;i++){var d=document.createElement('i');if(i<zonesSeen.length)d.className='on';hudDots.appendChild(d);}}
 var fin=document.getElementById('finale');if(fin&&zonesSeen.length>=8)fin.hidden=false;
 if(window.scrollY>240)showHUD();}
 function seeZone(name){if(!name)return;if(zonesSeen.indexOf(name)<0){zonesSeen.push(name);jstore('atlas-zones',zonesSeen);renderHUD();toastKey('toast.zoneDiscovered',{zone:zoneLabel(name)});if(zonesSeen.length===1)award('First Click');if(zonesSeen.length===4)award('Zone Explorer');if(name==='The Inspection Post')toastKey('toast.inspectionFound');if(zonesSeen.length>=8){award('Atlas Complete');toastKey('toast.atlasComplete');}}}
 var WORK_DOMAINS={'echo-ai-assistant':'ai','seo-geo-audit-toolkit':'seo','phishing-awareness-trainer':'cyber','social-media-planner':'social','crm-pipeline-dashboard':'crm','ai-workflow-automation':'ai','campaign-roi-calculator':'social','ai-support-copilot':'ai','soc-log-triage':'cyber','atlas-runner':'game-dev'};
-function seeWork(slug,domain){if(!slug||!WORK_DOMAINS[slug])return;try{localStorage.setItem('atlas-visit-'+slug,'1');}catch(e){}syncWorkshops();if(workSeen.indexOf(slug)<0){workSeen.push(slug);jstore('atlas-workshops',workSeen);renderHUD();toastKey('toast.workshopVisited',{workshop:workLabel(slug)});award('Workshop Visitor');if(domainsSeen.length>=4)award('All Domains');if(workSeen.length>=10)toastKey('toast.allWorkshops');}}
+function seeWork(slug,domain){if(!slug||!Object.prototype.hasOwnProperty.call(WORK_DOMAINS,slug))return;try{localStorage.setItem('atlas-visit-'+slug,'1');}catch(e){}syncWorkshops();if(workSeen.indexOf(slug)<0){workSeen.push(slug);jstore('atlas-workshops',workSeen);renderHUD();toastKey('toast.workshopVisited',{workshop:workLabel(slug)});award('Workshop Visitor');if(domainsSeen.length>=4)award('All Domains');if(workSeen.length>=10)toastKey('toast.allWorkshops');}}
 window.addEventListener('storage',function(e){if(!e.key||e.key.indexOf('atlas-')===0)renderHUD();});
 window.addEventListener('pageshow',function(){renderHUD();});
 window.addEventListener('focus',function(){renderHUD();});
 document.addEventListener('visibilitychange',function(){if(!document.hidden)renderHUD();});
 renderHUD();
+document.addEventListener('DOMContentLoaded',function(){renderHUD();});
 window.AtlasHUD={sync:renderHUD,count:function(){return workSeen.length;},slugs:function(){return workSeen.slice();}};
 /* catch late demo writes / bfcache restores in the first seconds after load */
 var _hudSyncN=0;var _hudSyncT=setInterval(function(){renderHUD();if(++_hudSyncN>=6)clearInterval(_hudSyncT);},800);
@@ -206,6 +217,7 @@ window.AtlasFilters={apply:applyFilter,count:function(f){var n=0;document.queryS
 document.querySelectorAll('a[href$="resume.pdf"], a[href$="resume-ja.pdf"]').forEach(function(a){a.addEventListener('click',function(){award('CV Downloaded');});});
 /* Easter egg */
 var photo=document.getElementById('profilePhoto'),clicks=0,egg=document.getElementById('eggNote');
+if(photo){photo.addEventListener('error',function(){var src=photo.parentElement&&photo.parentElement.querySelector('source');if(src){src.remove();photo.src='assets/profile-v3.jpg';}});}
 if(photo)photo.addEventListener('click',function(){clicks++;if(clicks>=3){if(egg)egg.hidden=false;award('Easter Egg Found');clicks=0;}});
 var ec=document.getElementById('eggClose');if(ec&&egg)ec.addEventListener('click',function(){egg.hidden=true;});
 /* Counters: start when visible, ease out from a sensible floor, exact final values */
@@ -232,7 +244,16 @@ var cl=document.getElementById('copyLink');if(cl)cl.addEventListener('click',fun
 if(window.AtlasI18n&&window.AtlasI18n.onChange){window.AtlasI18n.onChange(function(l){renderBadges();rerenderToasts();renderRole();clock();renderHUD();toastKey('toast.langChanged',{lang:l==='ja'?'日本語':'English'});});}
 /* Shortcuts */
 var targets=['#story','#projects','#experience','#trophies','#skills','#library','#inspection','#faq'];
-document.addEventListener('keydown',function(e){if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;if(e.key>='1'&&e.key<='8'){var el=document.querySelector(targets[+e.key-1]);if(el){seeZone(el.getAttribute('data-zone-section'));el.scrollIntoView({behavior:reduced?'auto':'smooth'});}}if(e.key==='t'||e.key==='T'){if(toggle)toggle.click();}if(e.key==='?'){var h=document.getElementById('shortcutsHelp');if(h)h.hidden=!h.hidden;}});
+function shortcutsOn(){return store('atlas-shortcuts')!=='off';}
+var scToggle=document.getElementById('shortcutsToggle');
+if(scToggle){scToggle.checked=shortcutsOn();scToggle.addEventListener('change',function(){store('atlas-shortcuts',scToggle.checked?'on':'off');});}
+document.addEventListener('keydown',function(e){
+ var tag=e.target&&e.target.tagName;
+ if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||(e.target&&e.target.isContentEditable))return; /* never fire while typing */
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key==='?'&&!(e.target&&e.target.closest&&e.target.closest('input,textarea,select'))){var h=document.getElementById('shortcutsHelp');if(h)h.hidden=!h.hidden;return;} /* help stays reachable so the off-switch can be found */
+ if(!shortcutsOn())return; /* WCAG 2.1.4: single-key shortcuts can be turned off */
+ if(e.key>='1'&&e.key<='8'){var el=document.querySelector(targets[+e.key-1]);if(el){seeZone(el.getAttribute('data-zone-section'));el.scrollIntoView({behavior:reduced?'auto':'smooth'});}}if(e.key==='t'||e.key==='T'){if(toggle)toggle.click();}});
 /* Tilt (fine pointers, motion ok) */
 if(!reduced&&window.matchMedia('(pointer:fine)').matches){document.querySelectorAll('.proj').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(700px) rotateY('+(x*4)+'deg) rotateX('+(-y*4)+'deg)';});c.addEventListener('mouseleave',function(){c.style.transform='';});});
 var ring=document.getElementById('cursorRing');if(ring){ring.hidden=false;document.addEventListener('mousemove',function(e){ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';});}}
@@ -241,8 +262,9 @@ var ring=document.getElementById('cursorRing');if(ring){ring.hidden=false;docume
    well before the element reaches the viewport, and a safety timer
    reveals everything so no section can stay blank. */
 (function(){
- var els=Array.prototype.slice.call(document.querySelectorAll('section .card, section .proj'));
+ var els=Array.prototype.slice.call(document.querySelectorAll('section .card, section .proj')).filter(function(el){return !el.querySelector('#profilePhoto');}); /* hero photo card is never reveal-gated (blank-photo bug) */
  function revealAll(){els.forEach(function(el){el.classList.add('revealed');el.style.opacity='1';el.style.transform='none';});}
+ window.addEventListener('pageshow',function(){revealAll();}); /* bfcache return: never leave content at reveal-init opacity */
  if(reduced||!('IntersectionObserver' in window)){revealAll();return;}
  els.forEach(function(el){el.classList.add('reveal-init');});
  var rio=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('revealed');rio.unobserve(en.target);}});},{threshold:.01,rootMargin:'0px 0px 22% 0px'});
@@ -275,13 +297,15 @@ var ring=document.getElementById('cursorRing');if(ring){ring.hidden=false;docume
  function loadStyle(href){return new Promise(function(res,rej){var l=document.createElement('link');l.rel='stylesheet';l.href=href;l.onload=function(){res(true);};l.onerror=function(){rej(new Error('style '+href));};document.head.appendChild(l);});}
  function loadScript(src,timeoutMs){return new Promise(function(res,rej){var sc=document.createElement('script');sc.src=src;sc.defer=true;var done=false;var to=setTimeout(function(){if(!done){done=true;rej(new Error('timeout '+src));}},timeoutMs||8000);sc.onload=function(){if(!done){done=true;clearTimeout(to);res(true);}};sc.onerror=function(){if(!done){done=true;clearTimeout(to);rej(new Error('script '+src));}};document.body.appendChild(sc);});}
  function loadShiv(openOnLoad){
+  if(window.Shiv){state.loaded=true;document.documentElement.classList.add('shiv-loaded');if(pill)pill.remove();if(openOnLoad)window.Shiv.openChat();return Promise.resolve(true);} /* shiv.html loads shiv.js directly */
   if(state.loaded){if(openOnLoad&&window.Shiv)window.Shiv.openChat();return Promise.resolve(true);}
   if(state.loading)return Promise.resolve(false);
   state.loading=true;state.error=null;setPill('loading');
   if(openOnLoad)window.__shivOpenOnLoad=true;
-  return Promise.all([loadStyle('shiv.css?v=11').catch(function(){return true;}),loadScript('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',6000).then(function(){state.three=true;},function(){state.three=false;})])
-   .then(function(){if(state.three&&document.getElementById('hero-canvas'))return loadScript('hero.js?v=11',4000).catch(function(){return true;});return true;})
-   .then(function(){return loadScript('shiv.js?v=11',8000);})
+  return loadStyle('shiv.css?v=14').catch(function(){return true;})
+   .then(function(){if(document.getElementById('hero-canvas'))return loadScript('hero.js?v=14',4000).catch(function(){return true;});return true;})
+   .then(function(){return loadScript('assets/shiv-app/shiv-engine.js?v=14',8000);})
+   .then(function(){return loadScript('shiv.js?v=14',8000);})
    .then(function(){state.loaded=true;state.loading=false;document.documentElement.classList.add('shiv-loaded');if(pill)pill.remove();return true;})
    .catch(function(e){state.loading=false;state.error=String(e&&e.message||e);setPill('paused');return false;});
  }
@@ -291,6 +315,13 @@ var ring=document.getElementById('cursorRing');if(ring){ring.hidden=false;docume
   else setTimeout(run,1200);
  }
  function evaluate(){
+  /* Shiv AI page: Shiv IS the page — never gate him behind the network
+     check (live blocker: slow-connection detection left "Loading Shiv…"
+     stuck forever). Load immediately. */
+  if(document.getElementById('shiv-page')){if(!state.loaded&&!state.loading)loadShiv(false);
+   /* watchdog: the loading indicator must never stick, even if shiv.js fails to load */
+   setTimeout(function(){var ld=document.getElementById('shivLoading');if(ld&&!document.querySelector('.shiv-svg')){ld.innerHTML='';var sp=document.createElement('span');sp.textContent=t('common.chatShiv');ld.appendChild(sp);var im=document.createElement('img');im.src='assets/og-shiv.png';im.alt='Shiv';im.style.maxWidth='220px';im.style.borderRadius='16px';ld.appendChild(im);}},6000);
+   return;}
   state.slow=isSlowConnection(conn())||navigator.onLine===false;
   document.documentElement.classList.toggle('shiv-slow',state.slow);
   if(state.slow){setPill(navigator.onLine===false?'paused':'ready');return;}
