@@ -108,13 +108,13 @@ footer{border-top:1px solid var(--line);padding:64px 0 96px}.footer-cta{font-fam
  .hud .dots,.hud .hud-wa{display:none}
  .toasts{right:8px;left:8px;max-width:none}
  .stats{grid-template-columns:1fr 1fr}
- .grid2,.grid3,.process{grid-template-columns:1fr}
+ .grid2,.grid3,.process{grid-template-columns:1fr 1fr}
  .hero-grid{grid-template-columns:1fr}
  .map-list{grid-template-columns:1fr 1fr}
  .ps-card{margin-top:10vh}
 }
-@media(max-width:420px){.map-list{grid-template-columns:1fr}}
-@media(min-width:641px) and (max-width:900px){.hero-grid{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.map-list{grid-template-columns:1fr}.grid2,.grid3,.process{grid-template-columns:1fr}}
+@media(min-width:641px) and (max-width:900px){.hero-grid{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}}
 @media(min-width:901px) and (max-width:1100px){.grid3{grid-template-columns:1fr 1fr}.hero-grid{grid-template-columns:1.1fr .9fr}}
 @media(min-width:1101px) and (max-width:1600px){.grid3{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:1601px) and (max-width:2560px){body{font-size:1.05rem}}
@@ -195,7 +195,7 @@ html[lang="ja"] .hud{letter-spacing:0}
 /* Zone buttons: 2 columns at 540px, 1 column only <=420px */
 @media(max-width:700px){.map-list{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.map-list{grid-template-columns:1fr 1fr}}
-@media(max-width:420px){.map-list{grid-template-columns:1fr}}
+@media(max-width:420px){.map-list{grid-template-columns:1fr}.grid2,.grid3,.process{grid-template-columns:1fr}}
 /* Toasts clear of HUD/Shiv stack */
 .toasts{bottom:calc(196px + env(safe-area-inset-bottom,0px))}
 @media(max-width:767px){.toasts{bottom:calc(252px + env(safe-area-inset-bottom,0px));left:8px;right:8px}}
@@ -279,17 +279,24 @@ html[lang="ja"] .dock-label{letter-spacing:0}
 
 /* ===== v10.1: dock auto-hide, HUD compact, zone grid, JA hero ===== */
 .dock{transition:transform .25s ease,opacity .25s ease}
-.dock.dock-hidden{transform:translate(-50%,-160%)!important;opacity:0;pointer-events:none}
+html.dock-hidden .dock{transform:translate(-50%,-160%)!important;opacity:0;pointer-events:none}
 .dock-topstrip{position:fixed;top:0;left:0;right:0;height:28px;z-index:111;pointer-events:none}
 .dock-topstrip.active{pointer-events:auto}
 @media(prefers-reduced-motion:reduce){.dock{transition:none}}
 html[lang="ja"] .hero{padding-top:150px}
 @media(max-width:700px){
+ .hero{padding-bottom:110px} /* HUD clears the hero photo on small screens */
  .hud{flex-wrap:wrap;white-space:normal;row-gap:2px;column-gap:10px;max-width:calc(100vw - 170px);border-radius:18px;padding:6px 12px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}
  .hud>*{flex:0 0 auto}
  .mapboard{padding-bottom:110px}
 }
 .mapboard .map-list{display:grid;gap:10px}
 .mapboard .map-list .zone-btn{min-width:0;width:100%}
+@media(min-width:341px) and (max-width:700px){.mapboard .map-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:340px){.mapboard .map-list{grid-template-columns:minmax(0,1fr)!important}}
+
 @media(min-width:421px) and (max-width:700px){.mapboard .map-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:420px){.mapboard .map-list{grid-template-columns:minmax(0,1fr)!important}}
+
+html.dock-hidden .dock{visibility:hidden;transition:transform .35s ease,opacity .35s ease,visibility 0s .35s}
+.dock{transition:transform .35s ease,opacity .35s ease,visibility 0s}

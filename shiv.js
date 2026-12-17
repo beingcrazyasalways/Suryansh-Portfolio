@@ -13,11 +13,12 @@ function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionSt
 var DICT={
 en:{
  'ui.name':'Shiv','ui.tagline':"Suryansh's virtual self",'ui.chat':'Chat with Shiv','ui.ask':'Ask me anything…','ui.send':'Send',
+ 'ui.tapToTalk':'Tap Shiv to talk',
  'ui.greet':"Hi! I'm Suryansh — well, Shiv, my virtual self. Ask me anything about my work!",
  'ui.greetSub':"I can talk about my projects, skills and experience — or walk you around the Atlas. Switch to Voice mode to hear me speak.",
- 'ui.note':"I'm Shiv — Suryansh's virtual self, scripted from his verified CV facts. For anything else, talk to the real me on email.",
- 'ui.privacy':'Voice uses your browser\u2019s speech service; Shiv stores no audio. Mic starts only when you tap it.',
- 'ui.voiceOn':'Voice: On','ui.voiceOff':'Voice: Off','ui.modeText':'Chat mode','ui.musicOn':'Background music on','ui.musicOff':'Background music off','ui.music':'Music','ui.modeVoice':'Voice mode','ui.modeHint':'Prefer talking? Switch to Voice mode.','ui.modeTextNote':'Chat mode: silent, typing only.','ui.voiceHint':'Voice mode is on — tap the mic to speak. Shiv will answer out loud.','ui.silentTip':'Tip: if you can\u2019t hear Shiv, check your device isn\u2019t on silent.','ui.voiceInputUnsupported':'Voice input isn\u2019t supported in this browser — type your question and Shiv will still answer out loud.','ui.voiceOutputUnsupported':'Spoken answers aren\u2019t available in this browser, so Shiv will reply in text.','ui.audioRetry':'Sound couldn\u2019t start in this browser. Tap retry to enable Shiv\u2019s voice.','ui.retry':'Retry sound','ui.musicTitle':'Background music','ui.mic':'Voice input','ui.listening':'Listening… speak now',
+ 'ui.note':"I'm Shiv — my virtual self, scripted from my verified CV facts. For anything else, talk to the real me on email.",
+ 'ui.privacy':"Voice answers use my own recorded clips; the mic uses your browser's speech recognition only while you tap it. Shiv stores no audio.",
+ 'ui.voiceOn':'Voice: On','ui.voiceOff':'Voice: Off','ui.modeText':'Chat mode','ui.musicOn':'Background music on','ui.musicOff':'Background music off','ui.music':'Music','ui.modeVoice':'Voice mode','ui.modeHint':'Prefer talking? Switch to Voice mode.','ui.modeTextNote':'Chat mode: silent, typing only.','ui.voiceHint':'Voice mode is on — tap the mic to speak. Shiv answers in my own recorded voice; questions without a recording get a text answer.','ui.silentTip':'Tip: if you can\u2019t hear Shiv, check your device isn\u2019t on silent.','ui.voiceInputUnsupported':'Voice input isn\u2019t supported in this browser — type your question and Shiv will still answer out loud.','ui.voiceOutputUnsupported':'Spoken answers aren\u2019t available in this browser, so Shiv will reply in text.','ui.audioRetry':'Sound couldn\u2019t start in this browser. Tap retry to enable Shiv\u2019s voice.','ui.retry':'Retry sound','ui.musicTitle':'Background music','ui.mic':'Voice input','ui.listening':'Listening… speak now',
  'ui.micDenied':"I couldn't access the microphone — no problem, typing works just as well.",
  'ui.micUnsupported':"Voice input isn't supported in this browser — typing works just as well.",
  'ui.micError':"I didn't catch that. Try again, or type your question.",
@@ -44,7 +45,7 @@ en:{
  'a.greeting':"Hi! I'm Suryansh — Shiv, my virtual self, guiding you around my Atlas. Ask me about my projects, skills, experience or availability — or tap a zone and I'll walk you there.",
  'a.who':"I'm Suryansh Thakur, a Delhi NCR-based technologist working where front-end development, AI automation, SEO/GEO and cybersecurity meet. By day I work as a Tech Support Executive at Kochar Tech in Gurugram (60%+ conversion in my first month, 100% CSAT); I also build WordPress websites as a self-employed developer. I hold a B.Tech in Computer Science (Cyber Security) from Lovely Professional University, 2026, CGPA 7.67/10.",
  'a.background':"My path: B.Tech CSE (Cyber Security) at LPU (2022–2026) with a front-end web and game development focus; three years leading sales and marketing at LPU's Division of Youth Capital; a year running marketing and the website at Vidyut Technology; self-employed WordPress/web and security development since November 2025; and Tech Support Executive at Kochar Tech since August 2026. That mix is why my projects span AI tools, SEO, social media, CRM and security.",
- 'a.education':"I completed my B.Tech in Computer Science and Engineering (Cyber Security) at Lovely Professional University, Jalandhar — 2022 to 2026, CGPA 7.67/10, with a Game Development minor. My interdisciplinary focus was front-end web and game development (coursework included Unity, Blender and Maya; my Atlas Runner demo rebuilds that training as browser 3D in Three.js). Before that: CBSE Class XII Science (2022, 70%) and Class X (2020, 70%) at Greenway Modern School, New Delhi.",
+ 'a.education':"I completed my B.Tech in Computer Science and Engineering (Cyber Security) at Lovely Professional University, Jalandhar — 2022 to 2026, CGPA 7.67/10. My interdisciplinary focus was front-end web and game development (coursework included Unity, Blender and Maya; my Atlas Runner demo rebuilds that training as browser 3D in Three.js). Before that: CBSE Class XII Science (2022, 70%) and Class X (2020, 70%) at Greenway Modern School, New Delhi.",
  'a.experience':"Four stops on my Route Log: Tech Support Executive at Kochar Tech, Gurugram (Aug 2026–present) — CRM data and cloud queries, 60%+ conversion, 100% CSAT. Self-employed WordPress/web and security developer (Nov 2025–present). Head of Sales & Marketing at LPU's Division of Youth Capital (Aug 2023–May 2026). Marketing & Website Manager at Vidyut Technology (Jun 2024–May 2025). Ask me about any one of them.",
  'a.kochar':"At Kochar Tech (Udyog Vihar, Gurugram) I work as a Tech Support Executive in the Tech Support (Phygital) team since August 2026, handling CRM-based data and cloud queries. My results: 60%+ conversion in my first month and a 100% CSAT score. My CRM dashboard and AI Support Copilot demos come straight from this work.",
  'a.selfemployed':"Since November 2025 I've run a self-employed practice building WordPress websites with security, speed, SEO and UX baked in — customised themes and plugins, events, forms and blogs. My ten Atlas workshops grew out of these experiments.",
@@ -60,10 +61,10 @@ en:{
  'a.demo.roi':"The Marketing Campaign ROI Planner — the Trading Desk (Workshop No. 7) plans four channels with leads, revenue and ROAS per channel, break-even insights, ROAS-based budget re-allocation and saved scenarios you can compare.",
  'a.demo.copilot':"The AI Support Copilot — the Night-Shift Console (Workshop No. 8) reads support tickets, detects intent and sentiment with confidence scores and highlighted cues, drafts editable replies, flags escalations and tracks CSAT. Honest note: it's rule-based and on-device — no live AI model — modelled on my Kochar support work.",
  'a.demo.soc':"The SOC Log Triage Console — the Watchtower (Workshop No. 9) simulates a Security Operations Center desk: fictional alerts stream in (brute force, malware, DNS tunnelling), each with transparent rule-based severity scoring and a visible breakdown; you acknowledge, escalate or close them in a triage queue with assignments, filters and MTTR-style stats. All data is fictional — it demonstrates SOC L1 triage workflow, not a specific SIEM product.",
- 'a.demo.atlas':"Atlas Runner — the Trail Run (Workshop No. 10) is a 3D endless runner built with Three.js: you run behind a mini-Shiv through foggy mountain trails across three lanes — jump, slide, ride ramps and collect stamps as the trail speeds up, with generative music. Under the hood: a fixed-timestep game loop, gravity physics, collision checks and procedural spawning with fairness rules, plus level and zone progression. It comes from my B.Tech Game Development minor (coursework included Unity, Blender and Maya) — this is honest browser 3D, not a Unity build, so it runs right in your browser.",
+ 'a.demo.atlas':"Atlas Runner — the Trail Run (Workshop No. 10) is a 3D endless runner built with Three.js: you run behind a mini-Shiv through foggy mountain trails across three lanes — jump, slide, ride ramps and collect stamps as the trail speeds up, with generative music. Under the hood: a fixed-timestep game loop, gravity physics, collision checks and procedural spawning with fairness rules, plus level and zone progression. It comes from my B.Tech game-development focus (coursework included Unity, Blender and Maya) — this is honest browser 3D, not a Unity build, so it runs right in your browser.",
  'a.demoTech':"I hand-built every demo in vanilla HTML, CSS and JavaScript — no build step, no backend, no live AI calls. They run entirely in your browser with sample data and localStorage persistence. The logic is unit-tested, and each demo states its honest limits on the page.",
- 'a.skills':"I work across six toolbelts: Web (HTML5, CSS3, JavaScript, WordPress, Three.js/WebGL, GSAP, Git/GitHub), AI Automation (prompt engineering, workflow automation, AI-assisted support flows), SEO & GEO (technical and on-page SEO, AI-search readiness, content analysis), Security (Nmap, Wireshark, Metasploit, Kali Linux, incident response, log analysis), Support & CRM (CRM-based support, cloud queries, sales pipelines, CSAT-focused service) and Marketing (social planning, campaign ROI, sales leadership) — plus Python, Java and C++.",
- 'a.skills.web':"My web skills: HTML5, CSS3, JavaScript, WordPress (themes/plugins customisation), Three.js/WebGL, GSAP motion, responsive UI and Git/GitHub workflows. This site itself is my proof — vanilla code, no build step.",
+ 'a.skills':"I work across six toolbelts: Web (HTML5, CSS3, JavaScript, WordPress, Three.js/WebGL, Git/GitHub), AI Automation (prompt engineering, workflow automation, AI-assisted support flows), SEO & GEO (technical and on-page SEO, AI-search readiness, content analysis), Security (Nmap, Wireshark, Metasploit, Kali Linux, incident response, log analysis), Support & CRM (CRM-based support, cloud queries, sales pipelines, CSAT-focused service) and Marketing (social planning, campaign ROI, sales leadership) — plus Python, Java and C++.",
+ 'a.skills.web':"My web skills: HTML5, CSS3, JavaScript, WordPress (themes/plugins customisation), Three.js/WebGL, responsive UI and Git/GitHub workflows. This site itself is my proof — vanilla code, no build step.",
  'a.skills.ai':"My AI automation skills: prompt engineering, workflow automation design, AI-assisted support flows and ECHO AI. My demos are honest about method — rule-based and simulated where labelled, never fake 'live AI' claims.",
  'a.skills.seo':"SEO & GEO: technical SEO, on-page SEO, AI-search (GEO) readiness, content and readability analysis — audited with my own toolkit, which scored this site SEO 95/100 and GEO 91/100.",
  'a.skills.security':"My security skills: Nmap, Wireshark, Metasploit, Kali Linux, Linux, incident response, log analysis and phishing awareness — backed by my Cyber Security degree specialisation and the Google Cybersecurity Professional Certificate (Jan 2026).",
@@ -77,7 +78,7 @@ en:{
  'a.hiring':"Next steps are simple: download my CV, or message me on WhatsApp/email with the role. I reply fast — support work trains you that way — and I can interview promptly, then join within 15 days of an offer.",
  'a.interview':"I'm available for interviews now and I can join within 15 days of an offer. The fastest way to set one up is WhatsApp or email — buttons below.",
  'a.contact':"Fastest way to reach me: WhatsApp +91-8595843182 or email suryanshthakurwk@gmail.com. I'm also on LinkedIn (linkedin.com/in/suryanshthakur1811) and GitHub (github.com/beingcrazyasalways). I reply the same day.",
- 'a.socials':"Connect with me everywhere: Instagram @_.suryanshthakur (professional / job-search) and @shivstaysilent (personal — Shiv, like @shivstaysilent, that's where my name comes from!). LinkedIn: linkedin.com/in/suryanshthakur1811. GitHub: github.com/beingcrazyasalways (the Atlas + 10 demo repos). WhatsApp: +91 8595843182. Email: suryanshthakurwk@gmail.com. Portfolio: beingcrazyasalways.github.io/Suryansh-Portfolio. Tap any button below.",
+ 'a.socials':"Connect with me everywhere: Instagram @_.suryanshthakur (professional / job-search) and @shivstaysilent (personal). LinkedIn: linkedin.com/in/suryanshthakur1811. GitHub: github.com/beingcrazyasalways (the Atlas + 10 demo repos). WhatsApp: +91 8595843182. Email: suryanshthakurwk@gmail.com. Portfolio: beingcrazyasalways.github.io/Suryansh-Portfolio. Tap any button below.",
  'chip.connect':'Connect','act.instagramPro':'Instagram (pro)','act.instagramPersonal':'Instagram (personal)','act.portfolio':'Portfolio',
  'a.cv':"Here are both my CVs — the English CV (resume.pdf) and the Japanese 履歴書 (resume-ja.pdf), each one page with all ten live demos linked. I also have tailored versions for SOC, front-end, marketing, support and WordPress roles; email me if you'd like a specific one.",
  'a.why':"Why me? Proof over promises: 60%+ conversion and 100% CSAT in customer-facing tech support, a Cyber Security degree (7.67 CGPA) plus Google's Cybersecurity Certificate, ten working demos you can click right now, and three years of sales/marketing leadership. I can build the page, explain the page, and stay calm when the page breaks at 2 a.m.",
@@ -85,13 +86,13 @@ en:{
  'a.linkedin':"My LinkedIn is linkedin.com/in/suryanshthakur1811 — updated with my Kochar Tech role, all certifications, projects and Open-to-Work for Noida, Gurugram and Delhi.",
  'a.tour':"Let's walk the Atlas: Basecamp (proof numbers) \u2192 Story Ridge \u2192 Workshops (10 demos) \u2192 Route Log (experience) \u2192 Trophy Shelf \u2192 Toolbelt (skills) \u2192 Library (education) \u2192 Inspection Post (self-audit) \u2192 Noticeboard (FAQ). Tap any zone on the map, or say 'take me to Workshops' and I'll walk you there.",
  'a.theme':"The site has two palettes — Midnight Atlas (dark) and Daylight Atlas (light). Use the \u25D0 Theme button in the top bar, press T, or tap below and I'll switch it.",
- 'a.language':"This site speaks English and Japanese — use the EN / \u65E5\u672C\u8A9E switcher in the top bar. I can switch for you below. (I speak English and Hindi fluently; the Japanese site is for Japanese recruiters.)",
+ 'a.language':"This site speaks English and Japanese — use the EN / 日本語 switcher in the top bar. I can switch for you below. (I speak English and Hindi fluently; the Japanese site is for Japanese recruiters.)",
  'a.languages':"I speak English and Hindi fluently. The website is also available in Japanese for Japanese recruiters — tap \u65E5\u672C\u8A9E in the top bar.",
- 'a.game':"The Atlas is a game: click map zones to discover them, collect VISITED stamps on workshops, and unlock 8 badges (First Click, Zone Explorer, Atlas Complete, Workshop Visitor, All Domains, CV Downloaded, Theme Switcher, Easter Egg Found). Keys 1–8 jump between zones, T switches theme. And yes — I walk with you. Workshop No. 10, Atlas Runner, is a playable endless-runner game built from my Game Development minor. There's also a hidden easter egg on his photo… triple-click it.",
+ 'a.game':"The Atlas is a game: click map zones to discover them, collect VISITED stamps on workshops, and unlock badges as you explore. And yes — I walk with you. Workshop No. 10, Atlas Runner, is a playable endless-runner game built from my game-development focus. There's also a hidden easter egg on my photo… triple-click it.",
  'a.inspection':"At the Inspection Post I audited this page with my own SEO+GEO toolkit method: SEO 95/100 and GEO 91/100, with honest deductions (portrait is JPG not WebP; no speakable markup). Every row is verifiable in the page source.",
  'a.debate':"Fun fact: I'm a zonal debate champion who advanced to district level (2020–2022), debating in Hindi and English. Years of listening first and pitching second — useful in support, sales and interviews alike.",
- 'a.hobbies':"My world outside work is mostly building: debating (zonal champion), web and AI-automation experiments (ECHO AI is the project I tinker with most), and game development — it was an interdisciplinary focus of my degree. For anything more personal, ask the real me directly — email below.",
- 'a.private':"That's outside what I can share — I'm a scripted version of Suryansh limited to professional facts. Email the real me directly and I'll happily answer.",
+ 'a.hobbies':"My world outside work is mostly building: debating (zonal champion), web and AI-automation experiments like ECHO AI, and game development — it was an interdisciplinary focus of my degree. For anything more personal, ask the real me directly — email below.",
+ 'a.private':"That's outside what I can share here — I'm scripted from my verified professional facts. Email the real me directly and I'll happily answer.",
  'a.thanks':"Anytime! Anything else — projects, skills, availability — just ask.",
  'a.bye':"See you on the trail! If you'd like to talk to the real me, WhatsApp and email are one tap away.",
  'a.linkFollow':"Here's that one:",
@@ -108,7 +109,7 @@ en:{
  'h.s6':'Last one: what\'s your timeline for filling the role?',
  'h.fit':'Quick fit check from my guidebook: I can join within 15 days, I am Delhi NCR based (Noida/Gurgaon/Delhi), salary is best aligned on a call, and I am fine with 5-day weeks (6 acceptable) and night/rotational shifts. Ask me anything about my fit for your role.',
  'h.summaryTitle':'Screening summary for me',
- 'h.summaryNote':"I'm Shiv, Suryansh's virtual self. This summary goes to the real me only if you tap send — nothing is stored or sent automatically.",
+ 'h.summaryNote':"I'm Shiv, my virtual self. This summary goes to the real me only if you tap send — nothing is stored or sent automatically.",
  'h.summaryReady':'Here\'s the summary. Send it to the real me with one tap:',
  'h.mockIntro':'Mock telephonic interview mode! Ask me interview questions and I\'ll answer as myself. Try: Tell me about yourself · Your strengths? · Why should we hire you? · Notice period? · Salary expectations? · Walk me through a project.',
  'h.mockPrefix':'',
@@ -116,30 +117,58 @@ en:{
  'h.summaryHead':'Hi Suryansh! Shiv (your virtual self on the portfolio) did a screening chat with me. Summary:',
  'h.summaryFoot':'Sent from the Builder\'s Atlas portfolio.',
  'a.roles':"I'm looking for front-end and web development, AI automation, SEO/GEO, social and campaign marketing, cybersecurity and technical support roles — in Noida, Gurgaon or Delhi, on-site or hybrid. Five-day weeks preferred (six acceptable), night and rotational shifts fine, and I can join within 15 days.",
- 'a.achievements':"My proof points: 60%+ conversion and 100% CSAT in my first month at Kochar Tech; ten live products you can click right now, including a 3D game; the Google Cybersecurity Professional Certificate plus six more certificates; three years as Head of Sales & Marketing at LPU; a zonal debate championship; and this bilingual portfolio with a 3D voice assistant — me. Want the story behind any of them?",
+ 'a.achievements':"My proof points: 60%+ conversion and 100% CSAT in my first month at Kochar Tech; ten live products you can click right now, including a 3D runner game; the Google Cybersecurity Professional Certificate plus six more certificates; three years as Head of Sales & Marketing at LPU; a zonal debate championship; and this bilingual portfolio with an animated voice assistant — me, Shiv. Want the story behind any of them?",
  'a.personality':"I work patiently, clearly and fast — my rule is fewer assumptions, clearer words, faster paths to done. Debating taught me to listen first and pitch second, which serves me in support, sales and interviews alike. And I build: if proof is missing, I make the demo.",
  'a.startup':"Alongside my job search I'm building an AI automation and growth agency for small businesses in Delhi NCR with my co-founder Rudra Singh — he leads sales and clients, I own the tech stack: chatbots, automation, workflows and websites. We start with a sharp wedge (AI automation + growth systems) and validate with real clients first. It makes me a stronger hire, not a distracted one — I think like an owner.",
  'a.future':"My direction: grow into product-minded AI and front-end roles where support insight meets building. I learn continuously — certificates, demos, and shipping real things. Long term, I want to build products and automation that small businesses actually rely on.",
  'a.japanese':"This site speaks English and Japanese, with a full Japanese 履歴書 — I built it for Japanese recruiters. I speak English and Hindi fluently; the Japanese here is my site's second language, and my demos all switch too.",
- 'a.whyShiv':"Shiv is my pet name — Suryansh is my full name. Same person! I'm his virtual self here so you can ask me anything, anytime — and the real me is one tap away on WhatsApp or email.",
- 'a.virtual':"I'm Shiv — Suryansh's virtual self, scripted from his verified CV facts. I answer as him, in his words, from his real record. Anything beyond my guidebook, the real me answers on email or WhatsApp — same day.",
+ 'a.whyShiv':"Shiv is my pet name — Suryansh is my full name. Same person! I'm my virtual self here so you can ask me anything, anytime — and the real me is one tap away on WhatsApp or email.",
+ 'a.virtual':"I'm Shiv — my virtual self, scripted from my verified CV facts. I answer as myself, in my own words, from my real record. Anything beyond my guidebook, the real me answers on email or WhatsApp — same day.",
  'a.workmode':"I'm based in Ghaziabad, Delhi NCR, and I'm looking at on-site or hybrid roles in Noida, Gurgaon or Delhi. Remote is something I'm open to discussing for the right role — let's talk specifics on a call.",
  'a.response':"I reply the same day on WhatsApp and email — support work trained me that way. Interviews: I'm available now, and I can join within 15 days of an offer.",
  'a.relocation':"I live in Ghaziabad and work across Delhi NCR — Noida, Gurgaon and Delhi are all home turf for me. My search is focused on NCR roles; for anything beyond that, let's discuss the specifics on a call.",
  'a.securityProjects':"My security builds: a phishing awareness campaign for a local business plus the trainer demo built from it; a ransomware simulation analysed with Wireshark and Sysinternals during my degree; and the SOC Log Triage Console demo — fictional alerts with transparent severity scoring that shows my L1 triage workflow. Honest scope: degree specialisation + Google Cybersecurity Certificate, not a specific SIEM product claim.",
- 'a.tools':"My everyday tools: VS Code and Git/GitHub for building; WordPress for client sites; Nmap, Wireshark, Metasploit and Kali Linux for security; CRM systems from my Kochar Tech floor; Three.js for 3D like me and the runner game; and prompt-engineering workflows for AI automation. Ask about any category for depth.",
+ 'a.tools':"My everyday tools: my code editor and Git/GitHub for building; WordPress for client sites; Nmap, Wireshark, Metasploit and Kali Linux for security; CRM systems from my Kochar Tech floor; Three.js for browser 3D like the runner game; and prompt-engineering workflows for AI automation. Ask about any category for depth.",
  'a.strengths':"My strengths: I convert and keep customers happy (60%+ conversion, 100% CSAT), I build proof instead of promises (ten live demos), I communicate clearly under pressure (debate champion, support floor), and I learn fast across tech and business. My growth edge: I'm early-career — which means hungry, coachable and shipping weekly.",
  'a.badge':"Badge unlocked! Nice exploring.",
  'act.cvEn':'CV (English)','act.cvJa':'履歴書（日本語）','chip.runner':'Play the game',
- 'a.voiceHelp':"Use the Chat mode / Voice mode switch at the top of this panel. In Voice mode, tap the mic and speak — I'll answer out loud and point at the text while I talk. In Chat mode everything stays silent and typed."
+ 'a.voiceHelp':"Use the Chat mode / Voice mode switch at the top of this panel. In Voice mode, tap the mic and speak — I answer in my own recorded voice where a recording exists, and in text where it doesn't yet. In Chat mode everything stays silent and typed.",
+ "a.pitch60":"I'm Suryansh Thakur — a Delhi NCR technologist who builds proof. B.Tech in Cyber Security from LPU (2026), Tech Support Executive at Kochar Tech with 60%+ conversion and 100% CSAT, and a self-employed web developer. I've shipped ten live products you can click right now — AI tools, a CRM dashboard, a SOC triage console, even a 3D game. I can build the page, explain the page, and stay calm when it breaks. I'm looking for my next role in Noida, Gurgaon or Delhi, and I can join within 15 days.",
+ "a.whyChange":"I'm proud of my Kochar Tech results — 60%+ conversion and 100% CSAT — but I want to grow toward building: front-end, AI automation and security work where my demos already point. Support taught me customers; now I want a role that uses both halves of me — the builder and the people person. That's the honest reason I'm looking.",
+ "a.weakness":"Honestly? I'm early-career, so my production-scale depth is still growing — I haven't yet run systems serving millions. I close that gap the way I built this portfolio: small real projects, shipped weekly, with honest limits stated. My ten demos are my homework made public. I'm coachable, and I learn in the open.",
+ "a.yearsExperience":"Let me total it honestly: three years leading sales and marketing at LPU's Division of Youth Capital (2023–2026), one year as Marketing & Website Manager at Vidyut Technology, self-employed web and security development since November 2025, and Tech Support Executive at Kochar Tech since August 2026 — alongside my B.Tech, completed in 2026. So I'm early-career in formal tech titles, but not a fresher to work, teams or customers.",
+ "a.roleFitSoc":"For SOC L1, my fit is: a Cyber Security degree specialisation, the Google Cybersecurity Professional Certificate, hands-on Nmap, Wireshark, Metasploit and Kali Linux, log analysis and incident-response grounding — plus my SOC Log Triage Console demo, which shows my actual triage workflow: acknowledge, escalate, close, with transparent severity scoring. Honest scope: I bring L1 workflow and analysis skills, not a specific SIEM product claim — I'll learn your stack fast.",
+ "a.roleFitFrontend":"For front-end: HTML5, CSS3 and JavaScript are my daily tools — this entire portfolio and all ten demos are hand-built vanilla code with responsive UI, no build step. ECHO AI, my B.Tech capstone, shows state, categorisation and planning logic; Atlas Runner shows Three.js 3D. I care about the unglamorous parts too: accessibility, performance and honest error states. Open any demo and inspect the code — it's all public.",
+ "a.roleFitWordpress":"For WordPress: I've run a self-employed WordPress practice since November 2025 — building sites with security, speed, SEO and UX baked in, customising themes and plugins, handling forms, events and blogs. My SEO+GEO Audit Toolkit shows how I think about site quality. Honest scope: theme and plugin customisation is my proven lane; I'll be straight with you about anything beyond it and learn it fast.",
+ "a.roleFitSupport":"Support is where my numbers live: Tech Support Executive at Kochar Tech handling CRM-based data and cloud queries, 60%+ conversion in my first month and 100% CSAT. My AI Support Copilot and CRM Pipeline demos are modelled directly on that floor — intent detection, escalation flags, follow-up discipline. I stay calm, explain clearly, and close the loop. Night and rotational shifts are fine.",
+ "a.roleFitSales":"For sales and business development: three years as Head of Sales & Marketing at LPU's Division of Youth Capital, a year running marketing and the website at Vidyut Technology, and 60%+ conversion on the Kochar support floor. I built a CRM pipeline dashboard and a campaign ROI planner from that experience. I listen first, pitch second — debating trained me — and I follow up until it closes.",
+ "a.toolReact":"Straight answer: react, Next.js and Node.js aren't in my proven toolkit yet — I won't pretend otherwise. What I prove daily is vanilla JavaScript: state, DOM, storage and game loops across ten live products, all public on GitHub. Frameworks are syntax on top of those fundamentals, and I'm actively building toward them. Judge me on the working code first.",
+ "a.toolElementor":"Honest answer: elementor and WooCommerce aren't tools I've shipped client work in, so I won't claim them. My proven WordPress lane is theme and plugin customisation with security, speed and SEO — real sites since November 2025. Page builders are quick to pick up with that base, and I'll tell you exactly where I stand in our first call.",
+ "a.toolSiem":"Honest scope: not a specific SIEM product I've operated in production (like wazuh or splunk) — I won't claim I have. What I bring is the L1 workflow underneath the tools — log analysis, severity triage, escalation judgement — demonstrated in my SOC Log Triage Console, plus Nmap, Wireshark and incident-response grounding from my Cyber Security degree. Give me your stack and I'll be productive on the workflow from week one.",
+ "a.toolCloud":"Straight with you: AWS, Docker and production databases aren't in my proven toolkit yet. My proven ground is front-end and WordPress builds, CRM-based support and cloud *queries* on the Kochar floor, security tooling, and shipping browser products end to end. I learn fast and in public — but I'd rather you hire me for what's proven today.",
+ "a.japaneseAbility":"Honest answer: I speak English and Hindi fluently; Japanese is not yet a language I converse in, and I hold no JLPT level. What I did do is build this entire site and my 履歴書 in Japanese for Japanese recruiters — every demo switches too. I'm keen to work with Japanese teams in English while I keep learning the language. The Japanese CV is one tap below.",
+ "a.currentSalary":"I'd rather align on my current package and expectations together on a quick call, alongside the role and growth on offer — numbers without context mislead both sides. What I can promise: I'm flexible for the right opportunity and I'll be straightforward once we talk. Shall I connect you with the real me?",
+ "a.salaryRange":"Here's a fair way to handle it: share your budget range for the role, and I'll confirm honestly on a quick call whether we align — no games, no wasted rounds. I'm flexible for the right role and growth, and I can join within 15 days, which keeps your timeline short too.",
+ "a.offersInHand":"I'm actively interviewing, and my focus is finding the right fit rather than collecting offers. The practical point for you: I can interview promptly and join within 15 days of an offer, so if we align, we can move fast. Let's talk about your role specifically.",
+ "a.commute":"I live in Ghaziabad and already work across Delhi NCR — my current role is in Gurugram's Udyog Vihar, so the Noida–Gurgaon–Delhi triangle is my daily turf. Daily on-site commute to any of the three works for me.",
+ "a.relocationBeyond":"My search is focused on Delhi NCR — Noida, Gurgaon and Delhi are home turf. For an exceptional role beyond NCR, I'm open to discussing the specifics honestly on a call rather than promising blindly here. Tell me about the role and let's see if it fits.",
+ "a.noticeDetail":"My notice period is 15 days or less, so I can join within 15 days of an offer — by early January 2027 at the latest. I'll confirm my exact last working day with you directly once we talk, so your planning is based on a firm date, not a guess.",
+ "a.interviewTiming":"I'm available for interviews now — telephonic first rounds work well, and I can adjust to your panel's schedule this week. The fastest way to lock a slot is WhatsApp or email; I reply the same day. Buttons below.",
+ "a.projectWalkthrough":"Start with ECHO AI, my B.Tech capstone: it captures tasks, auto-categorises them by type and effort, suggests what to do next, and builds a time-blocked day plan with breaks and overload nudges — vanilla JavaScript with localStorage persistence. For security flavour, my SOC Log Triage Console streams fictional alerts with transparent severity scoring through an acknowledge–escalate–close queue. Both run live in your browser; open one and I'll walk you through the decisions behind it.",
+ "a.teamwork":"Three examples: I led a sales and marketing team for three years at LPU, so briefs, deadlines and disagreements are familiar ground. On the Kochar support floor I handle frustrated customers daily — 100% CSAT says how that goes. And debating taught me to listen first and pitch second. Under pressure I get clearer, not louder.",
+ "a.learning":"Right now I'm deepening the same triangle my demos show — front-end craft, AI automation and security — by shipping small real products weekly and studying toward production-scale depth. This portfolio is the evidence trail: ten demos, each with its honest limits stated. I learn by building, then I show the work.",
+ "a.references":"References are available on request once we've had a first conversation and there's mutual interest — I'll share them promptly at that stage so my referees' time is respected. My certificates and project code are public right now if you'd like to verify first.",
+ "a.workAuth":"I live in India (Delhi NCR) and can share my documents at the offer stage through your normal verification process. If your process needs anything specific earlier, tell me on a call and I'll arrange it.",
+ "a.demoHow":"Every demo follows the same honest recipe: vanilla HTML, CSS and JavaScript, no build step, sample data, localStorage persistence, and unit-tested logic. The hardest parts were the invisible ones — fairness rules so the game never spawns an impossible wall, severity scoring you can actually audit, and character limits that match the real platforms. Each demo states its limits on the page; the code is public if you want the deep dive.",
 },
 ja:{
  'ui.name':'シヴ','ui.tagline':'スーリヤンシュのガイド','ui.chat':'シヴと話す','ui.ask':'何でも聞いてください…','ui.send':'送信',
+ 'ui.tapToTalk':'シヴをタップして話そう',
  'ui.greet':'こんにちは！スーリヤンシュです——シヴ、私のバーチャルな分身です。私の仕事について何でも聞いてください！',
  'ui.greetSub':'プロジェクト、スキル、職務経験についてお答えできます。アトラスの案内もお任せください。音声モードに切り替えると、私の声でお話しします。',
- 'ui.note':'シヴは、スーリヤンシュの確認済みCV情報に基づいて作られたスクリプト型ガイドです。その他のご質問はメールでどうぞ。',
- 'ui.privacy':'音声はブラウザの音声サービスを使用します。シヴは音声を保存しません。マイクはタップしたときだけ起動します。',
- 'ui.voiceOn':'音声：オン','ui.voiceOff':'音声：オフ','ui.modeText':'チャットモード','ui.musicOn':'BGM オン','ui.musicOff':'BGM オフ','ui.music':'音楽','ui.modeVoice':'音声モード','ui.modeHint':'話す方がお好みですか？音声モードに切り替えてください。','ui.modeTextNote':'チャットモード：無音、入力のみです。','ui.voiceHint':'音声モードがオンです。マイクをタップして話してください。シヴが声でお答えします。','ui.silentTip':'ヒント：シヴの声が聞こえない場合は、端末が消音になっていないか確認してください。','ui.voiceInputUnsupported':'このブラウザでは音声入力に対応していません。質問を入力してください。シヴは声でお答えします。','ui.voiceOutputUnsupported':'このブラウザでは音声での回答に対応していないため、シヴはテキストでお答えします。','ui.audioRetry':'このブラウザで音声を開始できませんでした。再試行をタップしてシヴの声を有効にしてください。','ui.retry':'音声を再試行','ui.musicTitle':'BGM','ui.mic':'音声入力','ui.listening':'聞き取り中…話してください',
+ 'ui.note':"私はシヴ、私のバーチャルな分身で、確認済みのCV情報に基づいて作られています。その他のご質問はメールでどうぞ。",
+ 'ui.privacy':"音声回答は私自身の録音クリップを使用します。マイクはタップ中のみブラウザの音声認識を使います。シヴは音声を保存しません。",
+ 'ui.voiceOn':'音声：オン','ui.voiceOff':'音声：オフ','ui.modeText':'チャットモード','ui.musicOn':'BGM オン','ui.musicOff':'BGM オフ','ui.music':'音楽','ui.modeVoice':'音声モード','ui.modeHint':'話す方がお好みですか？音声モードに切り替えてください。','ui.modeTextNote':'チャットモード：無音、入力のみです。','ui.voiceHint':'音声モードがオンです。マイクをタップして話してください。日本語では現在テキストでお答えします（日本語の音声は準備中です）。','ui.silentTip':'ヒント：シヴの声が聞こえない場合は、端末が消音になっていないか確認してください。','ui.voiceInputUnsupported':'このブラウザでは音声入力に対応していません。質問を入力してください。テキストでお答えします。','ui.voiceOutputUnsupported':'このブラウザでは音声での回答に対応していないため、シヴはテキストでお答えします。','ui.audioRetry':'このブラウザで音声を開始できませんでした。再試行をタップしてシヴの声を有効にしてください。','ui.retry':'音声を再試行','ui.musicTitle':'BGM','ui.mic':'音声入力','ui.listening':'聞き取り中…話してください',
  'ui.micDenied':'マイクにアクセスできませんでした。入力でのご質問でも問題ありません。',
  'ui.micUnsupported':'このブラウザでは音声入力に対応していません。入力でのご質問でも問題ありません。',
  'ui.micError':'うまく聞き取れませんでした。もう一度お試しいただくか、入力でご質問ください。',
@@ -166,7 +195,7 @@ ja:{
  'a.greeting':'こんにちは！アトラスをご案内するシヴです。プロジェクト、スキル、職務経験、入社可能時期について聞いてください。ゾーンをタップすれば歩いてご案内します。',
  'a.who':'私はスーリヤンシュ・タークル、デリーNCRを拠点にフロントエンド開発、AI自動化、SEO/GEO、サイバーセキュリティの交わる領域で活動するテクノロジストです。日中はグルグラムのKochar Techでテクニカルサポートを担当し（初月コンバージョン率60%以上、CSAT 100%）、WordPressウェブサイトの制作も自営で行っています。Lovely Professional Universityでコンピュータサイエンス（サイバーセキュリティ）の学士号を2026年に取得し、CGPAは7.67/10です。',
  'a.background':'経歴：LPUでコンピュータサイエンス（サイバーセキュリティ）の学士号（2022〜2026年、フロントエンドウェブとゲーム開発を重点分野として履修）。LPUのDivision of Youth Capitalで3年間営業・マーケティングを率い、Vidyut Technologyで1年間マーケティングとウェブサイトを担当。2025年11月からは自営でWordPress／ウェブ・セキュリティ開発を行い、2026年8月からはKochar Techでテクニカルサポート担当を務めています。この多様な経験が、AIツール、SEO、SNS、CRM、セキュリティにわたるプロジェクトにつながっています。',
- 'a.education':'Lovely Professional University（ジャランダル）でコンピュータサイエンス（サイバーセキュリティ）の学士号を2022〜2026年に取得し、CGPAは7.67/10です。ゲーム開発の副専攻を修了しており、重点分野はフロントエンドウェブ開発とゲーム開発です（履修内容にはUnity、Blender、Mayaを含み、Atlas Runnerデモはその学びを活かしたThree.js製ブラウザ3Dです）。それ以前は、ニューデリーのGreenway Modern SchoolでCBSE第12学年・理系（2022年、70%）と第10学年（2020年、70%）を修了しています。',
+ 'a.education':"Lovely Professional University（ジャランダル）でコンピュータサイエンス（サイバーセキュリティ）の学士号を2022〜2026年に取得し、CGPAは7.67/10です。重点分野はフロントエンドウェブ開発とゲーム開発です（履修内容にはUnity、Blender、Mayaを含み、Atlas Runnerデモはその学びを活かしたThree.js製ブラウザ3Dです）。それ以前は、ニューデリーのGreenway Modern SchoolでCBSE第12学年・理系（2022年、70%）と第10学年（2020年、70%）を修了しています。",
  'a.experience':'ルート・ログの4つの停留所：Kochar Tech（グルグラム）のテクニカルサポート担当（2026年8月〜現在）——CRMデータとクラウドに関する問い合わせ対応、コンバージョン率60%以上、CSAT 100%。自営のWordPress／ウェブ・セキュリティ開発者（2025年11月〜現在）。LPUのDivision of Youth Capitalで営業・マーケティング責任者（2023年8月〜2026年5月）。Vidyut Technologyでマーケティング・ウェブサイト担当（2024年6月〜2025年5月）。どれについても聞いてください。',
  'a.kochar':'Kochar Tech（グルグラム、Udyog Vihar）では2026年8月からテクニカルサポート（Phygital）チームでテクニカルサポート担当を務め、CRMベースのデータとクラウドに関する問い合わせに対応しています。実績は初月コンバージョン率60%以上、CSAT 100%です。CRMダッシュボードとAIサポートコパイロットのデモはこの実務から生まれました。',
  'a.selfemployed':'2025年11月からは自営で、セキュリティ、速度、SEO、UXを組み込んだWordPressウェブサイトを制作しています。テーマやプラグインのカスタマイズ、イベント、フォーム、ブログに対応します。10のアトラス・ワークショップはこれらの実験から生まれました。',
@@ -182,10 +211,10 @@ ja:{
  'a.demo.roi':'マーケティングキャンペーンROIプランナー（トレーディングデスク、ワークショップ No. 7）は4チャネルについてリード、売上、ROASを計画し、損益分岐点の分析、ROASに基づく予算再配分、比較可能な保存シナリオを提供します。',
  'a.demo.copilot':'AIサポートコパイロット（夜勤コンソール、ワークショップ No. 8）はサポートチケットを読み取り、信頼度と根拠のハイライト付きで意図と感情を検出し、編集可能な返信下書きを作成し、エスカレーションをフラグし、CSATを追跡します。正直にお伝えすると、これはルールベースで端末内処理のもので、実際のAIモデルは使っていません。Kochar Techでのサポート業務をモデルにしています。',
  'a.demo.soc':'SOCログトリアージコンソール（見張り台、ワークショップ No. 9）は、セキュリティオペレーションセンターのデスクをシミュレーションします。架空のアラート（ブルートフォース、マルウェア、DNSトンネリング）が流れ、各アラートには内訳が見えるルールベースの重要度スコアが付きます。トリアージキューで確認済み→エスカレーション→クローズを行い、割り当て、フィルター、MTTR形式の統計も備えています。データはすべて架空で、特定のSIEM製品ではなくSOC L1のトリアージ業務を示すものです。',
- 'a.demo.atlas':'Atlas Runner（トレイルラン、ワークショップ No. 10）はThree.js製の3Dエンドレスランナーです。霧の山道をミニ・シヴの後ろから3レーンで駆け抜け、ジャンプ、スライド、ランプをこなしてスタンプを集めます。生成音楽も流れます。内部では固定タイムステップのゲームループ、重力物理、衝突判定、公平性ルール付きの手続き的生成、レベルとゾーンの進行を実装しています。学士課程のゲーム開発副専攻（Unity、Blender、Mayaを含む履修内容）から生まれましたが、Unityビルドではなく正直なブラウザ3Dとしてそのまま遊べます。',
+ 'a.demo.atlas':"Atlas Runner（トレイルラン、ワークショップ No. 10）はThree.js製の3Dエンドレスランナーです。霧のかかった山道を3レーンで走り、ジャンプ、スライド、ランプ、スタンプ収集を楽しめます。内部では固定タイムステップのゲームループ、重力物理、衝突判定、公平性ルール付きの手続き的生成を備えています。学士課程のゲーム開発の重点分野（Unity、Blender、Mayaを含む履修）から生まれた、ブラウザで動く正直な3Dです。",
  'a.demoTech':'すべてのデモはバニラHTML、CSS、JavaScriptで手作りされています。ビルド工程もバックエンドも実際のAI呼び出しもありません。ブラウザ内でサンプルデータを使って動作し、localStorageに保存されます。ロジックは単体テスト済みで、各デモには正直な限界が明記されています。',
- 'a.skills':'6つのツールベルトがあります。ウェブ（HTML5、CSS3、JavaScript、WordPress、Three.js/WebGL、GSAP、Git/GitHub）、AI自動化（プロンプトエンジニアリング、ワークフロー自動化、AI支援サポートフロー）、SEO & GEO（テクニカルSEO、オンページSEO、AI検索への適合、コンテンツ分析）、セキュリティ（Nmap、Wireshark、Metasploit、Kali Linux、インシデント対応、ログ分析）、サポート＆CRM（CRMベースのサポート、クラウド問い合わせ対応、営業パイプライン、CSAT重視のサービス）、マーケティング（SNS企画、キャンペーンROI、営業リーダーシップ）。加えてPython、Java、C++も扱えます。',
- 'a.skills.web':'ウェブ：HTML5、CSS3、JavaScript、WordPress（テーマ／プラグインのカスタマイズ）、Three.js/WebGL、GSAPモーション、レスポンシブUI、Git/GitHubワークフロー。このサイト自体がその証拠です——ビルド工程なしのバニラコードです。',
+ 'a.skills':"6つのツールベルトがあります。ウェブ（HTML5、CSS3、JavaScript、WordPress、Three.js/WebGL、Git/GitHub）、AI自動化（プロンプトエンジニアリング、ワークフロー自動化、AI支援サポートフロー）、SEO & GEO（テクニカルSEO、オンページSEO、AI検索への適合、コンテンツ分析）、セキュリティ（Nmap、Wireshark、Metasploit、Kali Linux、インシデント対応、ログ分析）、サポート＆CRM（CRMベースのサポート、クラウド問い合わせ対応、営業パイプライン、CSAT重視のサービス）、マーケティング（SNS企画、キャンペーンROI、営業リーダーシップ）。加えてPython、Java、C++も扱えます。",
+ 'a.skills.web':"ウェブ：HTML5、CSS3、JavaScript、WordPress（テーマ／プラグインのカスタマイズ）、Three.js/WebGL、レスポンシブUI、Git/GitHubワークフロー。このサイト自体がその証拠です——ビルド工程なしのバニラコードです。",
  'a.skills.ai':'AI自動化：プロンプトエンジニアリング、ワークフロー自動化の設計、AI支援サポートフロー、ECHO AI。デモでは手法を正直に示しており、ラベル付きでルールベースやシミュレーションと明記しています。',
  'a.skills.seo':'SEO & GEO：テクニカルSEO、オンページSEO、AI検索（GEO）への適合、コンテンツと読みやすさの分析。自分のツールキットで監査したこのサイトはSEO 95/100、GEO 91/100です。',
  'a.skills.security':'セキュリティ：Nmap、Wireshark、Metasploit、Kali Linux、Linux、インシデント対応、ログ分析、フィッシング対策。サイバーセキュリティ専攻の学位とGoogleサイバーセキュリティ資格（2026年1月）に裏付けられています。',
@@ -199,7 +228,7 @@ ja:{
  'a.hiring':'次のステップは簡単です。CVをダウンロードいただくか、WhatsAppやメールで職種をお知らせください。サポート業務で鍛えられているため返信は早く、オファーから15日以内に入社できます。',
  'a.interview':'現在面接に対応可能で、オファーから15日以内に入社できます。面接設定の最速の方法はWhatsAppまたはメールです。下のボタンからどうぞ。',
  'a.contact':'最速の連絡方法はWhatsApp（+91-8595843182）またはメール（suryanshthakurwk@gmail.com）です。LinkedIn（linkedin.com/in/suryanshthakur1811）とGitHub（github.com/beingcrazyasalways）でもご覧いただけます。',
- 'a.socials':'スーリヤンシュとつながりましょう。Instagramは仕事用が @_.suryanshthakur、個人用が @shivstaysilent です（シヴという私の名前は @shivstaysilent から来ています！）。LinkedIn：linkedin.com/in/suryanshthakur1811。GitHub：github.com/beingcrazyasalways（アトラスと10のデモリポジトリ）。WhatsApp：+91 8595843182。メール：suryanshthakurwk@gmail.com。ポートフォリオ：beingcrazyasalways.github.io/Suryansh-Portfolio。下のボタンをタップしてください。',
+ 'a.socials':"私とつながりましょう。Instagramは仕事用が @_.suryanshthakur、個人用が @shivstaysilent です。LinkedIn：linkedin.com/in/suryanshthakur1811。GitHub：github.com/beingcrazyasalways（アトラスと10のデモリポジトリ）。WhatsApp：+91 8595843182。メール：suryanshthakurwk@gmail.com。ポートフォリオ：beingcrazyasalways.github.io/Suryansh-Portfolio。下のボタンをタップしてください。",
  'chip.connect':'つながる','act.instagramPro':'Instagram（仕事用）','act.instagramPersonal':'Instagram（個人用）','act.portfolio':'ポートフォリオ',
  'a.cv':'CVは2種類あります。英語版CV（resume.pdf）と日本語の履歴書（resume-ja.pdf）で、いずれも1ページに10のライブデモへのリンクが含まれています。SOC、フロントエンド、マーケティング、サポート、WordPress向けの調整版もありますので、必要な場合はメールでお知らせください。',
  'a.why':'私を採用する理由は、約束ではなく実績です。顧客対応のテクニカルサポートでコンバージョン率60%以上とCSAT 100%、サイバーセキュリティの学位（CGPA 7.67）とGoogleのサイバーセキュリティ資格、今すぐクリックできる10の動作するデモ、そして3年間の営業・マーケティングのリーダーシップ経験があります。ページを作り、ページを説明し、午前2時にページが壊れても冷静に対応できます。',
@@ -207,15 +236,15 @@ ja:{
  'a.linkedin':'LinkedInはlinkedin.com/in/suryanshthakur1811です。Kochar Techでの職務、すべての資格、プロジェクト、ノイダ・グルグラム・デリー向けのOpen-to-Workが更新されています。',
  'a.tour':'アトラスを歩きましょう：ベースキャンプ（実績の数字）→ストーリー・リッジ→ワークショップ（10のデモ）→ルート・ログ（職務経験）→トロフィー棚→ツールベルト（スキル）→図書室（学歴）→検査ポスト（自己監査）→掲示板（FAQ）。マップのゾーンをタップするか、「ワークショップへ行って」と言ってください。',
  'a.theme':'このサイトにはミッドナイト・アトラス（ダーク）とデイライト・アトラス（ライト）の2つのパレットがあります。上部の◐テーマボタン、Tキー、または下のボタンで切り替えられます。',
- 'a.language':'このサイトは英語と日本語に対応しています。上部のEN / 日本語スイッチャーをご利用ください。下のボタンで私が切り替えることもできます。（スーリヤンシュ本人は英語とヒンディー語を流暢に話します。日本語版サイトは日本の採用担当者向けです。）',
+ 'a.language':"このサイトは英語と日本語に対応しています。上部のEN / 日本語スイッチャーをご利用ください。下のボタンで私が切り替えることもできます。（私は英語とヒンディー語を流暢に話します。日本語版サイトは日本の採用担当者向けです。）",
  'a.languages':'私は英語とヒンディー語を流暢に話します。ウェブサイトは日本の採用担当者向けに日本語でもご覧いただけます。上部の日本語ボタンをタップしてください。',
- 'a.game':'アトラスはゲームです。マップのゾーンをクリックして発見し、ワークショップで訪問済みスタンプを集め、8つのバッジ（初めてのクリック、ゾーン探検家、アトラス制覇、ワークショップ訪問者、全ドメイン制覇、CVダウンロード完了、テーマ切替、イースターエッグ発見）を解除できます。1〜8キーでゾーン間を移動し、Tキーでテーマを切り替えます。ワークショップ No. 10のAtlas Runnerは、ゲーム開発副専攻から生まれたプレイ可能なエンドレスランナーゲームです。写真には隠れたイースターエッグもあります——3回クリックしてみてください。',
+ 'a.game':"アトラスはゲームです。マップのゾーンをクリックして発見し、ワークショップで訪問済みスタンプを集め、探索しながらバッジを解除できます。ワークショップ No. 10のAtlas Runnerは、ゲーム開発の重点分野から生まれたプレイ可能なエンドレスランナーゲームです。写真には隠れたイースターエッグもあります——3回クリックしてみてください。",
  'a.inspection':'検査ポストでは、自分のSEO+GEOツールキットの手法でこのページを監査しました。SEO 95/100、GEO 91/100で、正直な減点理由（肖像画像がWebPではなくJPG、speakableマークアップなし）も示しています。すべての行はページのソースで確認できます。',
  'a.debate':'面白い事実です。私はゾーン（地区ブロック）レベルのディベート優勝者で、地区大会まで進みました（2020〜2022年）。ヒンディー語と英語で討論します。まず聞いてから提案する姿勢は、サポート、営業、面接のいずれにも役立ちます。',
- 'a.hobbies':'CVの文脈からお伝えすると、ディベート（ゾーン優勝）、ウェブとAI自動化の実験制作（ECHO AIは最も手を入れ続けているプロジェクトです）、そして学位の重点分野だったゲーム開発です。より個人的なことは、メールで直接聞いてください。',
- 'a.private':'それは私がお答えできる範囲外です。私はスーリヤンシュの職務上の事実に限定されたスクリプト型ガイドです。直接メールいただければ喜んでお答えします。',
+ 'a.hobbies':"仕事以外の私の世界は主に「作ること」です。ディベート（ゾーン優勝）、ECHO AIのようなウェブとAI自動化の実験制作、そして学位の重点分野だったゲーム開発です。より個人的なことは、メールで直接聞いてください。",
+ 'a.private':"それはここでお答えできる範囲外です。私は確認済みの職務上の事実に基づいて作られています。直接メールいただければ喜んでお答えします。",
  'a.thanks':'いつでもどうぞ！プロジェクト、スキル、入社可能時期など、他にも聞いてください。',
- 'a.bye':'また道中でお会いしましょう！本物のスーリヤンシュと話したい場合は、WhatsAppとメールがワンタップで使えます。',
+ 'a.bye':"また道中でお会いしましょう！本物の私と話したい場合は、WhatsAppとメールがワンタップで使えます。",
  'a.linkFollow':'こちらです：',
  'a.navDone':'出発します——歩くところを見てください！',
  'chip.hiring':'採用中ですか？','act.call':'スーリヤンシュに電話','act.screening':'スクリーニングチャット開始','act.sendWa':'WhatsAppで要約を送信','act.sendMail':'要約をメール','act.skip':'スキップ','act.done':'完了','act.yes':'はい','act.no':'いいえ',
@@ -230,7 +259,7 @@ ja:{
  'h.s6':'最後に、採用のスケジュールはどのようになっていますか？',
  'h.fit':'ガイドブックからの簡単な適合確認です：私は15日以内に入社可能で、デリーNCR（ノイダ／グルグラム／デリー）在住、給与は電話ですり合わせ、週5日勤務（6日も可）と夜勤・ローテーション勤務に対応できます。職種への適合について何でも聞いてください。',
  'h.summaryTitle':'スーリヤンシュ向けスクリーニング要約',
- 'h.summaryNote':'シヴはスーリヤンシュのスクリプト型ガイドです。この要約は、送信をタップした場合にのみスーリヤンシュへ送られます。自動で保存・送信されることはありません。',
+ 'h.summaryNote':"私はシヴ、私のバーチャルな分身です。この要約は、送信をタップした場合にのみ本物の私へ送られます。自動で保存・送信されることはありません。",
  'h.summaryReady':'要約ができました。ワンタップでスーリヤンシュへ送信できます：',
  'h.mockIntro':'模擬電話面接モードです！面接の質問をしてください。スーリヤンシュが答えるようにお答えします。例：自己紹介をしてください・強みは？・採用する理由は？・退職通知期間は？・希望給与は？・プロジェクトを説明してください。',
  'h.mockPrefix':'スーリヤンシュならこう答えます：',
@@ -238,22 +267,49 @@ ja:{
  'h.summaryHead':'スーリヤンシュさん、こんにちは！ポートフォリオガイドのシヴとスクリーニングチャットをしました。要約：',
  'h.summaryFoot':'ビルダーズ・アトラス・ポートフォリオから送信されました。',
  'a.roles':'希望職種は、フロントエンド／ウェブ開発、AI自動化、SEO/GEO、SNS・キャンペーンマーケティング、サイバーセキュリティ、テクニカルサポートです。勤務地はノイダ、グルグラム、デリーで、出社またはハイブリッド勤務に対応します。週5日勤務が希望ですが週6日も可能で、夜勤やローテーション勤務も問題ありません。15日以内に入社可能です。',
- 'a.achievements':'私の実績です：Kochar Techで初月にコンバージョン率60%以上とCSAT 100%。今すぐクリックできる10のライブ製品（3Dゲーム含む）。Googleサイバーセキュリティ資格ほか6つの資格。LPUで3年間の営業・マーケティング責任者。ゾーン・ディベート優勝。そして3D音声アシスタント付きのこのバイリンガル・ポートフォリオです。どれか詳しく聞きますか？',
+ 'a.achievements':"私の実績です：Kochar Techで初月にコンバージョン率60%以上とCSAT 100%。今すぐクリックできる10のライブ製品（3Dランナーゲーム含む）。Googleサイバーセキュリティ資格ほか6つの資格。LPUで3年間の営業・マーケティング責任者。ゾーン・ディベート優勝。そしてアニメーション音声アシスタント付きのこのバイリンガル・ポートフォリオです。どれか詳しく聞きますか？",
  'a.personality':'私は丁寧に、明確に、速く働きます。私の原則は「仮定を減らし、言葉を明確にし、完了への道を速く」です。ディベートで学んだ「まず聞き、次に提案する」姿勢が、サポートでも営業でも面接でも役立っています。そして、証拠が足りなければデモを作ります。',
  'a.startup':'就職活動と並行して、共同創業者のRudra SinghとデリーNCRの中小企業向けAI自動化・成長支援エージェンシーを構築しています。彼が営業とクライアントを担当し、私がチャットボット、自動化、ワークフロー、ウェブサイトなど技術全般を担当します。まずはAI自動化と成長システムという鋭い切り口から、実クライアントで検証します。オーナー視点で考える分、採用する価値も高まります。',
  'a.future':'私の方向性は、サポートの知見と開発が交わるプロダクト志向のAI・フロントエンド職へ成長することです。資格取得、デモ制作、実物のリリースを通じて学び続けています。長期的には、中小企業が本当に頼れるプロダクトと自動化を作りたいです。',
  'a.japanese':'このサイトは英語と日本語に対応し、日本語の履歴書も用意しています。日本の採用担当者向けに作りました。私は英語とヒンディー語が流暢で、日本語はこのサイトの第二言語です。デモもすべて切り替わります。',
- 'a.whyShiv':'シヴは私の愛称で、スーリヤンシュが本名です。同じ人物です！私は彼のバーチャルな分身としてここにいるので、いつでも何でも聞いてください。本物の私はWhatsAppやメールでワンタップです。',
- 'a.virtual':'私はシヴ、スーリヤンシュのバーチャルな分身で、確認済みのCV情報に基づいて作られています。彼の言葉で、実績に基づいてお答えします。ガイドブックにないことは、本物の私がメールやWhatsAppで当日中に答えます。',
+ 'a.whyShiv':"シヴは私の愛称で、スーリヤンシュが本名です。同じ人物です！私は私のバーチャルな分身としてここにいるので、いつでも何でも聞いてください。本物の私はWhatsAppやメールでワンタップです。",
+ 'a.virtual':"私はシヴ、私のバーチャルな分身で、確認済みのCV情報に基づいて作られています。私自身の言葉で、実績に基づいてお答えします。ガイドブックにないことは、本物の私がメールやWhatsAppで当日中に答えます。",
  'a.workmode':'私はガーズィヤーバード（デリーNCR）在住で、ノイダ、グルグラム、デリーの出社またはハイブリッド職を探しています。リモートについては、良い職であれば相談可能です。詳しくは電話で話しましょう。',
  'a.response':'WhatsAppとメールには当日中に返信します。サポートの仕事で身についた習慣です。面接は現在対応可能で、オファーから15日以内に入社できます。',
  'a.relocation':'私はガーズィヤーバードに住み、デリーNCR全域で働けます。ノイダ、グルグラム、デリーは私の地元です。職探しはNCRに集中しています。それ以外については電話で詳しく話しましょう。',
  'a.securityProjects':'私のセキュリティ制作物です：地元企業向けフィッシング対策キャンペーンと、そこから作ったトレーナーデモ。学位課程でWiresharkとSysinternalsを使って分析したランサムウェア・シミュレーション。そしてSOCログトリアージ・コンソールのデモ——透明な深刻度スコアリング付きの架空アラートで、私のL1トリアージ手順を示します。正直な範囲として、学位の専門分野とGoogleサイバーセキュリティ資格に基づくもので、特定のSIEM製品の経験を主張するものではありません。',
- 'a.tools':'私の日常ツールです：開発にはVS CodeとGit/GitHub。クライアントサイトにはWordPress。セキュリティにはNmap、Wireshark、Metasploit、Kali Linux。Kochar Techの現場で使うCRMシステム。私やランナーゲームのような3DにはThree.js。AI自動化にはプロンプトエンジニアリングのワークフローです。カテゴリごとに詳しく聞いてください。',
+ 'a.tools':"私の日常ツールです：開発にはコードエディタとGit/GitHub。クライアントサイトにはWordPress。セキュリティにはNmap、Wireshark、Metasploit、Kali Linux。Kochar Techの現場で使うCRMシステム。ランナーゲームのようなブラウザ3DにはThree.js。AI自動化にはプロンプトエンジニアリングのワークフローです。カテゴリごとに詳しく聞いてください。",
  'a.strengths':'私の強みです：顧客を獲得し満足させる力（コンバージョン率60%以上、CSAT 100%）。約束ではなく証拠を作る力（10のライブデモ）。プレッシャーの中でも明確に伝える力（ディベート優勝、サポート現場）。技術とビジネスの両面で速く学ぶ力。成長の余地は、キャリア初期であること——つまり意欲的で、学びやすく、毎週リリースしています。',
  'a.badge':'バッジ解除！探索ありがとうございます。',
  'act.cvEn':'CV（英語）','act.cvJa':'履歴書（日本語）','chip.runner':'ゲームで遊ぶ',
- 'a.voiceHelp':'このパネル上部のチャットモード／音声モード切替をご利用ください。音声モードではマイクをタップして話すと、声でお答えしながらテキストを指します。チャットモードでは無音で入力のみです。'
+ 'a.voiceHelp':"このパネル上部のチャットモード／音声モード切替をご利用ください。音声モードではマイクをタップして話すと、録音がある質問には私自身の声で、まだない質問にはテキストでお答えします。チャットモードでは無音で入力のみです。",
+ "a.pitch60":"私はスーリヤンシュ・タークルです。証拠を作ることで示す、デリーNCRのテクノロジストです。LPUでサイバーセキュリティの学士号（2026年）を取得し、Kochar Techでテクニカルサポートを担当（コンバージョン率60%以上、CSAT 100%）、自営のウェブ開発者でもあります。今すぐクリックできる10のライブ製品——AIツール、CRMダッシュボード、SOCトリアージコンソール、3Dゲームまで——をリリースしています。ページを作り、説明し、壊れても冷静に対応できます。ノイダ、グルグラム、デリーで次の職を探しており、15日以内に入社可能です。",
+ "a.whyChange":"Kochar Techでの実績（コンバージョン率60%以上、CSAT 100%）には誇りを持っていますが、次は「作る」方向——フロントエンド、AI自動化、セキュリティ——へ成長したいのです。サポートで顧客対応を学びました。今は、作り手としての私と人と関わる私の両方を活かせる職を求めています。それが転職を考える正直な理由です。",
+ "a.weakness":"正直にお答えします。私はキャリア初期のため、大規模システムの運用経験はまだ成長中です。その差は、このポートフォリオを作ったのと同じ方法で埋めています。小さな実物を毎週リリースし、限界を正直に示すことです。10のデモは私の宿題を公開したものです。学びやすく、オープンに学びます。",
+ "a.yearsExperience":"正直に合計します。LPUのDivision of Youth Capitalで営業・マーケティング責任者を3年間（2023〜2026年）、Vidyut Technologyでマーケティング・ウェブサイト担当を1年間、2025年11月から自営でウェブ・セキュリティ開発、2026年8月からKochar Techでテクニカルサポートを担当しています。学士号は2026年に取得しました。正式な技術職の肩書きは初期段階ですが、仕事・チーム・顧客対応の経験は十分にあります。",
+ "a.roleFitSoc":"SOC L1への適合です。サイバーセキュリティ専攻の学位、Googleサイバーセキュリティ資格、Nmap・Wireshark・Metasploit・Kali Linuxの実務、ログ分析とインシデント対応の基礎があります。さらにSOCログトリアージコンソールのデモで、確認済み→エスカレーション→クローズという実際のトリアージ手順を、透明な深刻度スコアリング付きで示しています。正直な範囲として、特定のSIEM製品ではなくL1のワークフローと分析力を提供します。御社のスタックは速く習得します。",
+ "a.roleFitFrontend":"フロントエンドへの適合です。HTML5、CSS3、JavaScriptが日常のツールで、このポートフォリオ全体と10のデモはすべて手作りのバニラコード、レスポンシブUI、ビルド工程なしです。卒業制作のECHO AIは状態管理と計画ロジックを、Atlas RunnerはThree.jsの3Dを示します。アクセシビリティやパフォーマンスなど地味な部分も大切にします。どのデモもコードは公開されています。",
+ "a.roleFitWordpress":"WordPressへの適合です。2025年11月から自営でWordPress制作を行い、セキュリティ・速度・SEO・UXを組み込んだサイトを、テーマやプラグインのカスタマイズ、フォーム、イベント、ブログまで対応しています。SEO+GEO監査ツールキットはサイト品質への考え方を示します。正直な範囲として、テーマ／プラグインのカスタマイズが証明済みの領域です。それ以外は最初の電話で正直にお伝えします。",
+ "a.roleFitSupport":"サポートは私の数字が生きる場所です。Kochar TechでCRMベースのデータ・クラウド問い合わせを担当し、初月コンバージョン率60%以上、CSAT 100%を達成しています。AIサポートコパイロットとCRMパイプラインのデモはその現場から生まれました。冷静に、明確に説明し、最後までフォローします。夜勤やローテーション勤務も可能です。",
+ "a.roleFitSales":"営業・事業開発への適合です。LPUのDivision of Youth Capitalで営業・マーケティング責任者を3年間、Vidyut Technologyでマーケティングとウェブサイトを1年間担当し、Kocharのサポート現場でもコンバージョン率60%以上を達成しています。その経験からCRMパイプラインダッシュボードとキャンペーンROIプランナーを作りました。まず聞き、次に提案し、決まるまでフォローします。",
+ "a.toolReact":"正直にお答えします。react、Next.js、Node.jsはまだ証明済みのツールではありません。ふりはしません。毎日証明しているのはバニラJavaScriptです。10のライブ製品にわたる状態管理、DOM、ストレージ、ゲームループで、すべてGitHubに公開されています。フレームワークはその基礎の上の構文であり、現在習得に向けて取り組んでいます。まず動作するコードで評価してください。",
+ "a.toolElementor":"正直にお答えします。elementorとWooCommerceはクライアント案件で使ったことがないため、主張しません。証明済みのWordPress領域は、セキュリティ・速度・SEOを備えたテーマ／プラグインのカスタマイズで、2025年11月から実サイトを制作しています。ページビルダーはその基礎があれば速く習得できます。最初の電話で正確な状況をお伝えします。",
+ "a.toolSiem":"正直な範囲です。特定のSIEM製品ではなく、wazuhやsplunkのような本番ツールを運用した経験はなく、あるとは主張しません。提供できるのは、その下にあるL1のワークフロー——ログ分析、深刻度トリアージ、エスカレーション判断——で、SOCログトリアージコンソールで示しています。サイバーセキュリティの学位によるNmap、Wireshark、インシデント対応の基礎もあります。御社のスタックをいただければ、ワークフローは初週から役立ちます。",
+ "a.toolCloud":"正直にお答えします。AWS、Docker、本番データベースはまだ証明済みのツールではありません。証明済みの領域はフロントエンドとWordPress制作、CRMベースのサポートとKochar現場でのクラウド問い合わせ対応、セキュリティツール、そしてブラウザ製品を最初から最後までリリースすることです。速く学びますが、今日証明できることで採用していただくのが一番だと思います。",
+ "a.japaneseAbility":"正直にお答えします。私は英語とヒンディー語を流暢に話します。日本語はまだ会話できる言語ではなく、JLPTの級も保持していません。私が行ったのは、日本の採用担当者向けにこのサイト全体と履歴書を日本語で作ることです。デモもすべて切り替わります。言語を学びながら、英語で日本のチームと働くことに意欲的です。日本語の履歴書は下のボタンからどうぞ。",
+ "a.currentSalary":"現在のパッケージと希望については、職種や成長機会と合わせて短い電話ですり合わせるのが一番だと思います。文脈のない数字は双方を誤解させます。良い機会であれば柔軟に対応し、話し合いの場では率直にお伝えします。本物の私におつなぎしましょうか？",
+ "a.salaryRange":"公平な進め方をご提案します。職種の予算範囲を教えていただければ、合致するかどうかを短い電話で正直に確認します。駆け引きも無駄な選考もありません。良い職と成長機会であれば柔軟に対応し、15日以内に入社できるため、御社のスケジュールも短くできます。",
+ "a.offersInHand":"現在積極的に面接を受けており、オファーを集めることより、合う職を見つけることに集中しています。実務的な点として、面接にはすぐ対応でき、オファーから15日以内に入社できます。合致すれば速く進められます。御社の職種について具体的に話しましょう。",
+ "a.commute":"私はガーズィヤーバードに住み、デリーNCR全域で働いています。現在の職場はグルグラムのUdyog Viharで、ノイダ・グルグラム・デリーは日常の行動範囲です。いずれへの毎日の出社も問題ありません。",
+ "a.relocationBeyond":"私の職探しはデリーNCRに集中しています。ノイダ、グルグラム、デリーは地元です。NCR以外の例外的な職については、ここで安易に約束するのではなく、電話で具体的に話し合うことに前向きです。職種について教えてください。",
+ "a.noticeDetail":"私の退職通知期間は15日以内で、オファーから15日以内、遅くとも2027年1月初旬までに入社できます。正確な最終出社日は、話し合いの際に直接確認いたします。推測ではなく確定した日付で計画いただけます。",
+ "a.interviewTiming":"現在面接に対応可能です。電話での一次面接も問題なく、今週の御社のパネルの日程にも合わせられます。日程調整の最速の方法はWhatsAppまたはメールで、当日中に返信します。下のボタンからどうぞ。",
+ "a.projectWalkthrough":"卒業制作のECHO AIからご説明します。タスクを受け取り、種類と工数で自動分類し、次にやることを提案し、休憩と過負荷の注意付きで時間ブロック化された1日の計画を作ります。バニラJavaScriptとlocalStorageで動作します。セキュリティ面では、SOCログトリアージコンソールが透明な深刻度スコアリング付きの架空アラートを確認済み→エスカレーション→クローズのキューで処理します。どちらもブラウザで実際に動きます。開いていただければ、設計判断をご説明します。",
+ "a.teamwork":"3つの例があります。LPUで3年間営業・マーケティングチームを率いたため、指示、締切、意見の相違は日常でした。Kocharのサポート現場では不満を持つ顧客に毎日対応し、CSAT 100%がその結果を示しています。ディベートでは「まず聞き、次に提案する」ことを学びました。プレッシャーの中では声が大きくなるのではなく、言葉が明確になります。",
+ "a.learning":"現在は、デモが示すのと同じ三角形——フロントエンドの技術、AI自動化、セキュリティ——を深めています。小さな実物を毎週リリースし、大規模運用の深さに向けて学んでいます。このポートフォリオがその証拠の軌跡です。10のデモすべてに正直な限界が明記されています。作ることで学び、成果を示します。",
+ "a.references":"推薦は、最初の会話を経て相互に関心が持てた段階で、ご希望に応じて速やかに共有いたします。推薦者の時間を尊重するためです。資格とプロジェクトのコードは現在公開されていますので、先にご確認いただけます。",
+ "a.workAuth":"私はインド（デリーNCR）在住で、オファー段階で通常の確認プロセスを通じて書類を共有できます。より早い段階で特定のものが必要な場合は、電話で教えてください。手配いたします。",
+ "a.demoHow":"すべてのデモは同じ正直なレシピです。バニラHTML、CSS、JavaScript、ビルド工程なし、サンプルデータ、localStorage保存、単体テスト済みロジックです。難しかったのは目に見えない部分です。ゲームが不可能な壁を生成しない公平性ルール、監査できる深刻度スコアリング、実際のプラットフォームに一致する文字数制限などです。各デモには限界が明記され、コードも公開されています。",
 }};
 var lang='en';try{var _ql=new URLSearchParams(location.search).get('lang');if(_ql==='ja'||_ql==='en')lang=_ql;}catch(e){}
 if(lang!=='ja'&&lang!=='en')lang=(window.AtlasI18n&&window.AtlasI18n.lang)||document.documentElement.getAttribute('data-lang')||ls('atlas-lang')||'en';
@@ -283,6 +339,33 @@ var WA='https://wa.me/918595843182?text='+encodeURIComponent("Hi Suryansh! I fou
 var IG_PRO='https://www.instagram.com/_.suryanshthakur',IG_PER='https://www.instagram.com/shivstaysilent',PF='https://beingcrazyasalways.github.io/Suryansh-Portfolio/';
 var SOCIAL_ACTS=[{label:'act.instagramPro',href:IG_PRO},{label:'act.instagramPersonal',href:IG_PER},{label:'act.linkedin',href:LI},{label:'act.github',href:GH},{label:'act.whatsapp',href:WA},{label:'act.email',href:MAIL},{label:'act.portfolio',href:PF}];
 var KB=[
+{id:"pitch60",p:["tell me about yourself","introduce yourself","your introduction","60 second","elevator pitch","自己紹介してください","自己紹介を","あなたのことを教えて"],a:"a.pitch60",act:[{label:"act.cv",href:"resume.pdf",dl:1},{label:"act.whatsapp",href:WA}],follow:[{label:"chip.projects",q:"show me projects"},{label:"chip.why",q:"why hire suryansh"}],gesture:"wave"},
+{id:"whyChange",p:["why are you leaving","why leave","why change","why are you looking","reason for change","why switch","転職理由","なぜ転職","退職理由"],a:"a.whyChange",act:[{label:"act.whatsapp",href:WA}],follow:[{label:"chip.why",q:"why hire suryansh"}],gesture:"thinking"},
+{id:"weakness",p:["weakness","weak point","area of improvement","improve yourself","shortcoming","弱み","改善点","短所"],a:"a.weakness",follow:[{label:"chip.why",q:"why hire suryansh"}],gesture:"thinking"},
+{id:"yearsExperience",p:["years of experience","how many years","total experience","fresher","experienced","経験年数","何年の経験","新卒"],a:"a.yearsExperience",act:[{label:"act.cv",href:"resume.pdf",dl:1}],gesture:"counting"},
+{id:"roleFit.soc",p:["fit for soc","soc analyst","soc l1","security analyst role","soc role","socアナリスト","セキュリティアナリスト"],a:"a.roleFitSoc",act:[{label:"act.openDemo",href:"https://beingcrazyasalways.github.io/soc-log-triage/"},{label:"act.whatsapp",href:WA}],follow:[{label:"chip.soc",q:"what is the soc demo"}],gesture:"point"},
+{id:"roleFit.frontend",p:["fit for frontend","front-end role","web developer role","ui developer","frontend developer","フロントエンド職","ウェブ開発職"],a:"a.roleFitFrontend",act:[{label:"act.openDemo",href:"https://beingcrazyasalways.github.io/echo-ai-assistant/"},{label:"act.github",href:GH}],follow:[{label:"chip.projects",q:"show me projects"}],gesture:"point"},
+{id:"roleFit.wordpress",p:["fit for wordpress","wordpress role","wordpress developer job","wordpress職","wordpress開発者"],a:"a.roleFitWordpress",act:[{label:"act.whatsapp",href:WA}],gesture:"point"},
+{id:"roleFit.support",p:["fit for support","tech support role","technical support job","support executive role","サポート職","テクニカルサポート職"],a:"a.roleFitSupport",act:[{label:"act.openDemo",href:"https://beingcrazyasalways.github.io/ai-support-copilot/"},{label:"act.whatsapp",href:WA}],gesture:"thumbs-up"},
+{id:"roleFit.sales",p:["fit for sales","bda role","business development","sales role","marketing role","営業職","マーケティング職"],a:"a.roleFitSales",act:[{label:"act.openDemo",href:"https://beingcrazyasalways.github.io/crm-pipeline-dashboard/"},{label:"act.whatsapp",href:WA}],gesture:"counting"},
+{id:"toolBoundary.react",p:["react","next.js","nextjs","node.js","nodejs","angular","vue","reactは","react経験"],a:"a.toolReact",act:[{label:"act.openDemo",href:"https://beingcrazyasalways.github.io/echo-ai-assistant/"}],gesture:"shrug"},
+{id:"toolBoundary.elementor",p:["elementor","woocommerce","shopify","elementorは","woocommerceは"],a:"a.toolElementor",act:[{label:"act.whatsapp",href:WA}],gesture:"shrug"},
+{id:"toolBoundary.siem",p:["siem","wazuh","splunk","qradar","sentinel","siem経験","siemは"],a:"a.toolSiem",act:[{label:"act.openDemo",href:"https://beingcrazyasalways.github.io/soc-log-triage/"}],follow:[{label:"chip.soc",q:"what is the soc demo"}],gesture:"thinking"},
+{id:"toolBoundary.cloud",p:["aws","azure","docker","kubernetes","database","mysql","mongodb","sql experience","awsは","dockerは","データベース"],a:"a.toolCloud",act:[{label:"act.whatsapp",href:WA}],gesture:"shrug"},
+{id:"japaneseAbility",p:["speak japanese","japanese speaking","jlpt","japanese level","japanese fluency","日本語を話せ","日本語レベル","jlptは"],a:"a.japaneseAbility",act:[{label:"act.cvJa",href:"resume-ja.pdf",dl:1}],gesture:"wave"},
+{id:"currentSalary",p:["current salary","current ctc","current pay","present salary","現在の給与","現在の年収"],a:"a.currentSalary",act:[{label:"act.whatsapp",href:WA}],gesture:"thinking"},
+{id:"salaryRange",p:["salary range","budget fit","within budget","give a range","expected range","給与の範囲","予算内"],a:"a.salaryRange",act:[{label:"act.whatsapp",href:WA},{label:"act.email",href:MAIL}],gesture:"beckon"},
+{id:"offersInHand",p:["other offers","offer in hand","interviewing elsewhere","other interviews","他のオファー","他社の選考"],a:"a.offersInHand",act:[{label:"act.whatsapp",href:WA}],gesture:"thumbs-up"},
+{id:"commute",p:["commute","travel to office","daily travel","distance","how far","通勤","通勤時間"],a:"a.commute",act:[{label:"act.whatsapp",href:WA}],gesture:"point"},
+{id:"relocationBeyondNCR",p:["relocate to mumbai","mumbai","bangalore","bengaluru","hyderabad","pune","chennai","outside ncr","ムンバイ","バンガロール","他の都市"],a:"a.relocationBeyond",act:[{label:"act.whatsapp",href:WA}],gesture:"thinking"},
+{id:"noticeDetail",p:["resigned","last working day","notice buyout","buyout","serving notice","immediate joiner","join immediately","退職済み","最終出社日","即入社"],a:"a.noticeDetail",act:[{label:"act.cv",href:"resume.pdf",dl:1},{label:"act.whatsapp",href:WA}],gesture:"thumbs-up"},
+{id:"interviewTiming",p:["interview this week","interview tomorrow","weekend interview","telephonic interview","first round","hr round","面接の日程","電話面接","今週面接"],a:"a.interviewTiming",act:[{label:"act.whatsapp",href:WA},{label:"act.email",href:MAIL}],gesture:"beckon"},
+{id:"projectWalkthrough",p:["walk me through","best project","favourite project","favorite project","proudest project","explain a project","プロジェクトを説明","一番のプロジェクト"],a:"a.projectWalkthrough",act:[{label:"act.openDemo",href:"https://beingcrazyasalways.github.io/echo-ai-assistant/"},{label:"act.openDemo",href:"https://beingcrazyasalways.github.io/soc-log-triage/"}],follow:[{label:"chip.projects",q:"show me projects"}],gesture:"point"},
+{id:"teamwork",p:["teamwork","team player","conflict","work under pressure","difficult customer","チームワーク","プレッシャー","対立"],a:"a.teamwork",act:[{label:"act.whatsapp",href:WA}],gesture:"counting"},
+{id:"learning",p:["learning now","currently learning","how do you learn","upskilling","学んでいる","勉強中","学習"],a:"a.learning",act:[{label:"act.github",href:GH}],gesture:"thinking"},
+{id:"references",p:["references","reference check","推薦","リファレンス"],a:"a.references",act:[{label:"act.email",href:MAIL}],gesture:"thumbs-up"},
+{id:"workAuth",p:["work authorization","work authorisation","eligible to work","visa","documents","就労資格","ビザ","書類"],a:"a.workAuth",act:[{label:"act.email",href:MAIL}],gesture:"thumbs-up"},
+{id:"demoHow",p:["how did you build","hardest part","challenges building","build process","作り方","難しかった"],a:"a.demoHow",act:[{label:"act.github",href:GH}],follow:[{label:"chip.projects",q:"show me projects"}],gesture:"point"},
 {id:'greeting',p:['hi','hello','hey','namaste','good morning','good afternoon','yo','こんにちは','やあ'],a:'a.greeting'},
 {id:'who',p:['who is suryansh','who are you','tell me about suryansh','tell me about yourself','about him','introduce','profile','スーリヤンシュとは','自己紹介','どんな人','誰ですか','あなたは誰','名前は'],a:'a.who',act:[{label:'act.cv',href:'resume.pdf',dl:1},{label:'act.whatsapp',href:WA}],follow:[{label:'chip.projects',q:'show me projects'},{label:'chip.why',q:'why hire you'}]},
 {id:'background',p:['background','journey','career path','history','story','経歴','これまで','歩み'],a:'a.background',zone:'#story'},
@@ -292,7 +375,7 @@ var KB=[
 {id:'selfemployed',p:['freelance','self employed','self-employed','wordpress developer work','own practice','フリーランス','自営'],a:'a.selfemployed',act:demoActions('seo')},
 {id:'youthcapital',p:['youth capital','division of youth','sales and marketing head','head of sales','営業責任者'],a:'a.youthcapital',act:demoActions('crm')},
 {id:'vidyut',p:['vidyut','marketing manager','website manager'],a:'a.vidyut'},
-{id:'projects',p:['projects','show me projects','portfolio work','what has he built','built','demos','workshops','プロジェクト','作品','デモを見せて'],a:'a.projects',zone:'#projects',act:[{label:'act.goZone',zone:'#projects'}]},
+{id:'projects',p:['projects','show me projects','portfolio work','what has he built','built','demos','workshops','プロジェクト','作品','デモを見せて',"best work","your work","作品を見せて","制作物"],a:'a.projects',zone:'#projects',act:[{label:'act.goZone',zone:'#projects'}]},
 {id:'demo.echo',demo:'echo',p:['echo','echo ai','task assistant','dawn desk','plan my day','capstone','タスクアシスタント'],a:'a.demo.echo'},
 {id:'demo.seo',demo:'seo',p:['seo toolkit','seo audit','geo audit','audit toolkit','inspector ledger','seo tool','seoツール','監査ツール'],a:'a.demo.seo'},
 {id:'demo.phishing',demo:'phishing',p:['phishing','phishing trainer','case file','red flags','フィッシング'],a:'a.demo.phishing'},
@@ -301,7 +384,7 @@ var KB=[
 {id:'demo.workflow',demo:'workflow',p:['workflow','automation builder','conveyor','ai workflow','ワークフロー'],a:'a.demo.workflow'},
 {id:'demo.roi',demo:'roi',p:['roi','campaign roi','trading desk','roas','marketing calculator','キャンペーン'],a:'a.demo.roi'},
 {id:'demo.copilot',demo:'copilot',p:['copilot','support copilot','night-shift console','support ticket','サポートコパイロット'],a:'a.demo.copilot'},
-{id:'demo.soc',demo:'soc',p:['soc','soc demo','watchtower','log triage','security console','siem','triage','見張り台','トリアージ'],a:'a.demo.soc'},
+{id:'demo.soc',demo:'soc',p:['soc','soc demo','watchtower','log triage','security console','triage','見張り台','トリアージ'],a:'a.demo.soc'},
 {id:'demo.atlas',demo:'atlas',p:['atlas runner','endless runner','runner game','trail run','playable game','the game','play the game','game demo','ランナー','エンドレスランナー','ゲームで遊ぶ'],a:'a.demo.atlas'},
 {id:'demoTech',p:['how are demos built','tech stack','technology used','built with','real ai','live ai','backend','are the demos real','demos real','real demos','sample data','技術','何で作','デモは本物'],a:'a.demoTech'},
 {id:'roles',p:['what roles','roles looking for','roles is he looking','job roles','positions','looking for work','open to work','どんな仕事','希望職種','職種'],a:'a.roles',act:[{label:'act.hire',href:'hire-me.html'},{label:'act.cv',href:'resume.pdf',dl:1}]},
@@ -313,15 +396,15 @@ var KB=[
 {id:'skills.support',p:['support skills','crm skills','customer support','サポートスキル'],a:'a.skills.support'},
 {id:'skills.marketing',p:['marketing skills','sales skills','social media skills','マーケティングスキル'],a:'a.skills.marketing'},
 {id:'certifications',p:['certifications','certificates','google cybersecurity','certified','資格','修了証'],a:'a.certifications',act:[{label:'act.certs',href:'certificates.html'}]},
-{id:'availability',p:['available','availability','notice period','when can he join','joining','start date','入社可能','いつから','通知期間','いつ入社','入社できます'],a:'a.availability',act:[{label:'act.cv',href:'resume.pdf',dl:1},{label:'act.whatsapp',href:WA}]},
-{id:'salary',p:['salary','pay','expected salary','ctc','compensation','how much','給与','年収','希望給与','給料','いくら'],a:'a.salary'},
-{id:'location',p:['location','where','based','relocate','relocation','noida','gurgaon','gurugram','delhi','remote','勤務地','転居','所在地','どこに住んで','住んでいます'],a:'a.location'},
+{id:'availability',p:['available','availability','notice period','when can he join','joining','start date','入社可能','いつから','通知期間','いつ入社','入社できます',"immediate joiner","join immediately","when can you start","start immediately","即入社できますか","すぐ入社"],a:'a.availability',act:[{label:'act.cv',href:'resume.pdf',dl:1},{label:'act.whatsapp',href:WA}]},
+{id:'salary',p:['salary','pay','expected salary','ctc','compensation','how much','給与','年収','希望給与','給料','いくら',"package","hike","appraisal","salary expectation","希望年収","給与希望"],a:'a.salary'},
+{id:'location',p:['location','where','based','relocate','relocation','noida','gurgaon','gurugram','delhi','勤務地','転居','所在地','どこに住んで','住んでいます'],a:'a.location'},
 {id:'workstyle',p:['working days','five day','5 day','six day','night shift','rotational','shifts','勤務日','夜勤','シフト'],a:'a.workstyle'},
 {id:'hiring',p:['hire','hiring process','next steps','how to hire','recruit','採用','採用プロセス','次のステップ'],a:'a.hiring',act:[{label:'act.hire',href:'hire-me.html'},{label:'act.cv',href:'resume.pdf',dl:1},{label:'act.whatsapp',href:WA}]},
-{id:'interview',p:['interview','interview availability','schedule a call','meet','面接'],a:'a.interview',act:[{label:'act.whatsapp',href:WA},{label:'act.email',href:MAIL}]},
+{id:'interview',p:['interview','interview availability','schedule a call','meet','面接',"schedule interview","interview slot","first round","hr round","面接の日程調整"],a:'a.interview',act:[{label:'act.whatsapp',href:WA},{label:'act.email',href:MAIL}]},
 {id:'socials',p:['instagram','socials','social media','connect','follow','insta','handles','profiles','インスタ','ソーシャル','つながる','フォロー'],a:'a.socials',act:SOCIAL_ACTS},
-{id:'contact',p:['contact','reach','email','phone','whatsapp','call','連絡','メール','電話'],a:'a.contact',act:SOCIAL_ACTS},
-{id:'cv',p:['cv','resume','download cv','download resume','履歴書','cvをダウンロード'],a:'a.cv',act:[{label:'act.cv',href:'resume.pdf',dl:1}]},
+{id:'contact',p:['contact','reach','email','phone','whatsapp','call','連絡','メール','電話',"get in touch","reach you","how to contact","連絡方法","連絡先"],a:'a.contact',act:SOCIAL_ACTS},
+{id:'cv',p:['cv','resume','download cv','download resume','履歴書','cvをダウンロード',"share your cv","send cv","send resume","cvを送って","履歴書を送って"],a:'a.cv',act:[{label:'act.cv',href:'resume.pdf',dl:1}]},
 {id:'why',p:['why hire','why suryansh','strengths','best candidate','why should we','採用する理由','強み'],a:'a.why',act:[{label:'act.cv',href:'resume.pdf',dl:1},{label:'act.whatsapp',href:WA}]},
 {id:'github',p:['github','repos','repositories','code','ソースコード'],a:'a.github',act:[{label:'act.github',href:GH}]},
 {id:'linkedin',p:['linkedin','linkedin profile'],a:'a.linkedin',act:[{label:'act.linkedin',href:LI}]},
@@ -401,6 +484,7 @@ function matchIntent(raw){
 
 /* ================= DOM ================= */
 var SHIV_PAGE=!!document.getElementById('shiv-page')||/shiv\.html/.test(location.pathname);
+var pageKind=SHIV_PAGE?'shiv':(/certificates\.html/.test(location.pathname)?'certificates':(/hire\.html/.test(location.pathname)?'hire':'index'));
 var mount=document.getElementById('shiv-mount');
 if(!mount){mount=document.createElement('div');mount.id='shiv-mount';document.body.appendChild(mount);}
 var _litePill=document.getElementById('shivLitePill');if(_litePill)_litePill.remove();
@@ -413,7 +497,7 @@ var bubbleAsk=el('a','shiv-bubble-ask');bubbleAsk.href='shiv.html';
 bubble.appendChild(bubbleText);bubble.appendChild(bubbleAsk);bubble.appendChild(bubbleX);
 var stage=el('div','shiv-stage');stage.tabIndex=0;stage.setAttribute('role','button');
 var controls=el('div','shiv-controls');
-var btnVoice=el('button','shiv-ctl shiv-voice-ctl');btnVoice.type='button';
+var btnVoice=el('button','shiv-ctl shiv-voice-ctl');btnVoice.type='button';if(!SHIV_PAGE)btnVoice.style.display='none'; /* no voice UI on homepage */
 var btnMin=el('button','shiv-ctl','–');btnMin.type='button';
 var btnClose=el('button','shiv-ctl','✕');btnClose.type='button';
 controls.appendChild(btnVoice);controls.appendChild(btnMin);controls.appendChild(btnClose);
@@ -453,8 +537,7 @@ function updateModeHint(){
  if(state.chatMode==='voice'){
   var parts=[t('ui.voiceHint')];
   if(!Recog)parts.push(t('ui.voiceInputUnsupported'));
-  if(!synth&&lang==='ja')parts.push(t('ui.voiceOutputUnsupported'));
-  parts.push(t('ui.silentTip'));
+  if(lang!=='ja')parts.push(t('ui.silentTip')); /* JA replies are text-only: no "can't hear Shiv" tip */
   modeHint.textContent=parts.join(' ');
  }else{
   modeHint.textContent=t('ui.modeHint');
@@ -469,7 +552,7 @@ function syncVoiceAutoUI(){
  voiceAutoBtn.classList.toggle('off',!voiceAutoOn);
  btnVoice.classList.toggle('off',!voiceAutoOn);
  btnVoice.setAttribute('aria-label',t('ui.voiceAuto'));
- btnVoice.innerHTML=voiceAutoOn?'\uD83D\uDD0A':'\uD83D\uDD07';
+ btnVoice.innerHTML=(voiceAutoOn?'\uD83D\uDD0A':'\uD83D\uDD07')+'<span class="shiv-voice-label">'+(voiceAutoOn?t('ui.voiceOn'):t('ui.voiceOff'))+'</span>';
 }
 function setVoiceAuto(on){voiceAutoOn=!!on;ls('shiv-voice-auto',on?'on':'off');if(!on)stopSpeaking();syncVoiceAutoUI();}
 voiceAutoBtn.addEventListener('click',function(){setVoiceAuto(!voiceAutoOn);});
@@ -503,13 +586,14 @@ var retryBtn=el('button','shiv-retry');retryBtn.type='button';
 audioError.appendChild(audioErrorText);audioError.appendChild(retryBtn);
 retryBtn.addEventListener('click',function(){unlockAudio();audioError.classList.remove('on');playClip('greeting',{selfTest:true});});
 var listenNote=el('div','shiv-listening-note');
-var log=el('div','shiv-log');log.setAttribute('aria-live','polite');
+var log=el('div','shiv-log');log.setAttribute('role','log');log.setAttribute('aria-live','polite');
 var chips=el('div','shiv-chips');
 var form=el('form','shiv-form');
 var micBtn=el('button','shiv-mic');micBtn.type='button';micBtn.appendChild(svgIcon('M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2z'));
-var input=el('input','shiv-input');input.type='text';input.autocomplete='off';
+var input=el('input','shiv-input');input.type='text';input.autocomplete='off';input.id='shivInput';
+var inputLabel=el('label','shiv-sr-only');inputLabel.setAttribute('for','shivInput');inputLabel.textContent=t('ui.ask');
 var sendBtn=el('button','shiv-send');sendBtn.type='submit';
-form.appendChild(micBtn);form.appendChild(input);form.appendChild(sendBtn);
+form.appendChild(inputLabel);form.appendChild(micBtn);form.appendChild(input);form.appendChild(sendBtn);
 var note=el('div','shiv-note');
 panel.appendChild(grab);panel.appendChild(head);panel.appendChild(voiceBar);panel.appendChild(speakStatus);panel.appendChild(modeHint);panel.appendChild(audioError);panel.appendChild(listenNote);panel.appendChild(log);panel.appendChild(chips);panel.appendChild(form);panel.appendChild(note);
 
@@ -551,7 +635,7 @@ try{if(localStorage.getItem('atlas-shiv-wide')==='1')panel.classList.add('wide')
  var _acts=log.querySelectorAll('.shiv-act[data-i18n-label]');for(var _ai=0;_ai<_acts.length;_ai++)_acts[_ai].textContent=t(_acts[_ai].getAttribute('data-i18n-label'));
  if(typeof Music!=='undefined'&&Music&&Music.syncToggles)Music.syncToggles();
  if(typeof refreshHireText==='function')refreshHireText();
- if(!bubble.hidden&&_lastBubbleKey)bubbleText.textContent=t(_lastBubbleKey);
+ if(!bubble.hidden&&_lastBubbleKey)bubbleText.textContent=SHIV_PAGE?t(_lastBubbleKey):t('ui.tapToTalk');
  _renderedOnce=true;
  renderChips();
 }
@@ -604,6 +688,7 @@ function getSharedAudioContext(create){
  return sharedAudioCtx;
 }
 function preloadGreeting(){
+ if(lang==='ja')return; /* JA is text-only until JA recordings land: don't fetch EN clips */
  if(greetingPreloaded||typeof clipCache==='undefined')return;
  greetingPreloaded=true;
  try{var a=clipCache.greeting;if(!a){a=new Audio();a.preload='auto';a.src='assets/voice/greeting.mp3';clipCache.greeting=a;}if(a.load)a.load();}catch(e){}
@@ -611,64 +696,74 @@ function preloadGreeting(){
 function unlockAudio(skipMusic){
  var ctx=getSharedAudioContext(true);
  if(ctx&&ctx.state!=='running'){try{var pr=ctx.resume();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}}
- if(ctx&&ctx.state==='running')audioUnlocked=true;
- if(window.speechSynthesis){try{window.speechSynthesis.resume();}catch(e){}}
+ /* unlockAudio is only called from gesture handlers (pointerdown/keydown/taps):
+    the gesture itself authorises clip playback on iOS, so mark unlocked now
+    instead of waiting for the async ctx.state flip. */
+ audioUnlocked=true;
  preloadGreeting();
  if(!skipMusic&&typeof Music!=='undefined'&&Music&&Music.resumeIntent&&!_resumeGuard){_resumeGuard=true;try{Music.resumeIntent();}catch(e){}_resumeGuard=false;}
  return ctx;
 }
-function refreshVoices(){try{ttsVoices=(window.speechSynthesis&&window.speechSynthesis.getVoices)?window.speechSynthesis.getVoices():[];}catch(e){ttsVoices=[];}}
-function pickVoice(){
- refreshVoices();if(!ttsVoices.length)return null;
- var prefs=lang==='ja'?['ja-jp','ja']:['en-in','en-gb','en-us','en'];
- for(var i=0;i<prefs.length;i++){for(var j=0;j<ttsVoices.length;j++){if(String(ttsVoices[j].lang||'').toLowerCase().indexOf(prefs[i])===0)return ttsVoices[j];}}
- return ttsVoices[0];
-}
+/* CLIP-ONLY VOICE POLICY: Shiv speaks ONLY in Suryansh's recorded clips.
+   No TTS anywhere. SpeechRecognition (mic input) is the only speech API used.
+   Japanese mode is TEXT-ONLY until Suryansh records JA clips: EN clips never
+   play under JA text — JA answers show text + intent gesture + gentle nod,
+   mouth stays in a soft smile (no fake lip-sync). */
 function showAudioError(){audioError.classList.add('on');}
 function hideAudioError(){audioError.classList.remove('on');}
-function getAudioState(){return{ctxState:sharedAudioCtx?sharedAudioCtx.state:'none',unlocked:audioUnlocked,voiceOn:state.voiceOn,chatMode:state.chatMode,speaking:state.speaking,clip:currentClip?currentClip.src:null,voices:ttsVoices.length,recognition:!!Recog,tts:!!synth};}
+function getAudioState(){return{ctxState:sharedAudioCtx?sharedAudioCtx.state:'none',unlocked:audioUnlocked,voiceOn:state.voiceOn,chatMode:state.chatMode,speaking:state.speaking,clip:currentClip?currentClip.src:null,voices:0,recognition:!!Recog,tts:false,clipOnly:true,jaTextOnly:lang==='ja'};}
 document.addEventListener('pointerdown',function(e){unlockAudio(!!(e.target&&e.target.closest&&e.target.closest('.shiv-music-toggle')));},true);
 document.addEventListener('keydown',function(){unlockAudio();},true);
 
-/* ================= Voice ================= */
-var synth=window.speechSynthesis||null;
-if(synth){refreshVoices();if(synth.addEventListener)synth.addEventListener('voiceschanged',refreshVoices);else synth.onvoiceschanged=refreshVoices;}
+/* ================= Voice (clip-only; mic input via SpeechRecognition) ================= */
 var Recog=window.SpeechRecognition||window.webkitSpeechRecognition||null;
 var recog=null,recogWatch=null,speakTimer=null,mouthAmp=0;
-function setMode(m){state.mode=m;}
+var GESTURES={wave:1,celebrate:1,point:1,counting:1,shrug:1,thumbsup:1,clap:1,beckon:1,present:1,think:1};
+function setMode(m){
+ if(SHIV_PAGE&&(m==='sit'||m==='cling'||m==='hang'||m==='drop'||m==='climb'||m==='hop'))m='idle'; /* standing poses only on shiv.html */
+ var now=performance.now();
+ if(GESTURES[m]&&GESTURES[state.mode]&&anim.modeUntil&&anim.modeUntil-now>350&&m!==state.mode){anim.pendingGesture=m;return;}
+ state.mode=m;
+}
+function gesture(name,dur){
+ dur=dur||1500;
+ anim.gesture={name:name,until:performance.now()+dur};
+ if(reduced)return;
+ if(state.voiceOn&&state.speaking)return; /* speaking pose blends the gesture */
+ setMode(name);
+ if(state.mode===name){anim.modeUntil=performance.now()+dur;expireModeFallback(dur+60);}
+}
+var GESTURE_MAP={"pitch60":"wave","whyChange":"think","weakness":"think","yearsExperience":"counting","roleFit.soc":"point","roleFit.frontend":"point","roleFit.wordpress":"point","roleFit.support":"thumbsup","roleFit.sales":"counting","toolBoundary.react":"shrug","toolBoundary.elementor":"shrug","toolBoundary.siem":"think","toolBoundary.cloud":"shrug","japaneseAbility":"wave","currentSalary":"think","salaryRange":"beckon","offersInHand":"thumbsup","commute":"point","relocationBeyondNCR":"think","noticeDetail":"thumbsup","interviewTiming":"beckon","projectWalkthrough":"point","teamwork":"counting","learning":"think","references":"thumbsup","workAuth":"thumbsup","demoHow":"point","who":"wave","why":"thumbsup","hiring":"beckon","salary":"beckon","contact":"beckon","bye":"wave","thanks":"celebrate","achievements":"celebrate","certifications":"counting","education":"point","experience":"counting","availability":"thumbsup","interview":"beckon","fallback":"shrug","private":"shrug","virtual":"wave","why_shiv":"wave","startup":"point","future":"point","response":"thumbsup"};
+function gestureForIntent(id){
+ if(!id||reduced)return;
+ var _ge=null;for(var _gi=0;_gi<KB.length;_gi++)if(KB[_gi].id===id){_ge=KB[_gi];break;}
+ if(id==='fallback'){gesture('shrug',1300);gesture('think',1700);return;}
+ var _gm=(_ge&&_ge.gesture)||GESTURE_MAP[id];
+ if(_gm){gesture(_gm==='thumbs-up'?'thumbsup':_gm==='thinking'?'think':_gm,1500);return;}
+ if(id==='skills'||id.indexOf('skills.')===0||id==='strengths'){gesture('counting',2400);return;}
+ if(id==='greeting'){gesture('wave',1600);return;}
+ if(['projects','game','echo','seo','phishing','social','crm','workflow','roi','copilot','soc','securityProjects'].indexOf(id)>=0){gesture('point',1400);return;}
+ gesture('point',1100);
+}
 function setSpeaking(on){
  state.speaking=!!on;
  stage.classList.toggle('speaking',!!on);
  stage.classList.toggle('talking',!!on);
+ if(typeof bubble!=='undefined'&&bubble)bubble.classList.toggle('speaking',!!on);
  if(on){wave.classList.add('on');speakStatus.textContent=t('ui.speaking');speakStatus.classList.add('on');}
  else{wave.classList.remove('on');speakStatus.classList.remove('on');mouthAmp=0;}
 }
-function stopSpeaking(){if(synth)try{synth.cancel();}catch(e){}setSpeaking(false);if(speakTimer){clearInterval(speakTimer);speakTimer=null;}if(state.mode==='speaking'){if(typeof expirePose==='function')expirePose();else setMode('idle');}}
+function stopSpeaking(){setSpeaking(false);if(speakTimer){clearInterval(speakTimer);speakTimer=null;}if(state.mode==='speaking'){if(typeof expirePose==='function')expirePose();else setMode('idle');}}
+/* JA text-only reply cue: a gentle nod (head bob in animate) while the JA text
+   answer shows. No audio, no lip-sync mouth movement. */
+function gentleNod(){if(reduced)return;if(typeof anim!=='undefined'&&anim)anim.nodAt=performance.now();}
+/* Clip-only: unclipped answers are text-only with a gentle "texting" gesture.
+   speak() NEVER produces audio — recorded clips are the only voice. */
 function speak(text,opts){
- opts=opts||{};
- if(!state.voiceOn&&!opts.auto)return false;
- if(!synth){showAudioError();return false;}
- unlockAudio();
- stopSpeaking();
- var clean=String(text||'').replace(/https?:\/\/\S+/g,'').replace(/\s+/g,' ').trim();if(!clean)return false;
- setSpeaking(true);setMode('speaking');
- var pulses=0,spokeAny=false;
- speakTimer=setInterval(function(){mouthAmp=.35+Math.random()*.55;},140);
- var chunks=clean.match(/[^.!?。！？]+[.!?。！？]*/g)||[clean];
- var ci=0;
- function nextChunk(){
-  if(ci>=chunks.length){stopSpeaking();return;}
-  var u=new SpeechSynthesisUtterance(chunks[ci++].trim());
-  var v=pickVoice();if(v){u.voice=v;u.lang=v.lang;}else u.lang=lang==='ja'?'ja-JP':'en-IN';
-  u.rate=1.02;
-  u.onstart=function(){spokeAny=true;hideAudioError();};
-  u.onboundary=function(){pulses++;mouthAmp=.55+((pulses*37)%40)/100;};
-  u.onend=function(){nextChunk();};
-  u.onerror=function(){stopSpeaking();if(!spokeAny)showAudioError();};
-  try{synth.speak(u);}catch(e){stopSpeaking();showAudioError();}
- }
- nextChunk();
- return true;
+ mouthAmp=0;
+ if(lang==='ja'){gentleNod();return false;} /* JA text-only: intent gesture (already playing) + gentle nod, soft smile, no fake lip-sync */
+ if(!reduced){setMode('point');anim.modeUntil=performance.now()+1100;}
+ return false;
 }
 var micStream=null,micMeterTimer=null,micLevel=0;
 function gateLevel(rms){return rms<0.04?0:Math.min(1,(rms-0.04)*2.4);}
@@ -689,7 +784,7 @@ function startMicMeter(){
  }catch(e){}
 }
 function stopMicMeter(){if(micMeterTimer){clearInterval(micMeterTimer);micMeterTimer=null;}if(micStream){try{micStream.getTracks().forEach(function(tr){tr.stop();});}catch(e){}micStream=null;}micLevel=0;var bars=wave.children;for(var j=0;j<bars.length;j++)bars[j].style.transform='';}
-function stopListening(){if(recog){try{recog.stop();}catch(e){}}if(recogWatch){clearTimeout(recogWatch);recogWatch=null;}stopMicMeter();state.listening=false;micBtn.classList.remove('listening');wave.classList.remove('on');listenNote.classList.remove('on');stage.classList.remove('listening');if(state.mode==='listening'){if(typeof expirePose==='function')expirePose();else setMode('idle');}}
+function stopListening(){if(recog){try{recog.stop();}catch(e){}}if(recogWatch){clearTimeout(recogWatch);recogWatch=null;}stopMicMeter();state.listening=false;micBtn.classList.remove('listening');micBtn.setAttribute('aria-pressed','false');wave.classList.remove('on');listenNote.classList.remove('on');stage.classList.remove('listening');if(state.mode==='listening'){if(typeof expirePose==='function')expirePose();else setMode('idle');}}
 function startListening(){
  if(state.chatMode!=='voice')return;
  if(state.listening){stopListening();return;}
@@ -699,7 +794,7 @@ function startListening(){
  try{recog=new Recog();}catch(e){addMsg(t('ui.voiceInputUnsupported'),'bot',null,{key:'ui.voiceInputUnsupported'});updateModeHint();return;}
  recog.lang=lang==='ja'?'ja-JP':'en-IN';recog.interimResults=true;recog.continuous=false;
  state.listening=true;setMode('listening');
- micBtn.classList.add('listening');wave.classList.add('on');listenNote.classList.add('on');stage.classList.add('listening');startMicMeter();
+ micBtn.classList.add('listening');micBtn.setAttribute('aria-pressed','true');wave.classList.add('on');listenNote.classList.add('on');stage.classList.add('listening');startMicMeter();
  var finalText='';
  recog.onresult=function(ev){var interim='';for(var i=ev.resultIndex;i<ev.results.length;i++){var r=ev.results[i];if(r.isFinal)finalText+=r[0].transcript;else interim+=r[0].transcript;}input.value=(finalText+interim).trim();};
  recog.onerror=function(ev){var err=ev&&ev.error;stopListening();if(err==='not-allowed'||err==='service-not-allowed')addMsg(t('ui.micDenied'),'bot');else if(err!=='aborted')addMsg(t('ui.micError'),'bot');};
@@ -752,6 +847,7 @@ function ask(raw,fromChip){
     msg.appendChild(row);
    }
    setMode('idle');
+   gestureForIntent(m.id);
    if(m.entry&&m.entry.follow&&m.entry.follow.length){
     var frow=el('div','shiv-actions shiv-follow');
     m.entry.follow.forEach(function(f){var fb=el('button','shiv-act',t(f.label));fb.type='button';fb.setAttribute('data-i18n-label',f.label);fb.addEventListener('click',function(){ask(f.q,true);});frow.appendChild(fb);});
@@ -763,7 +859,8 @@ function ask(raw,fromChip){
     if(m.id==='fallback')playClip('fallback');
     else if(clipKey)playClip(clipKey);
     else speak(ans.text);
-   }else if(!reduced){setMode('point');anim.modeUntil=performance.now()+1200;}
+   }else if(lang==='ja'){gentleNod();} /* JA text-only: keep intent gesture + nod */
+   else if(!reduced){setMode('point');anim.modeUntil=performance.now()+1200;}
    resolve({intent:m.id,answer:ans.text,actions:ans.actions});
   },delay);
  });
@@ -792,6 +889,8 @@ function closeChat(){if(!SHIV_PAGE)return;panel.hidden=false;root.classList.remo
 hx.addEventListener('click',function(){if(SHIV_PAGE){window.__shivNav='index.html';try{location.href='index.html';}catch(e){}}else closeChat();});
 chatPill.addEventListener('click',function(){waveAnim();});
 stage.addEventListener('click',function(ev){if(ev.target===btnMin||ev.target===btnClose||ev.target===btnVoice)return;if(dragMoved){dragMoved=false;return;}openChat();});
+if(!SHIV_PAGE){stage.setAttribute('role','button');stage.setAttribute('tabindex','0');stage.setAttribute('aria-label',t('ui.chatShiv'));
+ stage.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openChat();}});}
 stage.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openChat();}});
 document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!panel.hidden)closeChat();});
 avatarBtn.addEventListener('click',function(){avatarBtn.hidden=true;stage.hidden=false;chatPill.hidden=false;syncTrail();});
@@ -833,255 +932,227 @@ function positionBubble(){
  bubble.style.left=best.x+'px';bubble.style.top=best.y+'px';
  bubble.dataset.overlap=String(Math.round(bestScore));
 }
-function showBubble(text,ms){
- if(SHIV_PAGE)return;
- bubbleText.textContent=text;bubble.hidden=false;
+function showHint(ms){
+ bubbleText.textContent=t('ui.tapToTalk');bubble.hidden=false;
+ bubble.classList.add('hint');
  bubble.classList.toggle('toast-hidden',toastVisibleCount>0);
  positionBubble();
  if(bubbleTimer)clearTimeout(bubbleTimer);
  bubbleTimer=setTimeout(function(){bubble.hidden=true;},ms||6000);
 }
+function showBubble(text,ms){
+ /* homepage Shiv never speaks: dialogue bubbles are unreachable here.
+    The only bubble on the homepage is the silent hint pill. */
+ if(!SHIV_PAGE){showHint(ms);return;}
+}
 document.addEventListener('atlas:toaststate',function(e){toastVisibleCount=(e.detail&&e.detail.visible)||0;bubble.classList.toggle('toast-hidden',toastVisibleCount>0);if(toastVisibleCount===0)positionBubble();});
 bubbleX.addEventListener('click',function(){bubble.hidden=true;if(bubbleTimer)clearTimeout(bubbleTimer);});
 function tipFor(key){if(seenTips[key])return;seenTips[key]=1;_lastBubbleKey='tip.'+key;showBubble(t('tip.'+key));}
 
-/* ================= 3D model ================= */
+/* ================= 2D animated anime Shiv (SVG rig) =================
+   Layered SVG character matching the approved anime art: voluminous wavy
+   hair swept forward, large anime eyes, Italian beard, left-ear stud, olive
+   trucker jacket + white shirt + jeans + white sneakers. Cel shading (2-3
+   tones), clean outlines, full pose/expression rig. No WebGL dependency. */
 var three=null,parts={},anim={t:0,modeUntil:0,idleVar:0,nextIdle:6,walkPhase:0,spawnT:0};
-function expireModeFallback(ms){setTimeout(function(){if(!three&&(state.mode==='wave'||state.mode==='celebrate'||state.mode==='spawn'||state.mode==='point'||state.mode==='finale'))setMode('idle');},ms);}
+function expireModeFallback(ms){setTimeout(function(){if((GESTURES[state.mode]||state.mode==='spawn'||state.mode==='finale')&&(!anim.modeUntil||performance.now()>=anim.modeUntil-40))expirePose();},ms);}
 function waveAnim(){if(reduced)return;setMode('wave');anim.modeUntil=performance.now()+1600;expireModeFallback(1650);}
 function celebrate(){if(reduced)return;setMode('celebrate');anim.modeUntil=performance.now()+1500;expireModeFallback(1550);}
-var JACKET_COLOR=0x4A5138; /* olive trucker jacket (single constant: flip to 0x2B2B2B for charcoal) */
-var JACKET_DARK=0x3C4230;
-var webglStatus='pending';
-function buildModel(THREE){
- /* Premium realistic-Roblox Shiv (reference sheet): head ~1/4.5 height, broad shoulders,
-    rounded-blocky limbs, fingered hands, Italian beard geometry, left-ear stud, olive
-    trucker jacket + white shirt + relaxed jeans + chunky sneakers, full 360 back. */
- var g=new THREE.Group();
- var stats={meshCount:0,drawCalls:0,primitiveTypes:{},hairClumps:0,triangles:0,sourcePrimitives:0,textures:0,beardParts:0,fingers:0,pockets:0,buttons:0,earringSide:'left',backPanel:false,headRatio:0};
- function makeTex(kind,base,stitch,weave){
-  try{
-   if(!THREE.CanvasTexture||typeof document==='undefined')return null;
-   var c=document.createElement('canvas');c.width=256;c.height=256;
-   var x=c.getContext&&c.getContext('2d');if(!x)return null;
-   x.fillStyle=base;x.fillRect(0,0,256,256);
-   if(weave){x.globalAlpha=.16;x.strokeStyle=weave;for(var i=0;i<256;i+=4){x.beginPath();x.moveTo(i,0);x.lineTo(i+256,256);x.stroke();x.beginPath();x.moveTo(i+256,0);x.lineTo(i,256);x.stroke();}x.globalAlpha=1;}
-   x.globalAlpha=.08;for(var n=0;n<900;n++){x.fillStyle=Math.random()>.5?'#ffffff':'#000000';x.fillRect(Math.random()*256,Math.random()*256,2,2);}x.globalAlpha=1;
-   if(stitch){x.strokeStyle=stitch;x.lineWidth=2;x.setLineDash([7,5]);x.strokeRect(14,14,228,228);x.beginPath();x.moveTo(14,128);x.lineTo(242,128);x.stroke();x.setLineDash([]);}
-   var t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,2);
-   if('colorSpace' in t&&THREE.SRGBColorSpace)t.colorSpace=THREE.SRGBColorSpace;
-   t.anisotropy=4;stats.textures++;t.userData={kind:kind};return t;
-  }catch(e){return null;}
- }
- function mat(c,r,m,tex,kind){var mm=new THREE.MeshStandardMaterial({color:c,roughness:r==null?.82:r,metalness:m==null?.04:m});if(tex){mm.map=tex;}mm.userData={texKind:kind||null};return mm;}
- var denimTex=makeTex('denim','#3E5C82','#C9A86A','#2C4566'),oliveTex=makeTex('olive','#4A5138','#B9A86B','#39402C'),cottonTex=makeTex('cotton','#F7F3EA',null,'#E4DDCE'),skinTex=makeTex('skin','#D9A066',null,'#C98F52');
- var skin=mat(0xD9A066,.55,.02,skinTex,'skin'),hairM=mat(0x2A1B12,.62,.05),beardM=mat(0x241610,.7,.03),jacket=mat(JACKET_COLOR,.88,.03,oliveTex,'olive'),jacketD=mat(JACKET_DARK,.9,.03,oliveTex,'olive'),shirt=mat(0xF7F3EA,.66,.02,cottonTex,'cotton'),jeans=mat(0x3E5C82,.9,.02,denimTex,'denim'),jeansD=mat(0x33506F,.92,.02,denimTex,'denim'),white=mat(0xFAFAF7,.42,.02),sole=mat(0xE8E4DA,.55,.02),silver=mat(0xD8DCE2,.24,.9),dark=mat(0x241A12,.5,.05),eyeWhite=mat(0xFFFFFF,.3,.02);
- function segFor(r){return r>=.4?[20,14]:(r>=.15?[14,10]:[10,7]);}
- function sphGeo(r){var sg=segFor(r);return new THREE.SphereGeometry(r,sg[0],sg[1]);}
- function cylGeo(rt,rb,h,seg){return new THREE.CylinderGeometry(rt,rb,h,seg||14);}
- function noteGeo(geo){stats.sourcePrimitives++;var tn=geo&&geo.type?geo.type:(geo&&geo.constructor?geo.constructor.name:'Geometry');stats.primitiveTypes[tn]=(stats.primitiveTypes[tn]||0)+1;}
- function xform(geo,x,y,z,sx,sy,sz,rx,ry,rz){
-  noteGeo(geo);
-  var gg=geo.index?geo.toNonIndexed():geo;
-  var m=new THREE.Matrix4().compose(new THREE.Vector3(x||0,y||0,z||0),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx||0,ry||0,rz||0)),new THREE.Vector3(sx||1,sy||1,sz||1));
-  gg.applyMatrix4(m);return gg;
- }
- function mergedMesh(geos,m,parent){
-  if(!geos.length)return null;
-  var pos=[],nor=[],uv=[];
-  geos.forEach(function(gg){
-   var pa=gg.attributes.position.array,na=gg.attributes.normal?gg.attributes.normal.array:null,ua=gg.attributes.uv?gg.attributes.uv.array:null;
-   for(var i=0;i<pa.length;i++)pos.push(pa[i]);
-   if(na)for(var j=0;j<na.length;j++)nor.push(na[j]);else for(var j2=0;j2<pa.length;j2++)nor.push(0);
-   if(ua)for(var k=0;k<ua.length;k++)uv.push(ua[k]);else for(var k2=0;k2<pa.length/3*2;k2++)uv.push(0);
-  });
-  var geo=new THREE.BufferGeometry();
-  geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
-  geo.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));
-  geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
-  var ms=new THREE.Mesh(geo,m);ms.castShadow=true;(parent||g).add(ms);
-  stats.meshCount++;stats.drawCalls++;stats.triangles+=Math.round(pos.length/9);
-  return ms;
- }
- function singleMesh(geo,m,parent,x,y,z,sx,sy,sz,rx,ry,rz){var ms=new THREE.Mesh(xform(geo,x,y,z,sx,sy,sz,rx,ry,rz),m);ms.castShadow=true;(parent||g).add(ms);stats.meshCount++;stats.drawCalls++;try{stats.triangles+=Math.round(ms.geometry.attributes.position.count/3);}catch(e){}return ms;}
- function S(r,x,y,z,sx,sy,sz,rx,ry,rz){return xform(sphGeo(r),x,y,z,sx,sy,sz,rx,ry,rz);}
- function C(rt,rb,h,x,y,z,sx,sy,sz,rx,ry,rz,seg){return xform(cylGeo(rt,rb,h,seg),x,y,z,sx,sy,sz,rx,ry,rz);}
- /* rounded-blocky capsule: cylinder + caps, slightly flattened (Roblox edge language) */
- function capsuleGeos(r,len,x,y,z){return[C(r,r,len,x,y,z,1,1,.86),S(r,x,y+len/2,z,1,1,.86),S(r,x,y-len/2,z,1,1,.86)];}
- var detail=new THREE.Group(); /* LOD: fingers + stitching overlays, hidden <110px stage */
- var root=new THREE.Group();g.add(root);parts.root=root;
- var hips=new THREE.Group();hips.position.set(0,1.52,0);root.add(hips);parts.hips=hips;
- /* ---- legs: relaxed straight jeans, loose ankles, back pockets, chunky sneakers ---- */
+var webglStatus='svg2d';
+var SVGNS='http://www.w3.org/2000/svg';
+function svgEl(tag,attrs,parent){var n=document.createElementNS(SVGNS,tag);for(var k in attrs)n.setAttribute(k,attrs[k]);if(parent)parent.appendChild(n);return n;}
+function buildRig(){
+ var stats={rig:'svg2d',svgNodes:0,locks:0,pockets:0,buttons:0,beardParts:0,earringSide:'left',headRatio:0.24,eyeRatio:0.19,expressions:['happy','thinking','surprised','listening','proud','gentle']};
+ var svg=svgEl('svg',{viewBox:'-12 -34 224 344',width:'100%',height:'100%',preserveAspectRatio:'xMidYMax meet','aria-hidden':'true',class:'shiv-svg'});
+ function P(d,fill,parent,extra){var a={d:d,fill:fill,stroke:'#2A1A10','stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'};if(extra)for(var k in extra)a[k]=extra[k];stats.svgNodes++;return svgEl('path',a,parent);}
+ function E(cx,cy,rx,ry,fill,parent,extra){var a={cx:cx,cy:cy,rx:rx,ry:ry,fill:fill};if(extra)for(var k in extra)a[k]=extra[k];stats.svgNodes++;return svgEl('ellipse',a,parent);}
+ function C(cx,cy,r,fill,parent,extra){var a={cx:cx,cy:cy,r:r,fill:fill};if(extra)for(var k in extra)a[k]=extra[k];stats.svgNodes++;return svgEl('circle',a,parent);}
+ function G(parent,cls){var g=svgEl('g',cls?{class:cls}:{},parent);stats.svgNodes++;return g;}
+ var SKIN='#F2B183',SKIN_D='#DE9A67',HAIR='#3A2317',HAIR_M='#5A3822',HAIR_H='#7A4E2C',BEARD='#4A2E1B',OLIVE='#5F7042',OLIVE_D='#47542F',OLIVE_L='#7C8F58',SHIRT='#FFFFFF',SHIRT_D='#D9E2EE',JEAN='#5B7FA6',JEAN_D='#40648C',SILVER='#E8EDF3';
+ var root=G(svg,'rig-root');parts.root=root;
+ var shadow=E(100,292,46,7,'rgba(20,12,6,.22)',root,{stroke:'none'});parts.shadow=shadow;
+ var body=G(root,'rig-body');
+ /* ---- legs ---- */
  function leg(side){
-  var hip=new THREE.Group();hip.position.set(.20*side,0,0);hips.add(hip);
-  mergedMesh(capsuleGeos(.20,.42,0,-.28,0).concat([S(.205,0,-.52,.01,1,.9,.9)]),jeans,hip);
-  var knee=new THREE.Group();knee.position.set(0,-.56,0);hip.add(knee);
-  mergedMesh(capsuleGeos(.205,.36,0,-.24,.01),jeansD,knee);
-  mergedMesh([C(.235,.255,.14,0,-.47,.01,1,1,.9)],jeans,knee); /* loose ankle cuff */
-  var ankle=new THREE.Group();ankle.position.set(0,-.56,.02);knee.add(ankle);
-  mergedMesh([S(.5,0,-.30,.10,.34,.13,.60),C(.155,.155,.03,0,-.365,.10,1,1,1.9,0,0,0,18),S(.13,0,-.33,-.16,1,.8,1)],sole,ankle); /* chunky sole + heel */
-  mergedMesh([S(.5,0,-.24,.10,.315,.19,.56),S(.155,0,-.235,.34,1,.72,1),C(.10,.13,.10,0,-.17,-.06,1,1,1,0,0,0,12)],white,ankle); /* upper + toe cap */
-  return{hip:hip,knee:knee,ankle:ankle};
+  var hip=G(body,'leg');hip.setAttribute('transform','translate('+(side<0?84:116)+' 168)');
+  P('M-13,-4 L13,-4 L11,44 Q0,50 -11,44 Z',JEAN,hip);
+  P('M-13,-4 L-2,-4 L-3,44 Q-8,47 -11,44 Z',JEAN_D,hip,{stroke:'none',opacity:.55});
+  var shin=G(hip,'shin');shin.setAttribute('transform','translate(0 46)');
+  P('M-11,-2 L11,-2 L13,52 Q0,57 -13,52 Z',JEAN,shin);
+  P('M2,-2 L11,-2 L13,52 Q7,55 2,54 Z',JEAN_D,shin,{stroke:'none',opacity:.5});
+  P('M-13,44 L13,44 L13,52 Q0,57 -13,52 Z',JEAN_D,shin); /* cuff */
+  var shoe=G(shin,'shoe');shoe.setAttribute('transform','translate(0 54)');
+  P('M-14,16 L16,16 L18,22 Q18,27 12,27 L-12,27 Q-16,27 -16,21 Z','#F3EFE6',shoe);
+  P('M-13,16 Q-13,2 0,0 Q13,2 15,10 L16,16 Z','#FFFFFF',shoe);
+  P('M-6,6 Q0,3 7,6 M-7,10 Q0,7 8,10','#C9D2DE',shoe,{fill:'none','stroke-width':1.6});
+  P('M'+(side<0?-13:13)+',12 l'+(side<0?5:-5)+',3',OLIVE_L,shoe,{fill:'none','stroke-width':2.4});
+  return{hip:hip,shin:shin};
  }
- var legL=leg(-1),legR=leg(1);parts.legL=legL.hip;parts.legR=legR.hip;parts.shinL=legL.knee;parts.shinR=legR.knee;parts.ankleL=legL.ankle;parts.ankleR=legR.ankle;
- /* pelvis: jeans waistband, front pocket arcs, back pockets (360 completeness) */
- mergedMesh([S(.5,0,.02,0,.92,.42,.62),C(.44,.46,.12,0,.14,0,1,1,.66,0,0,0,18)],jeans,hips);
- mergedMesh([S(.5,-.24,-.02,-.30,.30,.34,.10),S(.5,.24,-.02,-.30,.30,.34,.10)],jeansD,hips); /* back pockets */
- mergedMesh([xform(new THREE.TorusGeometry(.13,.018,5,12,Math.PI),-.30,.10,.26,1,1,1,0,.4,2.4),xform(new THREE.TorusGeometry(.13,.018,5,12,Math.PI),.30,.10,.26,1,1,1,0,-.4,.7)],jeansD,hips); /* front pocket arcs */
- /* ---- torso rig: spine -> chest -> neck -> head ---- */
- var spine=new THREE.Group();spine.position.set(0,.10,0);hips.add(spine);parts.spine=spine;
- var chest=new THREE.Group();chest.position.set(0,.34,0);spine.add(chest);parts.chest=chest;parts.torso=chest;
- var pts=[[.34,0],[.48,.06],[.55,.26],[.57,.52],[.52,.74],[.42,.88]].map(function(q){return new THREE.Vector2(q[0],q[1]);});
- var jacketBody=mergedMesh([xform(new THREE.LatheGeometry(pts,24),0,-.30,0,1.06,1,.76),S(.5,-.34,.06,.32,.28,.78,.15,0,.2,0),S(.5,.34,.06,.32,.78,.15,0,-.2,0)],jacket,chest);
- /* back panel + yoke seam */
- /* back panel + yoke + folded collar + lapels + pocket flaps: one jacketD draw */
- mergedMesh([S(.5,0,.10,-.34,.95,.80,.16),C(.52,.55,.05,0,.34,-.30,1,1,.5,0,0,0,20),C(.30,.36,.14,0,.62,-.06,1,1,.8,.25,0,0,16),S(.5,-.17,.56,.33,.18,.30,.07,-.3,0,.55),S(.5,.17,.56,.33,.18,.30,.07,-.3,0,-.55),C(.53,.57,.10,0,-.24,0,1.06,1,.76,0,0,0,20),S(.5,-.32,.36,.42,.21,.07,.06),S(.5,.32,.36,.42,.21,.07,.06)],jacketD,chest);stats.backPanel=true;
- /* 2 chest pockets + flaps */
- mergedMesh([S(.5,-.32,.26,.40,.20,.17,.06),S(.5,.32,.26,.40,.20,.17,.06)],jacket,chest);stats.pockets=2;
- /* shirt: open collar V, placket, untucked hem */
- mergedMesh([S(.5,0,.08,.30,.30,.80,.16),S(.5,0,-.34,.30,.32,.22,.12)],shirt,chest);
- mergedMesh([S(.5,-.13,.52,.37,.16,.20,.05,-.2,0,.5),S(.5,.13,.52,.37,.16,.20,.05,-.2,0,-.5)],shirt,chest);
- /* metallic buttons: 2 pocket + 3 front */
- mergedMesh([S(.036,-.32,.36,.47),S(.036,.32,.36,.47),S(.035,-.24,.30,.44),S(.035,-.24,.12,.44),S(.035,-.24,-.06,.44)],silver,chest);stats.buttons=5;
- mergedMesh([S(.022,0,.30,.45),S(.022,0,.14,.45),S(.022,0,-.02,.45)],shirt,chest);
- /* stitching overlays (LOD detail) */
- var stitchGeos=[xform(new THREE.TorusGeometry(.40,.008,4,24),0,-.18,0,1.06,1,.76,Math.PI/2,0,0),xform(new THREE.TorusGeometry(.50,.008,4,24),0,.34,-.30,1,1,.5,Math.PI/2,0,0)];
- var stitchMesh=mergedMesh(stitchGeos,mat(0xB9A86B,.8,.05),detail);chest.add(detail);parts.detail=detail;
- /* ---- arms: shoulder -> elbow -> wrist -> fingered hand ---- */
- function hand(side,parent){
-  var geos=[S(.105,0,-.05,.01,1,1.15,.55)]; /* palm */
-  var fl=[.075,.09,.085,.065];
-  for(var f=0;f<4;f++){
-   var fx=(-.052+f*.035)*(side>0?1:1),len=fl[f];
-   geos.push(C(.0135,.0125,len*.42,fx,-.115-len*.18,.015,1,1,1,0,0,(f-1.5)*.05,7));
-   geos.push(C(.0125,.0115,len*.34,fx+(f-1.5)*.004,-.115-len*.55,.018,1,1,1,.15,0,(f-1.5)*.05,7));
-   geos.push(S(.012,fx+(f-1.5)*.006,-.115-len*.80,.02));
-   stats.fingers++;
-  }
-  geos.push(C(.014,.012,.05,-.075*side,-.075,.03,1,1,1,0,0,.7*side,7));stats.fingers++; /* thumb */
-  var hm=mergedMesh(geos,skin,parent);return hm;
- }
+ var legL=leg(-1),legR=leg(1);parts.legL=legL.hip;parts.legR=legR.hip;parts.shinL=legL.shin;parts.shinR=legR.shin;
+ /* ---- torso ---- */
+ var torso=G(body,'torso');torso.setAttribute('transform','translate(100 168)');parts.torso=torso;
+ P('M-30,-6 L30,-6 L28,8 Q0,13 -28,8 Z',JEAN_D,torso); /* waistband */
+ P('M-22,-78 L22,-78 L16,-2 L0,8 L-16,-2 Z',SHIRT,torso); /* shirt */
+ P('M-6,-78 L6,-78 L4,-6 L0,6 L-4,-6 Z',SHIRT_D,torso,{stroke:'none',opacity:.7});
+ P('M-34,-84 L-8,-84 L-12,-6 L-34,0 Z',OLIVE,torso); /* jacket L panel */
+ P('M34,-84 L8,-84 L12,-6 L34,0 Z',OLIVE,torso); /* jacket R panel */
+ P('M-34,-84 L-24,-84 L-28,-6 L-34,0 Z',OLIVE_D,torso,{stroke:'none',opacity:.6});
+ P('M34,-84 L24,-84 L28,-6 L34,0 Z',OLIVE_D,torso,{stroke:'none',opacity:.6});
+ P('M-16,-88 L-4,-84 L-10,-66 L-20,-72 Z',OLIVE_D,torso); /* collar L */
+ P('M16,-88 L4,-84 L10,-66 L20,-72 Z',OLIVE_D,torso); /* collar R */
+ P('M-30,-58 L-14,-58 L-14,-40 L-30,-40 Z',OLIVE,torso,{class:'pocket'});stats.pockets++;
+ P('M30,-58 L14,-58 L14,-40 L30,-40 Z',OLIVE,torso,{class:'pocket'});stats.pockets++;
+ P('M-30,-58 L-14,-58 L-14,-52 L-30,-52 Z',OLIVE_D,torso);P('M30,-58 L14,-58 L14,-52 L30,-52 Z',OLIVE_D,torso);
+ [[-22,-55],[22,-55],[-11,-44],[-12,-28],[-13,-12]].forEach(function(b){C(b[0],b[1],2.2,SILVER,torso,{stroke:'#8A94A3','stroke-width':.8,class:'btn'});stats.buttons++;});
+ [[0,-58],[0,-42],[0,-26]].forEach(function(b){C(b[0],b[1],1.7,'#DDE5EF',torso,{stroke:'#9AA7B8','stroke-width':.7});});
+ var detail=G(torso,'rig-detail');parts.detail=detail;
+ P('M-31,-56 L-15,-56 M31,-56 L15,-56 M-33,-4 L-18,-2 M33,-4 L18,-2','#E4D29A',detail,{fill:'none','stroke-width':1.2,'stroke-dasharray':'3 2',class:'stitch'});
+ /* ---- arms ---- */
  function arm(side){
-  var sh=new THREE.Group();sh.position.set(.58*side,.52,0);chest.add(sh);
-  mergedMesh(capsuleGeos(.16,.30,0,-.19,0).concat([S(.17,0,.02,0,1,.9,.9)]),jacket,sh);
-  var el=new THREE.Group();el.position.set(0,-.40,.01);sh.add(el);
-  mergedMesh(capsuleGeos(.14,.26,0,-.16,.01).concat([S(.15,0,0,0)]),jacketD,el);
-  mergedMesh([C(.15,.16,.09,0,-.29,.01)],jacket,el);
-  var wr=new THREE.Group();wr.position.set(0,-.35,.02);el.add(wr);
-  hand(side,wr);
-  sh.rotation.set(.16,0,side*.24);el.rotation.x=-.16;
-  return{sh:sh,el:el,wr:wr};
+  var sh=G(body,'arm');sh.setAttribute('transform','translate('+(side<0?64:136)+' 100)');
+  P('M-10,-6 Q0,-11 10,-6 L11,30 Q0,35 -11,30 Z',OLIVE,sh);
+  P('M'+(side<0?-11:11)+',-6 L'+(side<0?-3:3)+',-8 L'+(side<0?-4:4)+',36 Q'+(side<0?-9:9)+',38 '+(side<0?-13:13)+',34 Z',OLIVE_D,sh,{stroke:'none',opacity:.55});
+  var fore=G(sh,'fore');fore.setAttribute('transform','translate(0 32)');
+  P('M-9,-2 L9,-2 L10,22 Q0,26 -10,22 Z',OLIVE_D,fore);
+  var hand=G(fore,'hand');hand.setAttribute('transform','translate(0 22)');
+  var hv={};
+  function handVar(name,draw){var g=G(hand,'hand-'+name);draw(g);g.style.display='none';hv[name]=g;return g;}
+  handVar('palm',function(g){P('M-7,-1 Q-8,9 -4,13 L4,13 Q8,9 7,-1 Q4,-3 0,-3 Q-4,-3 -7,-1 Z',SKIN,g);P('M-4,7 L-4,12 M0,8 L0,13 M4,7 L4,12','#C97F4E',g,{fill:'none','stroke-width':1.2});});
+  handVar('fist',function(g){P('M-6,-1 Q-7,8 0,10 Q7,8 6,-1 Q0,-4 -6,-1 Z',SKIN,g);P('M-3,4 Q0,6 3,4','#C97F4E',g,{fill:'none','stroke-width':1.2});});
+  handVar('point',function(g){P('M-6,-1 Q-7,7 0,9 Q7,7 6,-1 Q0,-4 -6,-1 Z',SKIN,g);var r=svgEl('rect',{x:-1.6,y:7,width:3.2,height:9,rx:1.6,fill:SKIN,stroke:'#2A1A10','stroke-width':1.6},g);});
+  handVar('thumb',function(g){P('M-6,0 Q-7,9 0,11 Q7,9 6,0 Q0,-3 -6,0 Z',SKIN,g);P('M2,-1 Q6,-3 6,-9 Q6,-12 3.4,-11 Q1.6,-9.6 1.8,-4 Z',SKIN,g);});
+  function countVar(name,n){handVar(name,function(g){P('M-6,1 Q-7,10 0,12 Q7,10 6,1 Q0,-2 -6,1 Z',SKIN,g);for(var i=0;i<n;i++){svgEl('rect',{x:-5+i*3.4,y:-9,width:2.7,height:10,rx:1.35,fill:SKIN,stroke:'#2A1A10','stroke-width':1.4},g);}});}
+  countVar('count1',1);countVar('count2',2);countVar('count3',3);
+  handVar('cup',function(g){P('M-7,1 Q0,-5 7,1 Q6,10 0,11 Q-6,10 -7,1 Z',SKIN,g);P('M-4,3 Q0,0 4,3','#C97F4E',g,{fill:'none','stroke-width':1.2});});
+  hv.palm.style.display='';
+  return{sh:sh,fore:fore,hand:hand,hv:hv};
  }
- var armL=arm(-1),armR=arm(1);parts.armL=armL.sh;parts.armR=armR.sh;parts.foreL=armL.el;parts.foreR=armR.el;parts.wristL=armL.wr;parts.wristR=armR.wr;
- /* ---- head: realistic proportions, defined jaw, Italian beard, left stud ---- */
- var neck=new THREE.Group();neck.position.set(0,.60,0);chest.add(neck);parts.neck=neck;
- mergedMesh([C(.13,.15,.20,0,.02,0)],skin,neck);
- var head=new THREE.Group();head.position.set(0,.12,0);neck.add(head);parts.head=head;
- mergedMesh([S(.34,0,.30,0,1.0,1.02,.94),S(.11,-.17,.20,.24,1,.8,.7),S(.11,.17,.20,.24,1,.8,.7),S(.22,0,.02,.08,1.02,.66,.82),S(.065,-.33,.26,0,.5,1,.75),S(.065,.33,.26,0,.5,1,.75),S(.04,0,.24,.34,.75,1.05,.65)],skin,head);
- var stud=singleMesh(sphGeo(.026),silver,head,.345,.21,.02);stud.name='earring-left';parts.earStud=stud;stats.earringX=.345; /* HIS left ear (+x, character faces +z) */
+ var armL=arm(-1),armR=arm(1);parts.armL=armL.sh;parts.armR=armR.sh;parts.foreL=armL.fore;parts.foreR=armR.fore;parts.handL=armL.hand;parts.handR=armR.hand;parts.hvL=armL.hv;parts.hvR=armR.hv;
+ /* ---- head ---- */
+ var head=G(body,'head');head.setAttribute('transform','translate(100 92)');parts.head=head;
+ P('M-9,-6 L9,-6 L8,8 Q0,12 -8,8 Z',SKIN_D,head); /* neck */
+ var hairBack=G(head,'hair-back');
+ P('M-34,-38 Q-38,-66 0,-70 Q38,-66 34,-38 Q35,-18 27,-10 L-27,-10 Q-35,-18 -34,-38 Z',HAIR,hairBack);
+ P('M-34,-38 Q-30,-16 -24,-6 L-28,-4 Q-36,-14 -34,-38 Z',HAIR_M,hairBack,{stroke:'none',opacity:.7});
+ P('M-30,-44 Q-31,-16 -22,-2 Q-12,8 0,8 Q12,8 22,-2 Q31,-16 30,-44 Q30,-62 0,-63 Q-30,-62 -30,-44 Z',SKIN,head); /* face oval-long */
+ P('M22,-2 Q31,-16 30,-44 Q30,-58 18,-62 Q28,-40 24,-10 Z',SKIN_D,head,{stroke:'none',opacity:.55});
+ E(-31,-26,5,8,SKIN,head);E(31,-26,5,8,SKIN,head);
+ var stud=C(31,-21,2.4,SILVER,head,{stroke:'#8A94A3','stroke-width':.7,class:'stud'});parts.earStud=stud; /* HIS left ear = viewer right */
+ C(31.8,-21.8,.8,'#FFFFFF',head,{stroke:'none'});
+ var glow=C(31,-21,5,'rgba(255,201,102,.0)',head,{stroke:'none',class:'ear-glow'});parts.earGlow=glow;
+ /* beard: Italian shape, fuller jaw (refs) */
+ var beard=G(head,'beard');parts.beard=beard;
+ P('M-26,-24 Q-25,-8 -15,-1 L-19,-3 Q-22,-12 -22,-22 Z',BEARD,beard);stats.beardParts++;
+ P('M26,-24 Q25,-8 15,-1 L19,-3 Q22,-12 22,-22 Z',BEARD,beard);stats.beardParts++;
+ P('M-15,-2 Q0,3 15,-2 L12,4 Q0,8 -12,4 Z',BEARD,beard);stats.beardParts++;
+ P('M-10,-13 Q-4,-15.5 0,-14 Q4,-15.5 10,-13 Q5,-11 0,-12 Q-5,-11 -10,-13 Z',BEARD,beard);stats.beardParts++;
+ P('M-3,-4 L3,-4 L2,1 L-2,1 Z',BEARD,beard);stats.beardParts++;
+ /* nose + mouth */
+ P('M1,-26 Q3,-20 1,-17','#C97F4E',head,{fill:'none','stroke-width':1.8});
+ var mouth=G(head,'mouth');mouth.setAttribute('transform','translate(0 -8)');parts.mouth=mouth;
+ var mouthOpen=E(0,1,6,4.5,'#7A3B2E',mouth,{stroke:'#2A1A10','stroke-width':1.4});parts.mouthOpen=mouthOpen;
+ var smile=P('M-7,-1 Q0,4 7,-1','#2A1A10',mouth,{fill:'none','stroke-width':2.2});parts.smile=smile;
+ /* eyes */
  function eye(side){
-  var grp=new THREE.Group();grp.position.set(.115*side,.33,.30);head.add(grp);
-  singleMesh(sphGeo(.055),dark,grp,0,0,0,.85,1.2,.45);
-  singleMesh(sphGeo(.016),eyeWhite,grp,.018,.026,.026);
-  return grp;
+  var g=G(head,'eye');g.setAttribute('transform','translate('+(side<0?-13:13)+' -30)');
+  E(0,0,6.4,8.2,'#FFFFFF',g,{stroke:'#2A1A10','stroke-width':1.4});
+  C(0,.6,4.4,'#4A2A14',g,{stroke:'none'});C(0,.8,2.3,'#160B04',g,{stroke:'none'});
+  C(1.6,-1.6,1.5,'#FFFFFF',g,{stroke:'none'});C(-1.6,2.4,.9,'#FFFFFF',g,{stroke:'none'});
+  P('M-6.4,-3 Q0,-9 6.4,-3','#2A1A10',g,{fill:'none','stroke-width':2.6}); /* lash */
+  return g;
  }
  parts.eyeL=eye(-1);parts.eyeR=eye(1);
- mergedMesh([S(.065,-.12,.44,.31,1.8,.3,.3,0,0,.14),S(.065,.12,.44,.31,1.8,.3,.3,0,0,-.14)],dark,head); /* brows */
- var mouth=new THREE.Group();mouth.position.set(0,.10,.315);head.add(mouth);parts.mouth=mouth;
- mergedMesh([xform(new THREE.TorusGeometry(.062,.013,5,10,Math.PI),0,.015,0,1,1,1,0,0,Math.PI),S(.042,0,-.008,-.004,1.4,.55,.3)],dark,mouth);
- /* Italian beard geometry: jaw-arc shells + chin + connected moustache + clean cheek lines */
- var beardGeos=[];
- [-.85,-.6,-.35,-.12,.12,.35,.6,.85].forEach(function(a){beardGeos.push(S(.075,Math.sin(a)*.26,.02+Math.cos(a)*.02,.20+Math.cos(a)*.10,1,.85,.6));stats.beardParts++;});
- beardGeos.push(S(.09,0,-.015,.26,1.1,.7,.6));stats.beardParts++; /* chin */
- beardGeos.push(S(.055,-.055,.145,.315,1.5,.4,.45,0,0,.25));beardGeos.push(S(.055,.055,.145,.315,1.5,.4,.45,0,0,-.25));stats.beardParts+=2; /* moustache */
- beardGeos.push(S(.09,-.27,.12,.10,.45,1.1,.7));beardGeos.push(S(.09,.27,.12,.10,.45,1.1,.7));stats.beardParts+=2; /* sideburns/cheek lines */
- beardGeos.push(S(.028,0,.045,.325));stats.beardParts++; /* soul patch */
- var beardGrp=new THREE.Group();head.add(beardGrp);parts.beard=beardGrp;
- mergedMesh(beardGeos,beardM,beardGrp);
- /* ---- hair: voluminous wavy locks, swept forward, full back volume ---- */
- var hairGeos=[S(.37,0,.47,-.03,1.06,.80,1.0),S(.32,0,.32,-.17,1.04,.98,.9),S(.17,-.31,.36,-.04),S(.17,.31,.36,-.04)];
- var locks=[[-.26,.58,.20,.13,-.3],[-.13,.62,.24,.14,-.35],[0,.60,.26,.135,-.4],[.13,.56,.24,.13,-.35],[.25,.50,.20,.12,-.3],[-.20,.68,.06,.15,-.15],[-.04,.72,.04,.16,-.1],[.12,.68,.06,.15,-.15],[.24,.62,-.04,.135,0],[-.26,.64,-.06,.14,0],[-.10,.66,-.16,.15,.1],[.06,.68,-.17,.15,.1],[.21,.62,-.15,.14,.1],[-.29,.50,.10,.12,-.2],[.29,.50,.09,.12,-.2],[-.30,.44,-.12,.13,0],[.30,.44,-.12,.13,0],[-.18,.46,-.24,.135,.15],[0,.48,-.27,.14,.15],[.18,.46,-.24,.135,.15],[-.09,.55,.19,.12,-.3],[.07,.54,.20,.115,-.3],[-.23,.55,-.21,.13,.1],[.23,.55,-.21,.13,.1],[0,.74,-.05,.14,-.05],[-.15,.72,-.08,.13,0],[.15,.72,-.08,.13,0],[-.04,.52,.28,.11,-.45],[-.30,.56,.02,.12,-.1],[.30,.56,.02,.12,-.1],[-.12,.40,-.26,.12,.2],[.12,.40,-.26,.12,.2]];
- locks.forEach(function(c,i){hairGeos.push(S(c[3],c[0],c[1],c[2],1.18,.85,1.05,c[4],(i%5)*.22,(i%3)*.18));stats.hairClumps++;});
- var hair=new THREE.Group();head.add(hair);parts.hair=hair;
- mergedMesh(hairGeos,hairM,hair);
- stats.headRatio=0.68/3.12;
+ function brow(side){
+  var g=G(head,'brow');g.setAttribute('transform','translate('+(side<0?-13:13)+' -42)');
+  P('M-7,1 Q0,-2.4 7,1','#3A2317',g,{fill:'none','stroke-width':3});
+  return g;
+ }
+ parts.browL=brow(-1);parts.browR=brow(1);
+ E(-19,-16,5,3,'rgba(232,140,110,.4)',head,{stroke:'none'});E(19,-16,5,3,'rgba(232,140,110,.4)',head,{stroke:'none'});
+ /* hair front: voluminous wavy locks swept forward-left (his left = viewer right) */
+ var hairFront=G(head,'hair-front');parts.hair=hairFront;
+ P('M-34,-36 Q-38,-58 -28,-66 Q-30,-75 -18,-77 Q-14,-83 -4,-79 Q4,-85 12,-79 Q24,-81 28,-70 Q38,-64 34,-50 Q36,-40 32,-34 Q26,-46 16,-48 Q22,-40 18,-35 Q10,-46 0,-45 Q6,-38 2,-34 Q-6,-44 -16,-42 Q-10,-36 -16,-33 Q-26,-40 -29,-33 Q-33,-36 -34,-36 Z',HAIR,hairFront);
+ var lockPaths=[
+  'M-28,-58 Q-24,-70 -12,-72 Q-18,-62 -20,-54 Q-25,-54 -28,-58 Z',
+  'M-12,-70 Q-2,-78 8,-72 Q0,-64 -3,-56 Q-9,-62 -12,-70 Z',
+  'M8,-72 Q18,-76 25,-66 Q16,-61 12,-54 Q7,-62 8,-72 Z',
+  'M-24,-48 Q-15,-55 -6,-50 Q-12,-42 -18,-40 Q-23,-43 -24,-48 Z',
+  'M0,-52 Q10,-57 18,-49 Q10,-43 4,-43 Q0,-47 0,-52 Z',
+  'M17,-54 Q27,-54 30,-45 Q23,-41 19,-45 Q16,-49 17,-54 Z',
+  'M-33,-38 Q-28,-32 -27,-24 Q-32,-26 -34,-32 Z',
+  'M29,-38 Q34,-32 33,-24 Q28,-26 27,-32 Z'
+ ];
+ lockPaths.forEach(function(d,i){var p=P(d,i%3===0?HAIR_H:(i%3===1?HAIR_M:HAIR),hairFront,{class:'lock'});stats.locks++;});
+ parts.locks=lockPaths.length;
  parts.modelStats=stats;
- return g;
+ parts.svg=svg;
+ return svg;
 }
 function initThree(){
- if(!window.THREE){webglStatus='fallback';return false;}
- function attempt(antialias){
-  var canvas=document.createElement('canvas');canvas.setAttribute('aria-hidden','true');
-  var renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:antialias,powerPreference:'low-power'});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));
-  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-  canvasHost.textContent='';canvasHost.appendChild(canvas);
-  var scene=new THREE.Scene();
-  var camera=new THREE.PerspectiveCamera(32,0.75,0.1,50);camera.position.set(1.1,1.95,5.7);camera.lookAt(0,1.55,0);
-  scene.add(new THREE.HemisphereLight(0xfff6e8,0x2a2e33,0.95));
-  var key=new THREE.DirectionalLight(0xffffff,1.25);key.position.set(2.6,4.2,3.2);key.castShadow=true;key.shadow.mapSize.set(1024,1024);
-  if(key.shadow.camera){key.shadow.camera.left=-2.2;key.shadow.camera.right=2.2;key.shadow.camera.top=3.4;key.shadow.camera.bottom=-.4;key.shadow.camera.near=.5;key.shadow.camera.far=12;}
-  scene.add(key);
-  var rim=new THREE.PointLight(0xE9A13B,0.85,12);rim.position.set(-2.6,2.4,-2.2);scene.add(rim);
-  var fill=new THREE.DirectionalLight(0xdfe8ff,0.35);fill.position.set(-2,1.5,3);scene.add(fill);
-  var model=buildModel(THREE);scene.add(model);
-  var ground=new THREE.Mesh(new THREE.CircleGeometry(1.05,32),new THREE.ShadowMaterial({opacity:.30}));ground.rotation.x=-Math.PI/2;ground.position.y=0.02;ground.receiveShadow=true;scene.add(ground);
-  var ring=new THREE.Mesh(new THREE.RingGeometry(.95,1.05,48),new THREE.MeshBasicMaterial({color:0xE9A13B,transparent:true,opacity:.75,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=0.03;scene.add(ring);
-  three={renderer:renderer,scene:scene,camera:camera,model:model,ring:ring,canvas:canvas,baseCam:{x:1.1,y:1.95,z:5.7},camTX:0,camTY:0,orbitYaw:0,orbitPitch:0,zoom:5.7,lastOrbit:0};
-  resizeThree();
-  renderer.render(scene,camera);
-  /* self-check: canvas must be non-blank where readback is available */
-  try{
-   var gl=renderer.getContext&&renderer.getContext();
-   if(gl&&gl.readPixels&&canvas.width>32&&canvas.height>32){
-    var px=new Uint8Array(16*16*4);
-    gl.readPixels(Math.floor(canvas.width/2)-8,Math.floor(canvas.height/2)-8,16,16,gl.RGBA,gl.UNSIGNED_BYTE,px);
-    var nz=0;for(var i=0;i<px.length;i+=4){if(px[i+3]>0&&(px[i]+px[i+1]+px[i+2])>0)nz++;}
-    if(nz===0)return false;
-   }
-  }catch(e){}
-  return true;
- }
  try{
-  if(attempt(true)){webglStatus='webgl';return true;}
-  if(three&&three.renderer&&three.renderer.dispose)three.renderer.dispose();
-  three=null;
-  if(attempt(false)){webglStatus='webgl-retry';return true;}
-  three=null;webglStatus='fallback';return false;
- }catch(e){
-  try{if(attempt(false)){webglStatus='webgl-retry';return true;}}catch(e2){}
-  three=null;webglStatus='fallback';return false;
- }
+  canvasHost.textContent='';
+  var svg=buildRig();
+  canvasHost.appendChild(svg);
+  three={svg:svg,zoom:6.2,orbitYaw:0,orbitPitch:0,lastOrbit:0,_zoomTouched:false,turn:1,turnTarget:1,hairLag:0,expr:{browY:0,eyeY:1}};
+  webglStatus='svg2d';
+  resizeThree();
+  return true;
+ }catch(e){webglStatus='fallback';return false;}
 }
-function resizeThree(){if(!three)return;var sz=(typeof stageSize==='function')?stageSize():{w:84,h:112};var w=canvasHost.clientWidth||sz.w,h=canvasHost.clientHeight||sz.h;three.renderer.setSize(w,h,false);three.camera.aspect=w/h;three.camera.updateProjectionMatrix();if(parts.detail)parts.detail.visible=(h>=110);if(parts.wristL){var big=h>=110;parts.wristL.visible=big;parts.wristR.visible=big;}}
-/* shiv.html: drag to rotate 360 + wheel/pinch zoom (clamped) */
+function resizeThree(){
+ if(!three||!three.svg)return;
+ var h=canvasHost.clientHeight||112;
+ if(parts.detail)parts.detail.style.display=(h>=110)?'':'none';
+}
+function fitDistance(){return 6.2;}
+function charBBox(){
+ var zs=SHIV_PAGE?(1.18-((three?three.zoom:6.2)-3.4)/4.6*.32):1;
+ var drop=SHIV_PAGE?Math.max(0,(zs-1))*70:0;
+ var top=300+drop-(300-7)*zs, bottom=300+drop+(297-300)*zs;
+ return{top:top,bottom:bottom,viewTop:-34,viewBottom:310,inside:top>=-34&&bottom<=310};
+}
+/* shiv.html: drag = turn illusion (lean/skew/flip), wheel/pinch/buttons = zoom scale */
 if(SHIV_PAGE){
  var orb={down:false,x:0,y:0,pinch:0};
  canvasHost.style.touchAction='none';canvasHost.style.cursor='grab';
  canvasHost.addEventListener('pointerdown',function(e){orb.down=true;orb.x=e.clientX;orb.y=e.clientY;if(three)three.lastOrbit=performance.now();canvasHost.style.cursor='grabbing';try{canvasHost.setPointerCapture(e.pointerId);}catch(err){}});
- canvasHost.addEventListener('pointermove',function(e){if(!orb.down||!three)return;var dx=e.clientX-orb.x,dy=e.clientY-orb.y;orb.x=e.clientX;orb.y=e.clientY;three.orbitYaw+=dx*.012;three.orbitPitch=Math.max(-.35,Math.min(.35,three.orbitPitch+dy*.006));three.lastOrbit=performance.now();});
+ canvasHost.addEventListener('pointermove',function(e){if(!orb.down||!three)return;var dx=e.clientX-orb.x,dy=e.clientY-orb.y;orb.x=e.clientX;orb.y=e.clientY;three.orbitYaw=Math.max(-1.2,Math.min(1.2,three.orbitYaw+dx*.008));three.orbitPitch=Math.max(-.3,Math.min(.3,three.orbitPitch+dy*.004));three.lastOrbit=performance.now();});
  function orbUp(){orb.down=false;canvasHost.style.cursor='grab';}
  canvasHost.addEventListener('pointerup',orbUp);canvasHost.addEventListener('pointercancel',orbUp);
- canvasHost.addEventListener('wheel',function(e){if(!three)return;e.preventDefault();three.zoom=Math.max(3.4,Math.min(8,three.zoom+e.deltaY*.004));three.lastOrbit=performance.now();},{passive:false});
- canvasHost.addEventListener('touchmove',function(e){if(!three||!e.touches||e.touches.length!==2)return;var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(orb.pinch)three.zoom=Math.max(3.4,Math.min(8,three.zoom-(d-orb.pinch)*.01));orb.pinch=d;three.lastOrbit=performance.now();},{passive:true});
+ canvasHost.addEventListener('wheel',function(e){if(!three)return;e.preventDefault();three._zoomTouched=true;three.zoom=Math.max(3.4,Math.min(8,three.zoom+e.deltaY*.01));three.lastOrbit=performance.now();},{passive:false});
+ canvasHost.addEventListener('touchmove',function(e){if(!three||!e.touches||e.touches.length!==2)return;var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(orb.pinch){three._zoomTouched=true;three.zoom=Math.max(3.4,Math.min(8,three.zoom-(d-orb.pinch)*.012));}orb.pinch=d;three.lastOrbit=performance.now();},{passive:true});
  canvasHost.addEventListener('touchend',function(){orb.pinch=0;});
+ var zIn=document.getElementById('shivZoomIn'),zOut=document.getElementById('shivZoomOut');
+ if(zIn)zIn.addEventListener('click',function(){if(!three)return;three._zoomTouched=true;three.zoom=Math.max(3.4,three.zoom-.6);three.lastOrbit=performance.now();});
+ if(zOut)zOut.addEventListener('click',function(){if(!three)return;three._zoomTouched=true;three.zoom=Math.min(8,three.zoom+.6);three.lastOrbit=performance.now();});
 }
 window.addEventListener('resize',resizeThree);
+document.addEventListener('visibilitychange',function(){var m=document.getElementById('shiv-stage-mount');if(m)m.classList.toggle('bd-paused',document.hidden);});
 var pointerNX=0,pointerNY=0;
-window.addEventListener('pointermove',function(e){pointerNX=(e.clientX/(window.innerWidth||1)-.5)*2;pointerNY=(e.clientY/(window.innerHeight||1)-.5)*2;if(three){three.camTX=pointerNX*.5;three.camTY=pointerNY*.5;}},{passive:true});
+window.addEventListener('pointermove',function(e){pointerNX=(e.clientX/(window.innerWidth||1)-.5)*2;pointerNY=(e.clientY/(window.innerHeight||1)-.5)*2;},{passive:true});
 function fallback2D(){
- webglStatus='fallback';
- canvasHost.textContent='';
- var f=el('div','shiv-fallback');f.setAttribute('aria-hidden','true');
- ['fb-hair','fb-face','fb-beard','fb-body','fb-legs','fb-shoes'].forEach(function(c){f.appendChild(el('div',c));});
- canvasHost.appendChild(f);
+ webglStatus='svg2d';
+ if(!three)initThree();
 }
 function ease(t){return 1-Math.pow(1-t,3);}
 function lerpAngle(a,b,t){var d=(b-a)%(Math.PI*2);if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;return a+d*t;}
 var lastFrame=0;
-var perfState={fps:60,pixelRatio:Math.min(window.devicePixelRatio||1,1.75),lowSince:0,frame:0,lastRenderMs:0};
+var perfState={fps:60,pixelRatio:1,lowSince:0,frame:0,lastRenderMs:0};
+function setTr(el,x,y,rot,sx,sy,cx,cy){
+ if(!el)return;
+ var s='translate('+x+' '+y+')';
+ if(rot)s+=' rotate('+rot+' '+(cx||0)+' '+(cy||0)+')';
+ if(sx!=null)s+=' scale('+sx+' '+(sy==null?sx:sy)+')';
+ el.setAttribute('transform',s);
+}
+var _dustAt=0;
+function maybeDust(){
+ var now=performance.now();if(now-_dustAt<220||reduced)return;_dustAt=now;
+ var d=document.createElement('span');d.className='shiv-dust';stage.appendChild(d);
+ setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d);},600);
+}
 function animate(ts,fromLoop){
- if(!three)return;
+ if(!three||!parts.root)return;
  if(!fromLoop){
   if(document.hidden||stage.hidden){setTimeout(function(){requestAnimationFrame(animate);},400);return;}
   requestAnimationFrame(animate);
@@ -1089,167 +1160,176 @@ function animate(ts,fromLoop){
  if(document.hidden||stage.hidden)return;
  var rawDt=(ts-lastFrame)/1000;var dt=Math.min(rawDt,.05);if(!(dt>0))dt=.016;lastFrame=ts;anim.t+=dt;
  perfState.frame++;
- if(rawDt>0&&rawDt<.5){perfState.fps=perfState.fps*.92+(1/rawDt)*.08;
-  if(perfState.fps<50&&perfState.pixelRatio>1.25){if(!perfState.lowSince)perfState.lowSince=ts;else if(ts-perfState.lowSince>2000){perfState.pixelRatio=1.25;three.renderer.setPixelRatio(1.25);resizeThree();}}
-  else if(perfState.fps>=50)perfState.lowSince=0;
- }
- var idleAttached=(typeof roam!=='undefined'&&roam&&roam.state==='attached'&&!state.speaking&&!state.listening&&(state.mode==='idle'||state.mode==='sit'||state.mode==='hang'||state.mode==='cling'));
- if(idleAttached&&perfState.frame%2===1)return; /* idle: render at ~30fps, movement loop still runs */
+ if(rawDt>0&&rawDt<.5)perfState.fps=perfState.fps*.92+(1/rawDt)*.08;
  var t=anim.t,now=performance.now();
+ /* lip-sync envelope follower: fast attack, slower release, pauses close the mouth */
+ anim.env=anim.env||0;
+ var envT=(state.speaking&&lang!=='ja')?mouthAmp:0; /* JA text-only: envelope never drives the mouth */
+ anim.env+=(envT-anim.env)*Math.min(1,dt*(envT>anim.env?24:12));
+ if(anim.env>.5&&(anim.prevEnv||0)<=.5)anim.beatAt=now;
+ anim.prevEnv=anim.env;
+ var envMouth=lang==='ja'?0:(anim.env<.06?0:Math.min(1,anim.env*1.7));
+ var beat=anim.beatAt?Math.exp(-(now-anim.beatAt)/170):0;
  var mode=state.mode;
- if(mode!=='idle'&&mode!=='walk'&&anim.modeUntil&&now>anim.modeUntil){anim.modeUntil=0;if(typeof expirePose==='function')expirePose();else setMode('idle');mode=state.mode;}
- var root=parts.root,head=parts.head,armL=parts.armL,armR=parts.armR,foreL=parts.foreL,foreR=parts.foreR,legL=parts.legL,legR=parts.legR,shinL=parts.shinL,shinR=parts.shinR,torso=parts.torso;
- if(!root)return;
- var bob=reduced?0:Math.sin(t*2)*.03;
- root.position.y=bob;root.scale.setScalar(1);
- var targetYaw=(typeof roam!=='undefined'&&roam&&typeof roam.yaw==='number')?roam.yaw:.18;
- if(SHIV_PAGE&&three){var idleOrbit=(performance.now()-(three.lastOrbit||0)>5000&&!reduced)?Math.sin(t*.25)*.35:0;targetYaw=three.orbitYaw+idleOrbit;three.camera.position.z+=(three.zoom-three.camera.position.z)*Math.min(1,dt*6);three.camera.position.y=1.95+three.orbitPitch*2.2;three.camera.lookAt(0,1.55,0);}
- root.rotation.y=lerpAngle(root.rotation.y,targetYaw,Math.min(1,dt*7));
- root.rotation.z=(typeof roam!=='undefined'&&roam&&typeof roam.roll==='number')?roam.roll:0;
- torso.rotation.set(0,0,0);
- var breath=reduced?0:Math.sin(t*1.8)*.012;torso.scale.set(1+breath,1+breath*.7,1+breath);
- head.rotation.set(pointerNY*.16,pointerNX*.34,0);
- armL.rotation.set(.20,0,-.30);armR.rotation.set(.20,0,.30);
- if(foreL)foreL.rotation.set(-.18,0,0);if(foreR)foreR.rotation.set(-.18,0,0);
- legL.rotation.x=0;legR.rotation.x=0;if(shinL)shinL.rotation.x=0;if(shinR)shinR.rotation.x=0;
- parts.mouth.scale.y=1;
- var blink=(t%3.4)>3.28?0.15:1;
- if(parts.eyeL)parts.eyeL.scale.y=blink;if(parts.eyeR)parts.eyeR.scale.y=blink;
+ if(mode!=='idle'&&mode!=='walk'&&anim.modeUntil&&now>anim.modeUntil){anim.modeUntil=0;
+  if(anim.pendingGesture){var pg=anim.pendingGesture;anim.pendingGesture=null;setMode(pg);anim.modeUntil=now+1500;expireModeFallback(1560);}
+  else if(typeof expirePose==='function')expirePose();else setMode('idle');
+  mode=state.mode;}
+ var yaw=(typeof roam!=='undefined'&&roam&&typeof roam.yaw==='number')?roam.yaw:.18;
+ if(SHIV_PAGE){var idleOrbit=(now-(three.lastOrbit||0)>5000&&!reduced)?Math.sin(t*.25)*.3:0;yaw=three.orbitYaw+idleOrbit;
+  anim.bpx=(anim.bpx||0)+((reduced?0:pointerNX*6)-(anim.bpx||0))*Math.min(1,dt*4);
+  anim.bpy=(anim.bpy||0)+((reduced?0:pointerNY*4)-(anim.bpy||0))*Math.min(1,dt*4);
+  var mount=document.getElementById('shiv-stage-mount');if(mount){mount.style.setProperty('--bpx',anim.bpx.toFixed(1)+'px');mount.style.setProperty('--bpy',anim.bpy.toFixed(1)+'px');}}
+ /* turn illusion: flip through scaleX */
+ three.turnTarget=yaw<-.25?-1:1;
+ three.turn+=(three.turnTarget-three.turn)*Math.min(1,dt*10);
+ if(Math.abs(three.turn)<.08)three.turn=.08*(three.turnTarget<0?-1:1);
+ var faceShift=Math.max(-1,Math.min(1,yaw))*3.2;
+ /* pose defaults */
+ var P={rootY:0,rootRot:0,torsoRot:0,torsoScale:1,headRot:0,headX:faceShift,headY:0,
+  armL:8,armR:-8,foreL:-6,foreR:6,legL:0,legR:0,shinL:0,shinR:0,legSY:1,browY:0,browZL:0,browZR:0,eyeY:1,mouth:0,smile:1,glow:0,torsoY:0,handL:'palm',handR:'palm',handRotL:0,handRotR:0};
+ var breath=reduced?0:Math.sin(t*1.8)*.012;P.torsoScale=1+breath;
+ P.headRot=(reduced?0:Math.sin(t*.8)*2)+pointerNX*3;
+ var blink=(t%3.4)>3.28?0.12:1;P.eyeY=blink;
  if(mode==='walk'&&!reduced){
   anim.walkPhase+=dt*9;var sw=Math.sin(anim.walkPhase);
-  legL.rotation.x=sw*.62;legR.rotation.x=-sw*.62;
-  if(shinL)shinL.rotation.x=Math.max(0,-sw)*.55;if(shinR)shinR.rotation.x=Math.max(0,sw)*.55;
-  armL.rotation.x=.20-sw*.42;armR.rotation.x=.20+sw*.42;
-  root.position.y=Math.abs(Math.sin(anim.walkPhase))*.07;
-  root.rotation.z+=Math.sin(anim.walkPhase)*.04;
-  head.rotation.y=targetYaw*.35;
+  P.legL=sw*26;P.legR=-sw*26;P.shinL=Math.max(0,-sw)*30;P.shinR=Math.max(0,sw)*30;
+  P.armL=8+sw*20;P.armR=-8-sw*20;P.foreL=-10;P.foreR=10;
+  P.rootY=-Math.abs(Math.sin(anim.walkPhase))*3;P.rootRot=Math.sin(anim.walkPhase)*2;
   maybeDust();
  }else if(mode==='sit'||mode==='cling'){
-  legL.rotation.x=-1.22;legR.rotation.x=-1.22;
-  var swing=reduced?0:Math.sin(t*2.2)*.16;
-  if(shinL)shinL.rotation.x=1.05+swing;if(shinR)shinR.rotation.x=1.05-swing;
-  armL.rotation.set(.05,0,-.18);armR.rotation.set(.05,0,.18);
-  if(foreL)foreL.rotation.x=-.08;if(foreR)foreR.rotation.x=-.08;
-  torso.rotation.x=.05;root.position.y=reduced?0:Math.sin(t*1.8)*.015;
-  head.rotation.y=reduced?0:Math.sin(t*.7)*.30;
-  if(mode==='cling'){armR.rotation.z=1.9;armR.rotation.x=-.4;head.rotation.z=.06;}
+  P.legSY=.42;var swing=reduced?0:Math.sin(t*2.2)*7;
+  P.shinL=swing;P.shinR=-swing;P.armL=14;P.armR=-14;P.foreL=-8;P.foreR=8;
+  P.torsoRot=3;P.headRot=reduced?0:Math.sin(t*.7)*5;
+  if(mode==='cling'){P.armR=-120;P.foreR=18;P.headRot=4;}
  }else if(mode==='hang'){
-  armL.rotation.set(-.15,0,-2.65);armR.rotation.set(-.15,0,2.65);
-  if(foreL)foreL.rotation.x=-.25;if(foreR)foreR.rotation.x=-.25;
-  var dangle=reduced?0:Math.sin(t*1.9)*.12;
-  legL.rotation.x=dangle;legR.rotation.x=-dangle;
-  if(shinL)shinL.rotation.x=.18;if(shinR)shinR.rotation.x=.18;
-  root.rotation.z+=reduced?0:Math.sin(t*1.6)*.05;
-  head.rotation.x=-.08;
+  P.armL=158;P.armR=-158;P.foreL=-14;P.foreR=14;
+  var dangle=reduced?0:Math.sin(t*1.9)*6;P.legL=dangle;P.legR=-dangle;P.shinL=10;P.shinR=10;
+  P.rootRot=reduced?0:Math.sin(t*1.6)*3;P.headRot=-3;
  }else if(mode==='drop'){
-  armL.rotation.set(-.3,0,-2.2);armR.rotation.set(-.3,0,2.2);
-  legL.rotation.x=.18;legR.rotation.x=-.12;
-  if(shinL)shinL.rotation.x=.5;if(shinR)shinR.rotation.x=.5;
-  root.rotation.z+=reduced?0:Math.sin(t*7)*.05;
-  parts.mouth.scale.y=1.35;
+  P.armL=130;P.armR=-130;P.legL=10;P.legR=-7;P.shinL=26;P.shinR=26;
+  P.rootRot=reduced?0:Math.sin(t*7)*3;P.eyeY=blink*1.15;P.browY=-2;P.mouth=.8;P.smile=.2;
  }else if(mode==='climb'){
   var cp=reduced?0:Math.sin(t*8);
-  armL.rotation.z=-2.4+cp*.35;armR.rotation.z=2.4-cp*.35;armL.rotation.x=armR.rotation.x=-.25;
-  legL.rotation.x=cp*.4;legR.rotation.x=-cp*.4;
-  if(shinL)shinL.rotation.x=.45;if(shinR)shinR.rotation.x=.45;
-  root.position.y=reduced?0:Math.abs(Math.sin(t*8))*.04;
+  P.armL=140+cp*22;P.armR=-140+cp*22;P.legL=cp*22;P.legR=-cp*22;P.shinL=24;P.shinR=24;
+  P.rootY=reduced?0:-Math.abs(Math.sin(t*8))*2;
  }else if(mode==='hop'){
-  legL.rotation.x=-.5;legR.rotation.x=-.5;
-  if(shinL)shinL.rotation.x=.8;if(shinR)shinR.rotation.x=.8;
-  armL.rotation.z=-1.4;armR.rotation.z=1.4;
+  P.legSY=.6;P.legL=-8;P.legR=8;P.shinL=20;P.shinR=20;P.armL=70;P.armR=-70;
  }else if(mode==='present'&&!reduced){
   var bp=Math.min(1,(1500-Math.max(0,(anim.modeUntil-now)))/450);
-  torso.rotation.x=.20*(1-bp)+.04;
-  armL.rotation.set(-.55,0,-1.15);armR.rotation.set(-.55,0,1.15);
-  if(foreL)foreL.rotation.x=-.3;if(foreR)foreR.rotation.x=-.3;
-  legL.rotation.x=-1.22;legR.rotation.x=-1.22;
-  if(shinL)shinL.rotation.x=1.05;if(shinR)shinR.rotation.x=1.05;
-  head.rotation.y=.25;head.rotation.x=-.05;
+  P.torsoRot=11*(1-bp)+2;P.armL=58;P.armR=-58;P.foreL=-16;P.foreR=16;
+  P.legSY=.42;P.shinL=4;P.shinR=-4;P.headRot=4;P.browY=-1.4;P.smile=1;
  }else if(mode==='held'){
-  armL.rotation.set(-.2,0,-2.5);armR.rotation.set(-.2,0,2.5);
-  var kick=reduced?0:Math.sin(t*9)*.22;
-  legL.rotation.x=.15+kick;legR.rotation.x=.15-kick;
-  if(shinL)shinL.rotation.x=.4;if(shinR)shinR.rotation.x=.4;
-  root.rotation.z+=reduced?0:Math.sin(t*5)*.04;
+  P.armL=145;P.armR=-145;var kick=reduced?0:Math.sin(t*9)*11;
+  P.legL=8+kick;P.legR=8-kick;P.shinL=20;P.shinR=20;P.rootRot=reduced?0:Math.sin(t*5)*2;
  }else if(mode==='wave'&&!reduced){
-  var w=Math.sin(t*10)*.5;armR.rotation.z=2.5+w*.4;armR.rotation.x=-.2;head.rotation.z=.08;
+  P.armR=-150;P.foreR=18+Math.sin(t*10)*22;P.headRot=4;P.browY=-1.2;
  }else if(mode==='celebrate'&&!reduced){
-  var p=1-Math.max(0,(anim.modeUntil-now))/1500;root.position.y=Math.abs(Math.sin(p*Math.PI*2))*.22;
-  armL.rotation.z=-2.4;armR.rotation.z=2.4;armL.rotation.x=armR.rotation.x=-.3;
+  var p=1-Math.max(0,(anim.modeUntil-now))/1500;P.rootY=-Math.abs(Math.sin(p*Math.PI*2))*11;
+  P.armL=140;P.armR=-140;P.eyeY=Math.min(blink,.5);P.browY=-1.6;
  }else if(mode==='think'&&!reduced){
-  head.rotation.z=.16;head.rotation.x=.12;armR.rotation.x=-1.1;armR.rotation.z=.5;if(foreR)foreR.rotation.x=-.7;
+  P.headRot=8;P.armR=-24;P.foreR=104;P.browZL=5;P.browZR=-2;P.mouth=.12;P.smile=.5;
  }else if(mode==='listening'&&!reduced){
-  head.rotation.z=.14;head.rotation.y=-.18;torso.rotation.x=.06;armR.rotation.z=1.1;armR.rotation.x=-.6;
- }else if(mode==='point'){armL.rotation.z=-1.5;armL.rotation.x=-.9;head.rotation.y=-.12;
+  P.headRot=7;P.torsoRot=3;P.glow=.5+Math.sin(t*4)*.25;P.browY=-1;
+ }else if(mode==='point'){
+  P.armL=66;P.foreL=-6;P.headRot=-4;
  }else if(mode==='speaking'){
-  if(!reduced){head.rotation.x=Math.sin(t*3.2)*.05;head.rotation.y=Math.sin(t*1.4)*.07+targetYaw*.25;}
-  if(typeof roam!=='undefined'&&roam&&roam.facePanelLeft){armL.rotation.z=-1.45;armL.rotation.x=-.9;}
-  else{armR.rotation.z=1.45;armR.rotation.x=-.9;}
-  parts.mouth.scale.y=reduced?1.4:1+mouthAmp*2.4;
+  if(!reduced){P.headRot=Math.sin(t*3.2)*2;P.headY=Math.sin(t*2.1)*1.2;}
+  if(typeof roam!=='undefined'&&roam&&roam.facePanelLeft){P.armL=64;P.foreL=-8;P.handL='point';}else{P.armR=-64;P.foreR=8;P.handR='point';}
+  P.mouth=lang==='ja'?0:(reduced?.7:envMouth);P.smile=P.mouth>.15?.25:1;P.browY=-.8; /* JA: soft smile, no lip-sync; head bob above stays */
+  if(anim.gesture&&now<anim.gesture.until){
+   var gn=anim.gesture.name;
+   if(gn==='counting'){P.armR=-40;P.foreR=70;P.handR='count'+(1+Math.floor(t*1.4)%3);}
+   else if(gn==='shrug'){P.armL=38;P.armR=-38;P.foreL=-70;P.foreR=70;P.handRotL=180;P.handRotR=180;P.torsoY=-2.5;P.headRot=5;}
+   else if(gn==='thumbsup'){P.armR=-30;P.foreR=95;P.handR='thumb';}
+   else if(gn==='wave'){P.armR=-150;P.foreR=18+Math.sin(t*10)*22;P.handR='palm';}
+   else if(gn==='beckon'){P.armR=-55;P.foreR=80+Math.sin(t*5)*22;P.handRotR=150;}
+   else if(gn==='clap'){P.armL=45;P.armR=-45;P.foreL=-95+Math.sin(t*14)*12;P.foreR=95-Math.sin(t*14)*12;P.handRotL=-70;P.handRotR=70;}
+  }
  }else if(mode==='spawn'&&!reduced){
-  var sp=Math.min(anim.spawnT+=dt*1.6,1);root.position.y=(1-ease(sp))*1.4+Math.abs(Math.sin(sp*Math.PI))*.12;root.scale.setScalar(.6+.4*ease(sp));
-  if(sp>=1){setMode('wave');anim.modeUntil=now+1500;root.scale.setScalar(1);}
+  var sp=Math.min(anim.spawnT+=dt*1.6,1);P.rootY=-(1-ease(sp))*36;P.torsoScale=.7+.3*ease(sp);
+  if(sp>=1){setMode('wave');anim.modeUntil=now+1500;}
  }else if(mode==='finale'&&!reduced){
-  armL.rotation.z=-2.5;armR.rotation.z=2.5;root.position.y=Math.abs(Math.sin(t*2.4))*.05;head.rotation.x=-.08;
+  P.armL=142;P.armR=-142;P.rootY=-Math.abs(Math.sin(t*2.4))*3;P.browY=-1.6;P.eyeY=Math.min(blink,.6);
+ }else if(mode==='counting'&&!reduced){
+  P.armR=-40;P.foreR=70;P.handR='count'+(1+Math.floor(t*1.4)%3);P.headRot=Math.sin(t*2.8)*3;P.browY=-.8;
+ }else if(mode==='shrug'&&!reduced){
+  P.armL=38;P.armR=-38;P.foreL=-70;P.foreR=70;P.handRotL=180;P.handRotR=180;P.torsoY=-2.5;P.headRot=5;P.browY=-1.4;P.smile=.6;
+ }else if(mode==='thumbsup'&&!reduced){
+  P.armR=-30;P.foreR=95;P.handR='thumb';P.headRot=Math.sin(t*3)*2;P.browY=-1.2;
+ }else if(mode==='clap'&&!reduced){
+  P.armL=45;P.armR=-45;P.foreL=-95+Math.sin(t*14)*12;P.foreR=95-Math.sin(t*14)*12;P.handRotL=-70;P.handRotR=70;P.rootY=-Math.abs(Math.sin(t*7))*2;P.eyeY=Math.min(blink,.7);
+ }else if(mode==='beckon'&&!reduced){
+  P.armR=-55;P.foreR=80+Math.sin(t*5)*22;P.handRotR=150;P.headRot=3;P.browY=-1;
  }else if(!reduced){
   if(t>anim.nextIdle){anim.idleVar=(anim.idleVar+1)%4;anim.nextIdle=t+6+Math.random()*4;}
   var ph=(t%6)/6;
-  if(anim.idleVar===0)head.rotation.y=Math.sin(t*.8)*.35+pointerNX*.15;
-  else if(anim.idleVar===1&&ph<.3){armL.rotation.z=-2.2;armR.rotation.z=2.2;root.position.y+=Math.sin(ph/.3*Math.PI)*.04;}
-  else if(anim.idleVar===2&&ph<.35){head.rotation.x=.28;armR.rotation.x=-.8;armR.rotation.z=.4;}
-  else if(anim.idleVar===3){armL.rotation.x=.34;armL.rotation.z=-.10;foreL.rotation.x=-.55;armR.rotation.x=.34;armR.rotation.z=.10;foreR.rotation.x=-.55;} /* hands-in-pockets (sheet pose) */
+  if(anim.idleVar===1&&ph<.3){P.armL=120;P.armR=-120;P.rootY=-Math.sin(ph/.3*Math.PI)*2;}
+  else if(anim.idleVar===2&&ph<.35){P.headRot=7;P.armR=-30;P.foreR=96;}
+  else if(anim.idleVar===3){P.armL=16;P.armR=-16;P.foreL=-52;P.foreR=52;} /* hands in pockets */
  }
- if(three.baseCam){
-  var cam=three.camera,bc=three.baseCam;
-  cam.position.x+=(bc.x+(three.camTX||0)*.45-cam.position.x)*Math.min(1,dt*3);
-  cam.position.y+=(bc.y-(three.camTY||0)*.25-cam.position.y)*Math.min(1,dt*3);
-  cam.position.z=bc.z;cam.lookAt(0,1.42,0);
- }
- if(three.ring)three.ring.material.opacity=(state.listening||state.speaking)?.95:.7;
- var _rt0=performance.now();three.renderer.render(three.scene,three.camera);perfState.lastRenderMs=performance.now()-_rt0;
-}
-var lastDust=0;
-function maybeDust(){
- var now=performance.now();if(now-lastDust<260||reduced)return;lastDust=now;
- var d=el('div','shiv-dust');d.style.left=(40+Math.random()*30)+'%';
- stage.appendChild(d);
- requestAnimationFrame(function(){d.classList.add('go');});
- setTimeout(function(){d.remove();},650);
+ if(mode==='hang'||mode==='climb'||mode==='held'){P.handL='fist';P.handR='fist';}
+ else if(mode==='cling'){P.handR='fist';}
+ else if(mode==='present'){P.handRotL=180;P.handRotR=180;}
+ else if(mode==='point'){P.handL='point';}
+ else if(mode==='think'){P.handR='fist';}
+ else if(mode==='listening'){P.armR=-95;P.foreR=135;P.handR='cup';}
+ else if(mode==='idle'&&anim.idleVar===3){P.handL='none';P.handR='none';}
+ if(state.speaking&&mode!=='speaking'){P.mouth=envMouth;P.smile=P.mouth>.15?.25:1;}
+ /* gentle nod (JA text-only replies): soft head bob, mouth stays closed/smile */
+ if(anim.nodAt){var _np=(now-anim.nodAt)/900;if(_np<1){P.headY+=Math.sin(_np*Math.PI*2)*2.4*(1-_np);if(lang==='ja'){P.mouth=0;P.smile=1;}}else anim.nodAt=0;}
+ if(state.listening)P.glow=.5+Math.sin(t*4)*.25;
+ /* pose tweening: every pose change eases (>=180ms), no instant swaps */
+ if(!anim.cur){anim.cur={};for(var k0 in P)anim.cur[k0]=P[k0];}
+ var cur=anim.cur;
+ var NUM=['rootY','rootRot','torsoRot','torsoScale','torsoY','headRot','headX','headY','armL','armR','foreL','foreR','legL','legR','shinL','shinR','legSY','browY','browZL','browZR','smile','glow','handRotL','handRotR'];
+ var al=1-Math.exp(-dt*9);
+ for(var ni=0;ni<NUM.length;ni++){var nk=NUM[ni];cur[nk]+=(P[nk]-cur[nk])*al;}
+ cur.eyeY+=(P.eyeY-cur.eyeY)*(1-Math.exp(-dt*30));
+ cur.mouth+=(P.mouth-cur.mouth)*(1-Math.exp(-dt*24));
+ ['L','R'].forEach(function(sd){
+  var key='hand'+sd,pend='handPend'+sd;
+  if(P[key]!==cur[key]){
+   if(!anim[pend]||anim[pend].v!==P[key])anim[pend]={v:P[key],at:anim.t+0.09};
+   if(anim.t>=anim[pend].at){cur[key]=P[key];anim[pend]=null;}
+  }else anim[pend]=null;
+ });
+ P=cur;
+ /* squash on land */
+ var sq=1,sqy=1;
+ if(typeof roam!=='undefined'&&roam&&roam.squashT>0){var s=Math.sin(Math.min(1,roam.squashT)*Math.PI);sqy=1-.16*s;sq=1+.1*s;}
+ /* hair secondary motion (lag behind body motion) */
+ var vx=(typeof roam!=='undefined'&&roam)?(roam.x-(anim._px==null?roam.x:anim._px)):0;anim._px=(typeof roam!=='undefined'&&roam)?roam.x:0;
+ three.hairLag+=((-vx*.9+(reduced?0:Math.sin(t*2.3)*1.6))-three.hairLag)*Math.min(1,dt*6);
+ var zoomScale=SHIV_PAGE?(1.18-(three.zoom-3.4)/4.6*.32):1;
+ var zoomDrop=SHIV_PAGE?Math.max(0,(zoomScale-1))*70:0;
+ parts.root.setAttribute('transform','translate(100 '+(300+P.rootY+zoomDrop)+') rotate('+P.rootRot+') scale('+(sq*three.turn*zoomScale)+' '+(sqy*zoomScale)+') translate(-100 -300)');
+ setTr(parts.shadow,0,0,0,1,1);
+ setTr(parts.torso,100,168+P.torsoY,P.torsoRot,P.torsoScale,P.torsoScale,0,0);
+ setTr(parts.head,100+P.headX,92+P.headY-1.1*beat,P.headRot,1,1,0,0);
+ setTr(parts.hair,0,0,three.hairLag,1,1,0,-50);
+ setTr(parts.armL,64,100,P.armL,1,1,0,0);setTr(parts.armR,136,100,P.armR,1,1,0,0);
+ setTr(parts.foreL,0,32,P.foreL,1,1,0,0);setTr(parts.foreR,0,32,P.foreR,1,1,0,0);
+ setTr(parts.legL,84,168,P.legL,1,P.legSY,0,0);setTr(parts.legR,116,168,P.legR,1,P.legSY,0,0);
+ setTr(parts.shinL,0,46,P.shinL,1,1,0,0);setTr(parts.shinR,0,46,P.shinR,1,1,0,0);
+ setTr(parts.eyeL,-13,-30,0,1,Math.max(.08,P.eyeY),0,0);setTr(parts.eyeR,13,-30,0,1,Math.max(.08,P.eyeY),0,0);
+ setTr(parts.browL,-13,-42+P.browY-1.2*beat,P.browZL,1,1,0,0);setTr(parts.browR,13,-42+P.browY-1.2*beat,P.browZR,1,1,0,0);
+ setTr(parts.handL,0,22,P.handRotL,1,1,0,0);setTr(parts.handR,0,22,P.handRotR,1,1,0,0);
+ if(parts.hvL){for(var h1 in parts.hvL)parts.hvL[h1].style.display=(h1===P.handL)?'':'none';}
+ if(parts.hvR){for(var h2 in parts.hvR)parts.hvR[h2].style.display=(h2===P.handR)?'':'none';}
+ if(parts.mouthOpen){parts.mouthOpen.setAttribute('transform','scale(1 '+Math.max(.06,P.mouth)+')');parts.mouthOpen.style.opacity=P.mouth>.06?1:0;}
+ if(parts.smile)parts.smile.style.opacity=P.smile;
+ if(parts.earGlow)parts.earGlow.setAttribute('fill','rgba(255,201,102,'+(P.glow*.55)+')');
+ perfState.lastRenderMs=0;
 }
 
-/* ================= Free-roam movement + scroll choreography =================
-   Shiv lives in a full-viewport fixed overlay (pointer-events:none except
-   his body). Geometry (section + anchor doc-coords) is cached and refreshed
-   on resize / scroll-end / language / filter changes — never per frame.
-   Motion is delta-time based in one shared rAF loop. */
-var ZONES=[
- {sel:'#story',key:'story',accent:0xE9A13B},
- {sel:'#projects',key:'projects',accent:0xE9A13B},
- {sel:'#experience',key:'experience',accent:0x7FB069},
- {sel:'#trophies',key:'trophies',accent:0xE9A13B},
- {sel:'#skills',key:'skills',accent:0x5B8DEF},
- {sel:'#library',key:'library',accent:0xB08968},
- {sel:'#inspection',key:'inspection',accent:0x2EC4B6},
- {sel:'#faq',key:'faq',accent:0xE9A13B}
-];
-var pageKind=/certificates\.html/.test(location.pathname)?'certificates':(/hire-me\.html/.test(location.pathname)?'hire':'index');
-var starsCollected={};
+function dockTopMargin(){return document.documentElement.classList.contains('dock-hidden')?8:70;}
+var ZONE_ACCENTS=['#E9A13B','#3FB6A8','#7C8F58','#C98BD9','#5B7FA6','#E9A13B','#D97B5A','#3FB6A8'];
+function applyZoneAccent(idx){try{stage.style.setProperty('--shiv-accent',ZONE_ACCENTS[idx]||'#E9A13B');stage.dataset.zone=String(idx);}catch(e){}}
 function zoneIndexFor(sel){for(var i=0;i<ZONES.length;i++)if(ZONES[i].sel===sel)return i;return -1;}
-function applyZoneAccent(i){if(three&&three.ring&&ZONES[i])three.ring.material.color.setHex(ZONES[i].accent);}
-function stageSize(){
- var w=stage.offsetWidth||0,h=stage.offsetHeight||0;
- if(w>0&&h>0)return{w:w,h:h};
- var vw=window.innerWidth||1024,panelOpen=root.classList.contains('panel-open'),talking=stage.classList.contains('talking')||stage.classList.contains('hero-mode');
- if(SHIV_PAGE)return vw<=700?{w:240,h:320}:{w:320,h:420};
- if(panelOpen)return vw<=700?{w:64,h:84}:{w:68,h:90};
- if(vw<=420)return talking?{w:88,h:118}:{w:72,h:96};
- if(vw<=700)return talking?{w:92,h:124}:{w:76,h:102};
- if(vw<=1024)return talking?{w:98,h:132}:{w:82,h:110};
- if(vw>=1601)return talking?{w:112,h:150}:{w:92,h:124};
- return talking?{w:104,h:140}:{w:84,h:112};
-}
-function dockTopMargin(){return document.documentElement.classList.contains('dock-hidden')?8:96;}
+function stageSize(){var r=stage.getBoundingClientRect();if(r&&r.width>0)return{w:r.width,h:r.height};return SHIV_PAGE?{w:315,h:420}:{w:84,h:112};}
 function clampPos(x,y){var sz=stageSize(),vw=window.innerWidth||1024,vh=window.innerHeight||768;var top=SHIV_PAGE?4:dockTopMargin();return{x:Math.max(4,Math.min(vw-sz.w-4,x)),y:Math.max(top,Math.min(vh-sz.h-18,y))};}
+var ZONES=[{sel:'#story',key:'story'},{sel:'#projects',key:'projects'},{sel:'#experience',key:'experience'},{sel:'#trophies',key:'trophies'},{sel:'#skills',key:'skills'},{sel:'#library',key:'library'},{sel:'#inspection',key:'inspection'},{sel:'#faq',key:'faq'}];
 var roam={x:0,y:0,fromX:0,fromY:0,targetX:0,targetY:0,start:0,dur:0,state:'attached',kind:'idle',anchor:null,sectionIdx:-1,pendingSection:null,attachedSince:0,nextRoam:0,settleAt:0,lastScrollAt:0,paused:false,token:0,onArrive:null,yaw:.18,roll:0,facePanelLeft:false,squashT:0,lastDwellCheck:0,frameStarted:false};
 function clampRoam(){var c=clampPos(roam.x,roam.y);roam.x=c.x;roam.y=c.y;renderStage();}
 function renderStage(){
@@ -1307,9 +1387,9 @@ function anchorDocPoint(el,mode,label){
  }else{
   line=titleLineRect(el,d);
   seatY=line.top;
-  /* perch at the title's right end: hips just past the last letter so the
-     whole title stays readable; legs dangle in the gap at the end. */
-  x=line.right+2-sz.w*0.5;
+  /* sit ON the title near its right end: seat on the letters' top edge,
+     body above the text line, legs dangling at the end of the title. */
+  x=line.right-sz.w*0.62;
   y=seatY-sz.h+sz.h*SEAT_FRAC;
  }
  return{x:x,y:y,doc:d,seatY:seatY,line:line};
@@ -1369,7 +1449,9 @@ function anchorRestingOK(anchor){
   var sz=stageSize(),sy=window.scrollY||0;
   var lineV={left:anchor.line.left-(window.scrollX||0),right:anchor.line.right-(window.scrollX||0),top:anchor.line.top-sy,bottom:anchor.line.bottom-sy};
   var legs={left:pt.x+sz.w*0.36,right:pt.x+sz.w*0.64,top:pt.y+sz.h*(1-SEAT_FRAC),bottom:pt.y+sz.h};
-  if(rectOverlapArea(legs,lineV)>4)return false;
+  /* legs may dangle over the title's right-end letters (sitting ON the title);
+     fail only when they cover letters away from the right end */
+  if(rectOverlapArea(legs,lineV)>4&&legs.right<lineV.right-6)return false;
  }
  return true;
 }
@@ -1418,7 +1500,7 @@ function anchorVisible(anchor){
  if(!anchor)return false;
  var sy=window.scrollY||0,vh=window.innerHeight||768,sz=stageSize();
  var seatY=anchor.seatDocY-sy;
- return seatY>=dockTopMargin()+sz.h*(1-SEAT_FRAC)-6&&seatY<vh-24;
+ return seatY>=dockTopMargin()+sz.h*(1-SEAT_FRAC)-46&&seatY<vh-24; /* allow sitting on titles near the top; dock auto-hides on scroll */
 }
 function currentSection(){
  if(pageKind!=='index')return 0;
@@ -1532,6 +1614,7 @@ function setSection(idx,reason){
  var kind=reduced?'teleport':(dir==='up'?'climb':'drop');
  var celebrateIt=idx===8;
  moveToAnchor(anchor,kind,{celebrate:celebrateIt,present:idx>=0,tip:idx>=0&&idx<8?ZONES[idx].key:(idx===-1?'basecamp':'finale')});
+ if(idx===8)gesture('thumbsup',1600); /* thumbs-up near the hiring CTA */
  if(roam.pendingSection===idx)roam.pendingSection=null;
 }
 function handleScrollSection(){
@@ -1566,7 +1649,7 @@ function travelTo(i,manual){
   moveToPoint(roam.x,vh-sz.h-24,reduced?'teleport':'walk',{});
  }
 }
-function arrive(i){celebrate();tipFor(ZONES[i].key);}
+function arrive(i){gesture('present',1400);gesture('celebrate',1500);tipFor(ZONES[i].key);}
 function goBasecamp(manual){
  state.zoneIdx=-1;if(manual)state.manualUntil=Date.now()+4500;
  setSection(-1,'basecamp');celebrate();tipFor('basecamp');
@@ -1661,20 +1744,10 @@ function autoSpeakZone(key){
  if(SHIV_PAGE)return;
  var idx=key==='basecamp'?-1:key==='finale'?8:zoneIndexFor('#'+({story:'story',projects:'projects',experience:'experience',trophies:'trophies',skills:'skills',library:'library',inspection:'inspection',faq:'faq'}[key]||key));
  var zs=zoneAutoState[String(idx)]||(zoneAutoState[String(idx)]={plays:0,lastExit:0});
- var now=Date.now();
- var canPlay=zs.plays===0||(zs.plays<2&&zs.lastExit&&now-zs.lastExit>20000);
  _lastBubbleKey='tip.'+key;
- var text=t('tip.'+key);
- if(!audioUnlocked){
-  showBubble(text+(_tapHintShown?'':' '+t('ui.tapToHear')),6000);_tapHintShown=true;return;
- }
- showBubble(text,6000);
- if(!canPlay||!autoSpeakAllowed())return;
+ /* homepage is silent: zone arrival shows only the hint pill, never audio */
  zs.plays++;
- stopSpeaking();
- var clip=ZONE_CLIPS[key];
- if(clip)playClip(clip,{auto:true});
- else speak(text,{auto:true});
+ showHint(6000);
 }
 /* ---- shared frame loop ---- */
 var lastRoamTs=0,scrollTick=false,scrollEndTimer=null;
@@ -1827,10 +1900,11 @@ function getRoamState(){var sz=stageSize();return{x:Math.round(roam.x),y:Math.ro
 
 /* ================= Init ================= */
 function start(){
- setMode2(ss('shiv-mode')==='voice'?'voice':'text');
+ setMode2(SHIV_PAGE?(explicitTextChoice?'text':'voice'):(ss('shiv-mode')==='voice'?'voice':'text'));
  renderAllText();
  var ok=initThree();
  if(!ok)fallback2D();
+ var _ld=document.getElementById('shivLoading');if(_ld)_ld.remove(); /* first frame rendered (or 2D fallback shown) */
  syncViewportVars();
  if(SHIV_PAGE){
   roam.state='page';renderStage();startFrameLoop();
@@ -1848,7 +1922,7 @@ function start(){
  function greet(){
   if(reduced){showBubble(t('ui.greet'),7000);expirePose();if(window.__shivOpenOnLoad)openChat();return;}
   setMode('spawn');anim.spawnT=0;expireModeFallback(900);
-  setTimeout(function(){_lastBubbleKey='ui.greet';showBubble(t('ui.greet'),7500);if(window.Shiv&&window.Shiv.playClip&&panel.hidden&&autoSpeakAllowed())window.Shiv.playClip(psWasVisible?'press_start':'greeting',{auto:true});if(window.__shivOpenOnLoad)openChat();},900);
+  setTimeout(function(){_lastBubbleKey='ui.greet';showBubble(t('ui.greet'),7500);if(window.__shivOpenOnLoad)openChat();},900); /* silent homepage greeting: wave + hint only */
  }
  var ps=document.getElementById('pressStart');
  var psWasVisible=!!(ps&&!ps.hidden);
@@ -1862,12 +1936,14 @@ function start(){
  document.addEventListener('visibilitychange',function(){if(document.hidden){stopSpeaking();stopListening();}else{refreshGeometry();}});
 }
 /* Lazy init after first paint/idle */
-if(window.requestIdleCallback)requestIdleCallback(function(){setTimeout(start,60);},{timeout:1500});
+if(SHIV_PAGE)setTimeout(start,0); /* Shiv AI page: Shiv IS the page — start immediately */
+else if(window.requestIdleCallback)requestIdleCallback(function(){setTimeout(start,60);},{timeout:1500});
 else setTimeout(start,350);
 
 
 /* ================= Recorded voice clips (optional, TTS fallback) ================= */
 var CLIP_TEXT={
+ why_shiv:'a.whyShiv',
  greeting:'ui.greet',press_start:'ui.greet',zone_basecamp:'tip.basecamp',zone_workshops:'tip.projects',
  zone_inspection:'tip.inspection',zone_faq:'tip.faq',hiring_ask:'h.ask',hiring_yes:'h.yesOffer',
  finale:'tip.finale',badge:'a.badge',fallback:'ui.fallback',
@@ -1878,7 +1954,7 @@ var CLIP_TEXT={
  ans_contact:'a.contact',ans_japanese:'a.japanese',ans_game:'a.game',ans_security:'a.skills.security',
  ans_why_hire:'a.why',ans_salary_soft:'a.salary',ans_startup:'a.startup',goodbye:'a.bye'
 };
-var INTENT_CLIPS={who:'ans_who',skills:'ans_skills',projects:'ans_projects',experience:'ans_experience',education:'ans_education',certifications:'ans_certs',availability:'ans_availability',contact:'ans_contact',japanese:'ans_japanese',game:'ans_game','skills.security':'ans_security',securityProjects:'ans_security',why:'ans_why_hire',salary:'ans_salary_soft',startup:'ans_startup',bye:'goodbye'};
+var INTENT_CLIPS={"greeting":"greeting",who:'ans_who',skills:'ans_skills',projects:'ans_projects',experience:'ans_experience',education:'ans_education',certifications:'ans_certs',availability:'ans_availability',contact:'ans_contact',japanese:'ans_japanese',game:'ans_game','skills.security':'ans_security',securityProjects:'ans_security',why:'ans_why_hire',why_shiv:'why_shiv',salary:'ans_salary_soft',startup:'ans_startup',bye:'goodbye'};
 var ZONE_CLIPS={basecamp:'zone_basecamp',story:'zone_story',projects:'zone_workshops',experience:'zone_route',trophies:'zone_trophy',skills:'zone_toolbelt',library:'zone_library',inspection:'zone_inspection',faq:'zone_notice',finale:'zone_cafe'};
 var CLIP_EN={
  greeting:"Hi! I'm Suryansh — well, Shiv, my virtual self. Ask me anything about my work!",
@@ -1927,42 +2003,60 @@ function ensureAnalyser(audio){
   return true;
  }catch(e){return false;}
 }
+var clipEnvelopes=null,currentClipKey=null;
+function loadEnvelopes(){
+ if(clipEnvelopes||typeof fetch!=='function')return;
+ try{fetch('assets/voice/envelopes.json').then(function(r){return r.json();}).then(function(j){clipEnvelopes=j;}).catch(function(){});}catch(e){}
+}
 function driveMouthFromAnalyser(useAnalyser){
  if(clipAmpTimer)clearInterval(clipAmpTimer);
+ loadEnvelopes();
  var buf=new Uint8Array(useAnalyser&&analyser?analyser.frequencyBinCount:0);
  clipAmpTimer=setInterval(function(){
   if(!state.speaking){clearInterval(clipAmpTimer);clipAmpTimer=null;mouthAmp=0;return;}
   if(useAnalyser&&analyser&&sharedAudioCtx&&sharedAudioCtx.state==='running'){analyser.getByteTimeDomainData(buf);var sum=0;for(var i=0;i<buf.length;i++){var v=(buf[i]-128)/128;sum+=v*v;}mouthAmp=Math.min(1,Math.sqrt(sum/Math.max(buf.length,1))*3.2);}
-  else mouthAmp=.35+Math.random()*.5;
- },60);
+  else if(clipEnvelopes&&currentClipKey&&clipEnvelopes[currentClipKey]&&currentClip){
+   var env=clipEnvelopes[currentClipKey],idx=Math.floor((currentClip.currentTime||0)*20);
+   mouthAmp=env[Math.min(idx,env.length-1)]||0;
+  }else{
+   var tt=performance.now()/1000,cyc=tt%1.5;
+   mouthAmp=cyc<1.05?Math.max(0,Math.min(1,.3+.3*Math.sin(tt*13)+.18*Math.sin(tt*27+1))):0;
+  }
+ },50);
 }
 function stopClipOnly(){if(currentClip){try{currentClip.pause();currentClip.currentTime=0;}catch(e){}currentClip=null;}if(clipAmpTimer){clearInterval(clipAmpTimer);clipAmpTimer=null;}}
 function playClip(key,opts){
+ if(!SHIV_PAGE)return false; /* homepage Shiv is silent: speech lives on shiv.html only */
  opts=opts||{};
+ if(lang==='ja'){ /* JA text-only: skip clip playback entirely (no EN voice under JA text) */
+  stopClipOnly();mouthAmp=0;
+  if(key==='greeting')gesture('wave',1600);
+  gentleNod();
+  return false;
+ }
  if(!state.voiceOn&&!opts.auto)return false;
  unlockAudio();
- var fallbackText=(lang==='ja')?t(CLIP_TEXT[key]||'ui.greet'):(CLIP_EN[key]||t(CLIP_TEXT[key]||'ui.greet'));
- if(lang==='ja'){return speak(fallbackText);}
  var audio=clipCache[key];
- if(!audio){audio=new Audio();audio.preload='auto';audio.src=clipURL(key);clipCache[key]=audio;}
+ if(!audio){audio=new Audio();audio.preload='none';audio.src=clipURL(key);clipCache[key]=audio;}
  try{audio.playsInline=true;}catch(e){}
  stopClipOnly();
- if(synth){try{synth.cancel();}catch(e){}}
  var failed=false;
  function failClip(){
   if(failed)return;failed=true;
   stopClipOnly();setSpeaking(false);
-  var spoke=speak(fallbackText,{fromClip:true,auto:opts.auto});
-  if(!spoke)showAudioError();
+  /* clip-only: a failed clip falls back to TEXT (gesture only, never TTS) */
+  speak('',{fromClip:true});
+  if(opts.selfTest)showAudioError();
  }
  audio.onerror=failClip;
+ audio.onplaying=function(){setSpeaking(true);setMode('speaking');hideAudioError();}; /* speaking state follows real clip events */
  var clipWatch=setTimeout(function(){if(currentClip===audio){stopClipOnly();setSpeaking(false);if(state.mode==='speaking'){if(typeof expirePose==='function')expirePose();else setMode('idle');}}},14000);
  audio.onended=function(){clearTimeout(clipWatch);stopClipOnly();setSpeaking(false);hideAudioError();if(state.mode==='speaking'){if(typeof expirePose==='function')expirePose();else setMode('idle');}};
- setSpeaking(true);setMode('speaking');currentClip=audio;
+ currentClip=audio;currentClipKey=key;
  var useAnalyser=ensureAnalyser(audio);
  try{
   var pr=audio.play();
-  if(pr&&pr.then)pr.then(function(){hideAudioError();},function(){failClip();});
+  if(pr&&pr.then)pr.then(function(){setSpeaking(true);setMode('speaking');hideAudioError();},function(){failClip();});
   else if(pr&&pr.catch)pr.catch(failClip);
   setTimeout(function(){if(currentClip===audio&&state.speaking&&audio.paused&&audio.currentTime===0)failClip();},2500);
   driveMouthFromAnalyser(useAnalyser);
@@ -1979,11 +2073,11 @@ tipFor=function(key){autoSpeakZone(key);};
 var _ynChips=ynChips;
 ynChips=function(){_ynChips();playClip('hiring_ask');};
 var _hireYes=hireYes;
-hireYes=function(){_hireYes();playClip('hiring_yes');};
+hireYes=function(){_hireYes();playClip('hiring_yes');gesture('thumbsup',1100);gesture('celebrate',1500);};
 var _greeted=false;
 var _openChat=openChat;
 openChat=function(focus){var first=!_greeted;_openChat(focus);if(first){_greeted=true;playClip('greeting');}};
-setInterval(function(){try{var n=(JSON.parse(ls('atlas-badges')||'[]')||[]).length;if(window.__shivBadgeClipN==null)window.__shivBadgeClipN=n;if(n>window.__shivBadgeClipN){window.__shivBadgeClipN=n;playClip('badge');}}catch(e){}},1700);
+setInterval(function(){try{var n=(JSON.parse(ls('atlas-badges')||'[]')||[]).length;if(window.__shivBadgeClipN==null)window.__shivBadgeClipN=n;if(n>window.__shivBadgeClipN){window.__shivBadgeClipN=n;playClip('badge');gesture('clap',1400);}}catch(e){}},1700);
 
 
 
@@ -2114,11 +2208,11 @@ window.Shiv={
  ask:ask,matchIntent:matchIntent,moveToZone:moveToZone,travelTo:travelTo,
  openChat:openChat,closeChat:closeChat,startListening:startListening,stopListening:stopListening,
  speak:speak,stopSpeaking:stopSpeaking,
- getState:function(){return{mode:state.mode,chatMode:state.chatMode,zoneIdx:state.zoneIdx,sectionIdx:roam.sectionIdx,lastDemo:state.lastDemo,voiceOn:state.voiceOn,listening:state.listening,speaking:state.speaking,lang:lang,mouthAmp:mouthAmp,webgl:webglStatus,roam:getRoamState(),audio:getAudioState(),perf:{fps:Math.round(perfState.fps),pixelRatio:perfState.pixelRatio,lastRenderMs:Math.round(perfState.lastRenderMs*100)/100,drawCalls:parts.modelStats?parts.modelStats.drawCalls:0,triangles:parts.modelStats?parts.modelStats.triangles:0,meshCount:parts.modelStats?parts.modelStats.meshCount:0,primitiveTypes:parts.modelStats?parts.modelStats.primitiveTypes:{},hairClumps:parts.modelStats?parts.modelStats.hairClumps:0,headRatio:parts.modelStats?parts.modelStats.headRatio:0}};},
+ getState:function(){return{mode:state.mode,chatMode:state.chatMode,zoneIdx:state.zoneIdx,sectionIdx:roam.sectionIdx,lastDemo:state.lastDemo,voiceOn:state.voiceOn,listening:state.listening,speaking:state.speaking,lang:lang,mouthAmp:mouthAmp,webgl:webglStatus,roam:getRoamState(),audio:getAudioState(),perf:{fps:Math.round(perfState.fps),pixelRatio:1,lastRenderMs:0,rig:parts.modelStats?parts.modelStats.rig:'',svgNodes:parts.modelStats?parts.modelStats.svgNodes:0,locks:parts.modelStats?parts.modelStats.locks:0,pockets:parts.modelStats?parts.modelStats.pockets:0,buttons:parts.modelStats?parts.modelStats.buttons:0,beardParts:parts.modelStats?parts.modelStats.beardParts:0,earringSide:parts.modelStats?parts.modelStats.earringSide:'',headRatio:parts.modelStats?parts.modelStats.headRatio:0,eyeRatio:parts.modelStats?parts.modelStats.eyeRatio:0}};},
  setVoice:function(v){setMode2(v?'voice':'text',{explicit:true});},setMode:function(v){setMode2(v,{explicit:true});},
  _setLang:setLang,_t:t,playClip:playClip,CLIP_EN:CLIP_EN,music:Music,
  unlockAudio:unlockAudio,getAudioState:getAudioState,
- roam:{getState:getRoamState,anchors:function(idx){return collectAnchors(idx).map(function(a){return{mode:a.mode,label:a.label,section:a.section,tag:a.tag,seatDocY:a.seatDocY,visible:anchorVisible(a)};});},setSection:setSection,nudge:nudgeShiv,moveToPanelEdge:moveToPanelEdge,returnToAnchor:returnToAnchor,refreshGeometry:refreshGeometry,currentSection:currentSection,ledges:collectLedges,restingOverlap:restingOverlap,findLedgeBelow:findLedgeBelow},_buildModel:buildModel,_three:function(){return three;},_parts:function(){return parts;},
+ roam:{getState:getRoamState,anchors:function(idx){return collectAnchors(idx).map(function(a){return{mode:a.mode,label:a.label,section:a.section,tag:a.tag,seatDocY:a.seatDocY,visible:anchorVisible(a)};});},setSection:setSection,nudge:nudgeShiv,moveToPanelEdge:moveToPanelEdge,returnToAnchor:returnToAnchor,refreshGeometry:refreshGeometry,currentSection:currentSection,ledges:collectLedges,restingOverlap:restingOverlap,findLedgeBelow:findLedgeBelow},_buildModel:buildRig,_animate2D:animate,_setMouthAmp:function(v){mouthAmp=v;},_setMode:function(m){anim.pendingGesture=null;anim.modeUntil=0;state.mode=m;},_gesture:gesture,_gestureState:function(){return anim.gesture||null;},_charBBox:charBBox,_pose:function(){return anim.cur||null;},_three:function(){return three;},_parts:function(){return parts;},
  drag:{start:dragStart,move:dragMove,end:dragEnd,getState:function(){return{active:drag.active,moved:drag.moved,tx:drag.tx,ty:drag.ty};}},
  autoSpeak:{zone:autoSpeakZone,state:zoneAutoState,allowed:autoSpeakAllowed,setVoiceAuto:setVoiceAuto,getVoiceAuto:function(){return voiceAutoOn;},gateLevel:gateLevel,getMicLevel:function(){return micLevel;}},
 };
@@ -2140,7 +2234,7 @@ function ynChips(){
  var m=addMsg(t('h.ask'),'bot',null,{key:'h.ask'});m.appendChild(row);scrollLog();
  hire._ynText=m.firstChild;
 }
-function promptHiring(){if(hire.prompted||hire.stage!=='idle')return;hire.prompted=true;hire.stage='asked';ynChips();}
+function promptHiring(){if(hire.prompted||hire.stage!=='idle')return;hire.prompted=true;hire.stage='asked';ynChips();gesture('beckon',1800);}
 function hireYes(){
  hire.stage='offered';
  hireSay(t('h.yesOffer'),[
