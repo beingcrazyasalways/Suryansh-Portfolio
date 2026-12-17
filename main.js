@@ -43,6 +43,39 @@ function dockScaleForDistance(d){d=Math.abs(d||0);if(d>=150)return 1;if(d<=50)re
  }
  window.AtlasDock={scaleForDistance:dockScaleForDistance,reset:reset,closeMenu:closeMenu,openMenu:openMenu};
 })();
+/* Dock auto-hide: visible at top; hides on scroll down; returns on scroll
+   up, top-edge tap/hover, keyboard focus, or while the More menu is open. */
+(function(){
+ var dock=document.querySelector('.dock');if(!dock)return;
+ var strip=document.createElement('div');strip.className='dock-topstrip';strip.setAttribute('aria-hidden','true');
+ document.body.appendChild(strip);
+ var hidden=false,lastY=window.scrollY||0,tick=false;
+ function setHidden(h){
+  if(hidden===h)return;hidden=h;
+  document.documentElement.classList.toggle('dock-hidden',h);
+  dock.setAttribute('aria-hidden',h?'true':'false');
+  if(h&&menu&&menu.classList.contains('open'))closeMenu(false);
+  try{document.dispatchEvent(new CustomEvent('atlas:dockstate',{detail:{hidden:h}}));}catch(e){}
+ }
+ function show(){setHidden(false);}
+ function onScroll(){
+  var y=window.scrollY||0,dy=y-lastY;lastY=y;
+  if(y<80){show();return;}
+  if(menu&&menu.classList.contains('open')){show();return;}
+  if(dy>4&&y>120)setHidden(true);
+  else if(dy<-8)show();
+ }
+ window.addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;onScroll();});},{passive:true});
+ strip.addEventListener('pointerdown',function(){show();});
+ strip.addEventListener('click',function(){show();});
+ document.addEventListener('pointermove',function(ev){if(ev.pointerType==='mouse'&&ev.clientY<=8)show();},{passive:true});
+ dock.addEventListener('focusin',function(){show();});
+ if(burger)burger.addEventListener('click',function(){show();});
+ onScroll();
+ window.AtlasDock.setHidden=setHidden;
+ window.AtlasDock.isHidden=function(){return hidden;};
+ window.AtlasDock.show=show;
+})();
 /* Press Start */
 var ps=document.getElementById('pressStart');
 var forceIntro=/[?&]intro=1(?:&|$)/.test(location.search);
@@ -73,9 +106,35 @@ if(bb&&shelf)bb.addEventListener('click',function(){shelf.hidden=!shelf.hidden;}
 var zonesSeen=jstore('atlas-zones')||[],workSeen=jstore('atlas-workshops')||[],domainsSeen=jstore('atlas-domains')||[];
 var hud=document.getElementById('hud'),hudZ=document.getElementById('hudZones'),hudW=document.getElementById('hudWork'),hudDots=document.getElementById('hudDots');
 function showHUD(){if(hud&&!sstore('atlas-hud-off'))hud.classList.add('show');}
+function legacyWorkshopSlugs(){
+ /* Reconcile every historical storage shape into the canonical slug list:
+    canonical array, object maps {slug:true}, comma strings, per-demo keys
+    (atlas-visited-<slug> etc.), and stamps already rendered in the DOM. */
+ var found={};
+ function add(slug){if(slug&&WORK_DOMAINS[slug])found[slug]=1;}
+ function addAny(v){
+  if(!v)return;
+  if(Array.isArray(v)){v.forEach(add);return;}
+  if(typeof v==='object'){Object.keys(v).forEach(function(k){if(v[k])add(k);});return;}
+  if(typeof v==='string'){v.split(/[,\s]+/).forEach(add);}
+ }
+ addAny(jstore('atlas-workshops'));
+ try{
+  var raw=localStorage.getItem('atlas-workshops');
+  if(raw&&raw.charAt(0)!=='['){try{addAny(JSON.parse(raw));}catch(e){addAny(raw);}}
+  for(var i=0;i<localStorage.length;i++){
+   var k=localStorage.key(i);if(!k)continue;
+   var m=k.match(/^atlas-(?:visited|workshop|visit|workshops)[:\-_]([a-z0-9-]+)$/);
+   if(m){add(m[1]);continue;}
+   if(k==='atlas-visited'||k==='atlas-workshop-visits'||k==='atlas-visits'){try{addAny(JSON.parse(localStorage.getItem(k)||'null'));}catch(e){addAny(localStorage.getItem(k));}}
+  }
+ }catch(e){}
+ try{document.querySelectorAll('[data-workshop].visited').forEach(function(c){add(c.getAttribute('data-workshop'));});}catch(e){}
+ return Object.keys(found);
+}
 function syncWorkshops(){
- var stored=jstore('atlas-workshops')||[],seen={},out=[];
- stored.forEach(function(slug){if(WORK_DOMAINS[slug]&&!seen[slug]){seen[slug]=1;out.push(slug);}});
+ var seen={},out=[];
+ legacyWorkshopSlugs().forEach(function(slug){if(!seen[slug]){seen[slug]=1;out.push(slug);}});
  workSeen.forEach(function(slug){if(WORK_DOMAINS[slug]&&!seen[slug]){seen[slug]=1;out.push(slug);}});
  workSeen=out.slice(0,10);jstore('atlas-workshops',workSeen);
  var dseen={},dout=[];workSeen.forEach(function(slug){var d=WORK_DOMAINS[slug];if(d&&!dseen[d]){dseen[d]=1;dout.push(d);}});
@@ -89,8 +148,9 @@ if(window.scrollY>240)showHUD();}
 function seeZone(name){if(!name)return;if(zonesSeen.indexOf(name)<0){zonesSeen.push(name);jstore('atlas-zones',zonesSeen);renderHUD();toastKey('toast.zoneDiscovered',{zone:zoneLabel(name)});if(zonesSeen.length===1)award('First Click');if(zonesSeen.length===4)award('Zone Explorer');if(name==='The Inspection Post')toastKey('toast.inspectionFound');if(zonesSeen.length>=8){award('Atlas Complete');toastKey('toast.atlasComplete');}}}
 var WORK_DOMAINS={'echo-ai-assistant':'ai','seo-geo-audit-toolkit':'seo','phishing-awareness-trainer':'cyber','social-media-planner':'social','crm-pipeline-dashboard':'crm','ai-workflow-automation':'ai','campaign-roi-calculator':'social','ai-support-copilot':'ai','soc-log-triage':'cyber','atlas-runner':'game-dev'};
 function seeWork(slug,domain){if(!slug||!WORK_DOMAINS[slug])return;syncWorkshops();if(workSeen.indexOf(slug)<0){workSeen.push(slug);jstore('atlas-workshops',workSeen);renderHUD();toastKey('toast.workshopVisited',{workshop:workLabel(slug)});award('Workshop Visitor');if(domainsSeen.length>=4)award('All Domains');if(workSeen.length>=10)toastKey('toast.allWorkshops');}}
-window.addEventListener('storage',function(e){if(e.key==='atlas-workshops'||e.key==='atlas-domains')renderHUD();});
+window.addEventListener('storage',function(e){if(!e.key||e.key.indexOf('atlas-')===0)renderHUD();});
 window.addEventListener('pageshow',function(){renderHUD();});
+window.addEventListener('focus',function(){renderHUD();});
 document.addEventListener('visibilitychange',function(){if(!document.hidden)renderHUD();});
 renderHUD();
 var hudClose=document.getElementById('hudClose');if(hudClose)hudClose.addEventListener('click',function(){if(hud)hud.classList.remove('show');sstore('atlas-hud-off','1');});
@@ -209,9 +269,9 @@ var ring=document.getElementById('cursorRing');if(ring){ring.hidden=false;docume
   if(state.loading)return Promise.resolve(false);
   state.loading=true;state.error=null;setPill('loading');
   if(openOnLoad)window.__shivOpenOnLoad=true;
-  return Promise.all([loadStyle('shiv.css?v=9').catch(function(){return true;}),loadScript('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',6000).then(function(){state.three=true;},function(){state.three=false;})])
-   .then(function(){if(state.three&&document.getElementById('hero-canvas'))return loadScript('hero.js?v=9',4000).catch(function(){return true;});return true;})
-   .then(function(){return loadScript('shiv.js?v=9',8000);})
+  return Promise.all([loadStyle('shiv.css?v=10').catch(function(){return true;}),loadScript('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',6000).then(function(){state.three=true;},function(){state.three=false;})])
+   .then(function(){if(state.three&&document.getElementById('hero-canvas'))return loadScript('hero.js?v=10',4000).catch(function(){return true;});return true;})
+   .then(function(){return loadScript('shiv.js?v=10',8000);})
    .then(function(){state.loaded=true;state.loading=false;document.documentElement.classList.add('shiv-loaded');if(pill)pill.remove();return true;})
    .catch(function(e){state.loading=false;state.error=String(e&&e.message||e);setPill('paused');return false;});
  }

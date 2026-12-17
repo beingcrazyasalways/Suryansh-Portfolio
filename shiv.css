@@ -241,3 +241,41 @@
 @media(max-width:420px){.shiv-stage{width:72px;height:96px}.shiv-stage.talking,.shiv-stage.hero-mode{width:88px;height:118px}}
 @media(min-width:1601px){.shiv-stage{width:92px;height:124px}.shiv-stage.talking,.shiv-stage.hero-mode{width:112px;height:150px}}
 @media(max-height:560px){.shiv-panel{height:calc(var(--shiv-vvh) - 88px);max-height:calc(var(--shiv-vvh) - 88px)}}
+
+/* ===== v10.1: Shiv above dock, iPad size, sitting shadow, speaking ring, panel breakpoints ===== */
+#shiv-root{z-index:112}
+.shiv-stage{cursor:grab}
+.shiv-stage.dragging{cursor:grabbing}
+.shiv-canvas-host{touch-action:none}
+.shiv-stage.sitting::before{content:"";position:absolute;left:18%;right:18%;bottom:33%;height:10px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.35),transparent 70%);pointer-events:none}
+.shiv-stage.speaking{filter:drop-shadow(0 0 6px var(--accent,#E9A13B))}
+.shiv-stage.speaking::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--accent,#E9A13B);opacity:.7;animation:shivSpeakPulse 1s ease-in-out infinite;pointer-events:none}
+@keyframes shivSpeakPulse{0%,100%{transform:scale(.96);opacity:.45}50%{transform:scale(1.04);opacity:.85}}
+@media(prefers-reduced-motion:reduce){.shiv-stage.speaking::after{animation:none}}
+.shiv-bubble{pointer-events:none}
+.shiv-bubble .shiv-bubble-x,.shiv-bubble .shiv-bubble-ask{pointer-events:auto}
+.shiv-bubble-ask{display:inline-block;margin-top:6px;font-weight:700;color:var(--accent,#E9A13B);text-decoration:none}
+.shiv-speak-status{font-size:.8rem;color:var(--accent,#E9A13B);min-height:1.1em;padding:2px 12px}
+.shiv-note{max-height:none;overflow:visible}
+.shiv-log{padding-top:10px}
+.shiv-grab{display:none;width:44px;height:5px;border-radius:3px;background:var(--muted,#888);margin:8px auto 2px;cursor:grab;touch-action:none}
+.shiv-expand{min-width:44px;min-height:44px}
+@media(min-width:768px) and (max-width:1024px){.shiv-stage{width:82px;height:110px}.shiv-stage.talking{width:98px;height:132px}}
+/* shiv.html chat card breakpoints (panel lives only there) */
+#shiv-page .shiv-panel{position:relative;right:auto;bottom:auto;width:100%;max-height:none}
+@media(max-width:480px){#shiv-page .shiv-panel{height:min(78dvh,640px)}#shiv-page .shiv-grab{display:block}}
+@media(min-width:481px) and (max-width:767px){#shiv-page .shiv-panel{width:min(480px,calc(100vw - 16px));height:min(600px,calc(100dvh - 96px));margin:0 auto}}
+@media(min-width:768px) and (max-width:1024px){#shiv-page .shiv-panel{width:400px;height:min(620px,calc(100dvh - 88px))}}
+@media(min-width:1025px){#shiv-page .shiv-panel{width:420px;height:min(640px,calc(100dvh - 96px))}#shiv-page .shiv-panel.wide{width:560px}}
+@media(min-width:1601px){#shiv-page .shiv-panel{width:480px;font-size:17px}#shiv-page .shiv-panel button,#shiv-page .shiv-panel input{min-height:52px}}
+@media(max-height:480px) and (orientation:landscape){#shiv-page .shiv-panel{height:min(92dvh,520px)}#shiv-page .shiv-head{padding:4px 10px}}
+#shiv-stage-mount{display:flex;justify-content:center;padding:8px 0 4px}
+#shiv-stage-mount .shiv-stage{width:240px;height:320px;position:relative}
+@media(min-width:1025px){#shiv-stage-mount .shiv-stage{width:315px;height:420px}}
+@media(max-width:480px){#shiv-stage-mount .shiv-stage{width:180px;height:240px}}
+.shiv-page-wrap{max-width:1100px;margin:0 auto;padding:90px 16px 40px}
+.shiv-page-grid{display:grid;gap:20px;justify-items:center}
+@media(min-width:900px){.shiv-page-grid{grid-template-columns:1fr 1fr;align-items:start}}
+.shiv-page-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.shiv-page-title{font-size:clamp(1.6rem,4vw,2.4rem);margin:10px 0 4px}
+.shiv-page-sub{color:var(--muted,#666);margin:0 0 8px}

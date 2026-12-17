@@ -276,3 +276,20 @@ html[lang="ja"] .dock-label{letter-spacing:0}
 @media(max-height:560px){.dock-menu{max-height:calc(100dvh - 88px)}}
 @media(pointer:coarse){.dock-item{transform:none!important}}
 @media(prefers-reduced-motion:reduce){.dock-item{transform:none!important;transition:none}.dock-tip{transition:none}}
+
+/* ===== v10.1: dock auto-hide, HUD compact, zone grid, JA hero ===== */
+.dock{transition:transform .25s ease,opacity .25s ease}
+.dock.dock-hidden{transform:translate(-50%,-160%)!important;opacity:0;pointer-events:none}
+.dock-topstrip{position:fixed;top:0;left:0;right:0;height:28px;z-index:111;pointer-events:none}
+.dock-topstrip.active{pointer-events:auto}
+@media(prefers-reduced-motion:reduce){.dock{transition:none}}
+html[lang="ja"] .hero{padding-top:150px}
+@media(max-width:700px){
+ .hud{flex-wrap:wrap;white-space:normal;row-gap:2px;column-gap:10px;max-width:calc(100vw - 170px);border-radius:18px;padding:6px 12px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+ .hud>*{flex:0 0 auto}
+ .mapboard{padding-bottom:110px}
+}
+.mapboard .map-list{display:grid;gap:10px}
+.mapboard .map-list .zone-btn{min-width:0;width:100%}
+@media(min-width:421px) and (max-width:700px){.mapboard .map-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:420px){.mapboard .map-list{grid-template-columns:minmax(0,1fr)!important}}
