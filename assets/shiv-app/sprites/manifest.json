@@ -1,0 +1,239 @@
+{
+ "canvas": {
+  "w": 248,
+  "h": 446
+ },
+ "baseline": 429,
+ "states": {
+  "idle": {
+   "frames": 16,
+   "source": "1350",
+   "scale": 0.991,
+   "mouth": [
+    124,
+    90
+   ],
+   "mouthFrame": 0,
+   "keys": [
+    0,
+    1,
+    3,
+    5
+   ],
+   "strip": "idle.webp"
+  },
+  "count": {
+   "frames": 24,
+   "source": "1351",
+   "scale": 0.99,
+   "mouth": [
+    128,
+    93
+   ],
+   "mouthFrame": 0,
+   "keys": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "strip": "count.webp",
+   "bridge": "bridge-count.webp"
+  },
+  "present": {
+   "frames": 24,
+   "source": "1352",
+   "scale": 0.984,
+   "mouth": [
+    125,
+    94
+   ],
+   "mouthFrame": 0,
+   "keys": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "strip": "present.webp",
+   "bridge": "bridge-present.webp"
+  },
+  "hop": {
+   "frames": 16,
+   "source": "1353",
+   "scale": 0.988,
+   "mouth": [
+    120,
+    94
+   ],
+   "mouthFrame": 3,
+   "keys": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "strip": "hop.webp",
+   "bridge": "bridge-hop.webp"
+  },
+  "celebrate": {
+   "frames": 16,
+   "source": "1354",
+   "scale": 0.991,
+   "mouth": [
+    128,
+    106
+   ],
+   "mouthFrame": 2,
+   "keys": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "strip": "celebrate.webp",
+   "bridge": "bridge-celebrate.webp"
+  },
+  "think": {
+   "frames": 24,
+   "source": "1355",
+   "scale": 0.991,
+   "mouth": [
+    124,
+    93
+   ],
+   "mouthFrame": 2,
+   "keys": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "strip": "think.webp",
+   "bridge": "bridge-think.webp"
+  },
+  "thumbsup": {
+   "frames": 16,
+   "source": "1356",
+   "scale": 0.988,
+   "mouth": [
+    124,
+    99
+   ],
+   "mouthFrame": 0,
+   "keys": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "strip": "thumbsup.webp",
+   "bridge": "bridge-thumbsup.webp"
+  },
+  "wave": {
+   "frames": 16,
+   "source": "1357",
+   "scale": 0.99,
+   "mouth": [
+    126,
+    90
+   ],
+   "mouthFrame": 0,
+   "keys": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "strip": "wave.webp",
+   "bridge": "bridge-wave.webp"
+  },
+  "speak": {
+   "frames": 24,
+   "source": "1358",
+   "scale": 0.991,
+   "mouth": [
+    130,
+    96
+   ],
+   "mouthFrame": 0,
+   "keys": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "openness": [
+    1.0,
+    0.86,
+    0.72,
+    0.59,
+    0.45,
+    0.37,
+    0.29,
+    0.2,
+    0.12,
+    0.14,
+    0.15,
+    0.16,
+    0.18,
+    0.16,
+    0.15,
+    0.14,
+    0.12,
+    0.2,
+    0.29,
+    0.37,
+    0.45,
+    0.59,
+    0.73,
+    0.86
+   ],
+   "strip": "speak.webp",
+   "bridge": "bridge-speak.webp"
+  },
+  "listen": {
+   "frames": 24,
+   "source": "1359",
+   "scale": 1.038,
+   "mouth": [
+    126,
+    93
+   ],
+   "mouthFrame": 0,
+   "keys": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "strip": "listen.webp",
+   "bridge": "bridge-listen.webp"
+  }
+ },
+ "mouths": {
+  "w": 29,
+  "h": 17,
+  "dy": -7
+ },
+ "blink": {
+  "w": 57,
+  "h": 16,
+  "eyeDy": -39,
+  "off": [
+   1,
+   -3
+  ]
+ },
+ "fps": 24
+}
