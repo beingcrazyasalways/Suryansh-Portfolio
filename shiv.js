@@ -5,7 +5,7 @@
 (function(){
 "use strict";
 var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(window.matchMedia){try{window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',function(e){reduced=e.matches;if(spriteEngine)spriteEngine.setReduced(reduced);});}catch(e){}}
+if(window.matchMedia){try{window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',function(e){reduced=e.matches;_lastSpriteSig='';if(spriteEngine)spriteEngine.setReduced(reduced);});}catch(e){}}
 var isMobile=function(){return window.innerWidth<=700;};
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
 function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){return null;}}
@@ -18,12 +18,12 @@ en:{
  'ui.greet':"Hi! I'm Suryansh — well, Shiv, my virtual self. Ask me anything about my work!",
  'ui.greetSub':"I can talk about my projects, skills and experience — or walk you around the Atlas. Type your question below.",
  'ui.note':"I'm Shiv — my virtual self, scripted from my verified CV facts. For anything else, talk to the real me on email.",
- 'ui.privacy':"Voice answers use my own recorded clips; the mic uses your browser's speech recognition only while you tap it. Shiv stores no audio.",
+ 'ui.privacy':"Shiv answers in text with gestures for now — voice answers are coming soon. Shiv stores no audio.",
  'ui.voiceOn':'Voice: On','ui.voiceOff':'Voice: Off','ui.modeText':'Chat mode','ui.musicOn':'Background music on','ui.musicOff':'Background music off','ui.music':'Music','ui.modeVoice':'Voice mode','ui.modeHint':'Type your question — Shiv answers in text with gestures.','ui.modeTextNote':'Chat mode: silent, typing only.','ui.voiceHint':'Voice mode is on — tap the mic to speak. Shiv answers in my own recorded voice; questions without a recording get a text answer.','ui.silentTip':'Tip: if you can\u2019t hear Shiv, check your device isn\u2019t on silent.','ui.voiceInputUnsupported':'Voice input isn\u2019t supported in this browser — type your question and Shiv will still answer out loud.','ui.voiceOutputUnsupported':'Spoken answers aren\u2019t available in this browser, so Shiv will reply in text.','ui.audioRetry':'Sound couldn\u2019t start in this browser. Tap retry to enable Shiv\u2019s voice.','ui.retry':'Retry sound','ui.musicTitle':'Background music','ui.mic':'Voice input','ui.listening':'Listening… speak now',
  'ui.micDenied':"I couldn't access the microphone — no problem, typing works just as well.",
  'ui.micUnsupported':"Voice input isn't supported in this browser — typing works just as well.",
  'ui.micError':"I didn't catch that. Try again, or type your question.",
- 'ui.thinking':'Shiv is thinking…','ui.collapse':'Minimise Shiv','ui.close':'Hide Shiv','ui.reopen':'Shiv','ui.openChat':'Chat with Shiv',
+ 'ui.thinking':'Shiv is thinking…','ui.collapse':'Minimise Shiv','ui.close':'Hide Shiv','ui.backHome':'Back to portfolio','ui.reopen':'Shiv','ui.openChat':'Chat with Shiv',
  'ui.speaking':'Shiv is speaking…','ui.voiceAuto':'Shiv voice','ui.retryVoice':'Play my voice','ui.askShiv':'Ask Shiv →','ui.expand':'Expand chat','ui.pageTitle':'Shiv AI — the Virtual Suryansh','ui.pageSub':"I'm Shiv — Suryansh's virtual self. Ask me anything.",'ui.backAtlas':'← Back to the Atlas','ui.dragHint':'Drag Shiv anywhere — tap him to chat',
  'ui.hintMove':'Use \u2190 \u2192 or tap a zone to move Shiv. Click Shiv to chat.',
  'ui.hintSwipe':'Tap a zone to send Shiv there. Tap Shiv to chat.',
@@ -168,12 +168,12 @@ ja:{
  'ui.greet':'こんにちは！スーリヤンシュです——シヴ、私のバーチャルな分身です。私の仕事について何でも聞いてください！',
  'ui.greetSub':'プロジェクト、スキル、職務経験についてお答えできます。アトラスの案内もお任せください。下に入力してください。',
  'ui.note':"私はシヴ、私のバーチャルな分身で、確認済みのCV情報に基づいて作られています。その他のご質問はメールでどうぞ。",
- 'ui.privacy':"音声回答は私自身の録音クリップを使用します。マイクはタップ中のみブラウザの音声認識を使います。シヴは音声を保存しません。",
- 'ui.voiceOn':'音声：オン','ui.voiceOff':'音声：オフ','ui.modeText':'チャットモード','ui.musicOn':'BGM オン','ui.musicOff':'BGM オフ','ui.music':'音楽','ui.modeVoice':'音声モード','ui.modeHint':'話す方がお好みですか？音声モードに切り替えてください。','ui.modeTextNote':'チャットモード：無音、入力のみです。','ui.voiceHint':'音声モードがオンです。マイクをタップして話してください。日本語では現在テキストでお答えします（日本語の音声は準備中です）。','ui.silentTip':'ヒント：シヴの声が聞こえない場合は、端末が消音になっていないか確認してください。','ui.voiceInputUnsupported':'このブラウザでは音声入力に対応していません。質問を入力してください。テキストでお答えします。','ui.voiceOutputUnsupported':'このブラウザでは音声での回答に対応していないため、シヴはテキストでお答えします。','ui.audioRetry':'このブラウザで音声を開始できませんでした。再試行をタップしてシヴの声を有効にしてください。','ui.retry':'音声を再試行','ui.musicTitle':'BGM','ui.mic':'音声入力','ui.listening':'聞き取り中…話してください',
+ 'ui.privacy':"現在はテキストとジェスチャーでお答えします。音声での回答は準備中です。シヴは音声を保存しません。",
+ 'ui.voiceOn':'音声：オン','ui.voiceOff':'音声：オフ','ui.modeText':'チャットモード','ui.musicOn':'BGM オン','ui.musicOff':'BGM オフ','ui.music':'音楽','ui.modeVoice':'音声モード','ui.modeHint':'質問を入力してください。シヴはテキストとジェスチャーで答えます。','ui.modeTextNote':'チャットモード：無音、入力のみです。','ui.voiceHint':'音声モードがオンです。マイクをタップして話してください。日本語では現在テキストでお答えします（日本語の音声は準備中です）。','ui.silentTip':'ヒント：シヴの声が聞こえない場合は、端末が消音になっていないか確認してください。','ui.voiceInputUnsupported':'このブラウザでは音声入力に対応していません。質問を入力してください。テキストでお答えします。','ui.voiceOutputUnsupported':'このブラウザでは音声での回答に対応していないため、シヴはテキストでお答えします。','ui.audioRetry':'このブラウザで音声を開始できませんでした。再試行をタップしてシヴの声を有効にしてください。','ui.retry':'音声を再試行','ui.musicTitle':'BGM','ui.mic':'音声入力','ui.listening':'聞き取り中…話してください',
  'ui.micDenied':'マイクにアクセスできませんでした。入力でのご質問でも問題ありません。',
  'ui.micUnsupported':'このブラウザでは音声入力に対応していません。入力でのご質問でも問題ありません。',
  'ui.micError':'うまく聞き取れませんでした。もう一度お試しいただくか、入力でご質問ください。',
- 'ui.thinking':'シヴが考え中…','ui.collapse':'シヴを小さくする','ui.close':'シヴを隠す','ui.reopen':'シヴ','ui.openChat':'シヴと話す',
+ 'ui.thinking':'シヴが考え中…','ui.collapse':'シヴを小さくする','ui.close':'シヴを隠す','ui.backHome':'ポートフォリオに戻る','ui.reopen':'シヴ','ui.openChat':'シヴと話す',
  'ui.speaking':'シヴが話しています…','ui.voiceAuto':'シヴの声','ui.retryVoice':'声を再生','ui.askShiv':'シヴに聞く →','ui.expand':'チャットを広げる','ui.pageTitle':'Shiv AI — バーチャル・スーリヤンシュ','ui.pageSub':'スーリヤンシュについて何でも聞いてください','ui.backAtlas':'← アトラスへ戻る','ui.dragHint':'シヴはドラッグで移動できます。タップで会話',
  'ui.hintMove':'\u2190 \u2192 キー、またはゾーンをタップしてシヴを移動できます。シヴをクリックすると会話できます。',
  'ui.hintSwipe':'ゾーンをタップするとシヴが移動します。シヴをタップすると会話できます。',
@@ -517,7 +517,7 @@ var chatPill=el('a','shiv-chatpill');chatPill.href='shiv.html';
 var avatarBtn=el('button','shiv-avatar-btn','S');avatarBtn.type='button';avatarBtn.hidden=true;
 var reopenBtn=el('button','shiv-reopen');reopenBtn.type='button';reopenBtn.hidden=true;
 
-var panel=el('section','shiv-panel');panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Shiv assistant');
+var panel=el('section','shiv-panel');panel.hidden=true;panel.setAttribute('role',SHIV_PAGE?'region':'dialog');panel.setAttribute('aria-label','Shiv assistant'); /* D8: shiv.html panel is in-flow page content, not a modal dialog */
 var grab=el('div','shiv-grab');grab.setAttribute('aria-hidden','true');grab.appendChild(el('span','shiv-grab-bar'));
 var head=el('div','shiv-head');
 var hdot=el('span','shiv-dot');
@@ -561,7 +561,7 @@ function syncVoiceAutoUI(){
  voiceAutoBtn.classList.toggle('off',!voiceAutoOn);
  btnVoice.classList.toggle('off',!voiceAutoOn);
  btnVoice.setAttribute('aria-label',t('ui.voiceAuto'));
- btnVoice.innerHTML=(voiceAutoOn?'\uD83D\uDD0A':'\uD83D\uDD07')+'<span class="shiv-voice-label">'+(voiceAutoOn?t('ui.voiceOn'):t('ui.voiceOff'))+'</span>';
+ btnVoice.textContent='';btnVoice.appendChild(document.createTextNode(voiceAutoOn?'\uD83D\uDD0A':'\uD83D\uDD07'));var _vLbl=el('span','shiv-voice-label',voiceAutoOn?t('ui.voiceOn'):t('ui.voiceOff'));btnVoice.appendChild(_vLbl); /* S5: DOM-built, no innerHTML */
 }
 function setVoiceAuto(on){voiceAutoOn=!!on;ls('shiv-voice-auto',on?'on':'off');if(!on)stopSpeaking();syncVoiceAutoUI();}
 voiceAutoBtn.addEventListener('click',function(){setVoiceAuto(!voiceAutoOn);});
@@ -630,7 +630,7 @@ function renderAllText(){
  hsub.textContent=t('ui.tagline');input.placeholder=t('ui.ask');sendBtn.textContent=t('ui.send');
  note.textContent=t('ui.note')+' '+t('ui.privacy');
  btnMin.setAttribute('aria-label',t('ui.collapse'));btnClose.setAttribute('aria-label',t('ui.close'));
- hx.setAttribute('aria-label',t('ui.close'));micBtn.setAttribute('aria-label',t('ui.mic'));
+ hx.setAttribute('aria-label',SHIV_PAGE?t('ui.backHome'):t('ui.close'));micBtn.setAttribute('aria-label',t('ui.mic')); /* D8: on shiv.html hx navigates home */
  canvasHost.setAttribute('aria-label',SHIV_PAGE?t('ui.stageImg'):t('ui.openChat'));avatarBtn.setAttribute('aria-label',t('ui.openChat'));
  if(state.speaking)speakStatus.textContent=t('ui.speaking');else speakStatus.textContent='';
  chatPill.textContent=t('ui.chat');reopenBtn.textContent='✦ '+t('ui.reopen');
@@ -683,7 +683,7 @@ function doAction(a){
  if(a.fn==='theme'){var tg=document.getElementById('themeToggle');if(tg)tg.click();return;}
  if(a.fn==='lang'){if(window.AtlasI18n)window.AtlasI18n.setLang(lang==='ja'?'en':'ja');return;}
 }
-function addTyping(){var m=el('div','shiv-msg bot');var tp=el('span','shiv-typing');tp.appendChild(el('i'));tp.appendChild(el('i'));tp.appendChild(el('i'));m.appendChild(tp);log.appendChild(m);scrollLog();return m;}
+function addTyping(){var m=el('div','shiv-msg bot');var tp=el('span','shiv-typing');tp.setAttribute('aria-hidden','true');tp.appendChild(el('i'));tp.appendChild(el('i'));tp.appendChild(el('i'));m.appendChild(tp);log.appendChild(m);scrollLog();return m;} /* D8: typing dots are decorative */
 
 /* ================= Shared audio (iOS-safe) =================
    One AudioContext for clips-analyser + music, created/resumed only
@@ -706,6 +706,12 @@ function preloadGreeting(){
  try{var a=clipCache.greeting;if(!a){a=new Audio();a.preload='auto';a.src='assets/voice/greeting.mp3';clipCache.greeting=a;}if(a.load)a.load();}catch(e){}
 }
 function unlockAudio(skipMusic){
+ /* D9/S5: music-resume branch first (it may legitimately start music and
+    create the shared context); with voice off and music not started, never
+    create an AudioContext for a text-only session. */
+ if(!skipMusic&&typeof Music!=='undefined'&&Music&&Music.resumeIntent&&!_resumeGuard){_resumeGuard=true;try{Music.resumeIntent();}catch(e){}_resumeGuard=false;}
+ var musicStarted=false;try{musicStarted=!!(typeof Music!=='undefined'&&Music&&Music.getState&&Music.getState().started);}catch(e){}
+ if(!VOICE_ENABLED&&!musicStarted&&!skipMusic)return null;
  var ctx=getSharedAudioContext(true);
  if(ctx&&ctx.state!=='running'){try{var pr=ctx.resume();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}}
  /* unlockAudio is only called from gesture handlers (pointerdown/keydown/taps):
@@ -713,7 +719,6 @@ function unlockAudio(skipMusic){
     instead of waiting for the async ctx.state flip. */
  audioUnlocked=true;
  preloadGreeting();
- if(!skipMusic&&typeof Music!=='undefined'&&Music&&Music.resumeIntent&&!_resumeGuard){_resumeGuard=true;try{Music.resumeIntent();}catch(e){}_resumeGuard=false;}
  return ctx;
 }
 /* CLIP-ONLY VOICE POLICY: Shiv speaks ONLY in Suryansh's recorded clips.
@@ -730,7 +735,13 @@ document.addEventListener('keydown',function(){unlockAudio();},true);
 /* ================= Voice (clip-only; mic input via SpeechRecognition) ================= */
 var Recog=window.SpeechRecognition||window.webkitSpeechRecognition||null;
 var recog=null,recogWatch=null,speakTimer=null,mouthAmp=0;
-var GESTURES={wave:1,celebrate:1,point:1,counting:1,shrug:1,thumbsup:1,clap:1,beckon:1,present:1,think:1};
+/* Gesture modes -> GIF sprite states (animate() mode layer): wave->wave,
+   present->present, point/counting->count, think->think, celebrate->celebrate,
+   listen/listening->listen, thumbsup->thumbsup. Legacy modes shrug->present
+   (1.25x), beckon->wave (1.45x), clap->present (1.7x) stay translated for
+   non-KB callers. No crouch sprite exists: hop/drop landings use the hop
+   state + landing squash -> idle (arriveMotion/dragEnd). */
+var GESTURES={wave:1,celebrate:1,point:1,counting:1,present:1,think:1,listen:1,thumbsup:1,shrug:1,clap:1,beckon:1};
 function setMode(m){
  if(m==='sit'||m==='cling'||m==='hang')m='idle'; /* sitting removed entirely (chibi stand design) */
  if(SHIV_PAGE&&(m==='drop'||m==='climb'||m==='hop'))m='idle'; /* standing poses only on shiv.html */
@@ -746,16 +757,57 @@ function gesture(name,dur){
  setMode(name);
  if(state.mode===name){anim.modeUntil=performance.now()+dur;expireModeFallback(dur+60);}
 }
-var GESTURE_MAP={"pitch60":"wave","whyChange":"think","weakness":"think","yearsExperience":"counting","roleFit.soc":"point","roleFit.frontend":"point","roleFit.wordpress":"point","roleFit.support":"thumbsup","roleFit.sales":"counting","toolBoundary.react":"shrug","toolBoundary.elementor":"shrug","toolBoundary.siem":"think","toolBoundary.cloud":"shrug","japaneseAbility":"wave","currentSalary":"think","salaryRange":"beckon","offersInHand":"thumbsup","commute":"point","relocationBeyondNCR":"think","noticeDetail":"thumbsup","interviewTiming":"beckon","projectWalkthrough":"point","teamwork":"counting","learning":"think","references":"thumbsup","workAuth":"thumbsup","demoHow":"point","who":"wave","why":"thumbsup","hiring":"beckon","salary":"beckon","contact":"beckon","bye":"wave","thanks":"celebrate","achievements":"celebrate","certifications":"counting","education":"point","experience":"counting","availability":"thumbsup","interview":"beckon","fallback":"shrug","private":"shrug","virtual":"wave","why_shiv":"wave","startup":"point","future":"point","response":"thumbsup"};
+/* GIF gesture map (Brain/KB patch, 17 Dec 2026): every KB intent id -> GIF
+   state. This map is the single source of truth; stale entry-level gesture
+   tags on KB entries (thumbs-up/shrug/beckon/thinking) are ignored.
+   Values are GIF states; gestureForIntent adapts them to mode vocabulary:
+   point->mode point (count sprite), COUNT_IDS->mode counting (count sprite,
+   longer hold), listen->mode listen (listen sprite; mic uses mode
+   listening). fallback (synthetic, no map entry) chains present->think. */
+var GESTURE_MAP={
+ "pitch60":"wave","whyChange":"think","weakness":"think","yearsExperience":"point",
+ "roleFit.soc":"point","roleFit.frontend":"point","roleFit.wordpress":"point",
+ "roleFit.support":"point","roleFit.sales":"point",
+ "toolBoundary.react":"present","toolBoundary.elementor":"present",
+ "toolBoundary.siem":"think","toolBoundary.cloud":"present",
+ "japaneseAbility":"wave","currentSalary":"think","salaryRange":"present",
+ "offersInHand":"point","commute":"point","relocationBeyondNCR":"think",
+ "noticeDetail":"point","interviewTiming":"present","projectWalkthrough":"present",
+ "teamwork":"point","learning":"think","references":"point","workAuth":"point",
+ "demoHow":"point",
+ "greeting":"wave","who":"wave","background":"present","education":"point",
+ "experience":"point","kochar":"point","selfemployed":"point","youthcapital":"point",
+ "vidyut":"point","projects":"present",
+ "demo.echo":"point","demo.seo":"point","demo.phishing":"point","demo.social":"point",
+ "demo.crm":"point","demo.workflow":"point","demo.roi":"point","demo.copilot":"point",
+ "demo.soc":"point","demo.atlas":"celebrate","demoTech":"point","roles":"present",
+ "skills":"point","skills.web":"point","skills.ai":"point","skills.seo":"point",
+ "skills.security":"point","skills.support":"point","skills.marketing":"point",
+ "certifications":"point","availability":"point","salary":"present","location":"point",
+ "workstyle":"point","hiring":"present","interview":"present","socials":"wave",
+ "contact":"present","cv":"present","why":"point","github":"point","linkedin":"point",
+ "tour":"present","theme":"point","language":"point","languages":"wave",
+ "game":"celebrate","inspection":"point","debate":"celebrate","hobbies":"wave",
+ "voiceHelp":"listen","thanks":"celebrate","bye":"wave","why_shiv":"wave",
+ "virtual":"wave","achievements":"celebrate","personality":"think","strengths":"point",
+ "startup":"point","future":"point","japanese":"wave","workmode":"point",
+ "response":"point","relocation":"think","securityProjects":"point","tools":"point",
+ "private":"present","followup":"point"
+};
+/* Count-variant ids (point state, count frames): metric/list-shaped answers
+   get the counting mode (same count sprite, longer hold). */
+var COUNT_IDS={"yearsExperience":1,"roleFit.sales":1,"teamwork":1,"experience":1,
+ "kochar":1,"skills":1,"skills.web":1,"skills.ai":1,"skills.seo":1,
+ "skills.security":1,"skills.support":1,"skills.marketing":1,
+ "certifications":1,"strengths":1,"inspection":1,"workstyle":1};
 function gestureForIntent(id){
  if(!id||reduced)return;
- var _ge=null;for(var _gi=0;_gi<KB.length;_gi++)if(KB[_gi].id===id){_ge=KB[_gi];break;}
- if(id==='fallback'){gesture('shrug',1300);gesture('think',1700);return;}
- var _gm=(_ge&&_ge.gesture)||GESTURE_MAP[id];
- if(_gm){gesture(_gm==='thumbs-up'?'thumbsup':_gm==='thinking'?'think':_gm,1500);return;}
- if(id==='skills'||id.indexOf('skills.')===0||id==='strengths'){gesture('counting',2400);return;}
- if(id==='greeting'){gesture('wave',1600);return;}
- if(['projects','game','echo','seo','phishing','social','crm','workflow','roi','copilot','soc','securityProjects'].indexOf(id)>=0){gesture('point',1400);return;}
+ if(id==='fallback'){gesture('present',1300);gesture('think',1700);return;}
+ var _gm=GESTURE_MAP[id];
+ if(_gm){
+  if(COUNT_IDS[id]){gesture('counting',2400);return;}
+  gesture(_gm,1500);return;
+ }
  gesture('point',1100);
 }
 function setSpeaking(on){
@@ -775,7 +827,9 @@ function gentleNod(){if(reduced)return;if(typeof anim!=='undefined'&&anim)anim.n
 function speak(text,opts){
  mouthAmp=0;
  if(lang==='ja'||!VOICE_ENABLED){gentleNod();return false;} /* JA / voice-off text-only: intent gesture + gentle nod, no lip-sync */
- if(!reduced){setMode('point');anim.modeUntil=performance.now()+1100;}
+ /* Voice-on text-only (no clip for this answer): the intent gesture already
+    played via gestureForIntent and expires back to idle. Never enter the
+    speaking/speak state without a playing clip (no fake lip-sync). */
  return false;
 }
 var micStream=null,micMeterTimer=null,micLevel=0;
@@ -873,7 +927,8 @@ function ask(raw,fromChip,opts){
     else if(clipKey)playClip(clipKey);
     else speak(ans.text);
    }else if(lang==='ja'){gentleNod();} /* JA text-only: keep intent gesture + nod */
-   else if(!reduced){setMode('point');anim.modeUntil=performance.now()+1200;}
+   /* EN text-only (incl. VOICE_ENABLED=false): intent gesture already played
+      via gestureForIntent and expires to idle — no point override, no speak */
    resolve({intent:m.id,answer:ans.text,actions:ans.actions});
   },delay);
  });
@@ -904,10 +959,10 @@ chatPill.addEventListener('click',function(){waveAnim();});
 stage.addEventListener('click',function(ev){if(ev.target===btnMin||ev.target===btnClose||ev.target===btnVoice)return;if(dragMoved){dragMoved=false;return;}openChat();});
 if(!SHIV_PAGE){canvasHost.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openChat();}});}
 document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!panel.hidden)closeChat();});
-avatarBtn.addEventListener('click',function(){avatarBtn.hidden=true;stage.hidden=false;chatPill.hidden=false;syncTrail();startFrameLoop();});
-btnMin.addEventListener('click',function(ev){ev.stopPropagation();stage.hidden=true;chatPill.hidden=true;avatarBtn.hidden=false;closeChat();avatarBtn.hidden=false;chatPill.hidden=true;syncTrail();});
-btnClose.addEventListener('click',function(ev){ev.stopPropagation();stage.hidden=true;chatPill.hidden=true;avatarBtn.hidden=true;closeChat();reopenBtn.hidden=false;ss('shiv-off','1');});
-reopenBtn.addEventListener('click',function(){reopenBtn.hidden=true;stage.hidden=false;chatPill.hidden=false;ss('shiv-off','');syncTrail();startFrameLoop();waveAnim();});
+avatarBtn.addEventListener('click',function(){avatarBtn.hidden=true;stage.hidden=false;chatPill.hidden=false;syncTrail();startFrameLoop();if(!SHIV_PAGE)canvasHost.focus();});
+btnMin.addEventListener('click',function(ev){ev.stopPropagation();stage.hidden=true;chatPill.hidden=true;avatarBtn.hidden=false;closeChat();avatarBtn.hidden=false;chatPill.hidden=true;syncTrail();avatarBtn.focus();}); /* D8: explicit focus on show */
+btnClose.addEventListener('click',function(ev){ev.stopPropagation();stage.hidden=true;chatPill.hidden=true;avatarBtn.hidden=true;closeChat();reopenBtn.hidden=false;ss('shiv-off','1');reopenBtn.focus();});
+reopenBtn.addEventListener('click',function(){reopenBtn.hidden=true;stage.hidden=false;chatPill.hidden=false;ss('shiv-off','');syncTrail();startFrameLoop();waveAnim();if(!SHIV_PAGE)canvasHost.focus();});
 if(ss('shiv-off')==='1'){stage.hidden=true;chatPill.hidden=true;reopenBtn.hidden=false;}
 /* Hint pill: the ONLY homepage text near Shiv. No dialogue, no ask link,
    no close button — a small non-interactive pill above his head. */
@@ -954,7 +1009,7 @@ var webglStatus='img2d';
    by the Shiv Engine module (assets/shiv-app/). No redrawn model. */
 var spriteEngine=null;
 function buildSpriteStage(){
- var wrap=document.createElement('div');wrap.className='sprite-wrap';
+ var wrap=document.createElement('div');wrap.className='sprite-wrap';wrap.setAttribute('aria-hidden','true'); /* D8: decorative sprite, host carries the label */
  wrap.style.aspectRatio='100 / 180';
  var cv=document.createElement('canvas');cv.className='shiv-sprite';cv.width=100;cv.height=180;cv.setAttribute('aria-hidden','true');
  wrap.appendChild(cv);
@@ -968,7 +1023,8 @@ function initThree(){
   canvasHost.textContent='';
   var stageEl=buildSpriteStage();
   canvasHost.appendChild(stageEl);
-  spriteEngine=ShivEngine.create(parts.canvas,{sprites:'assets/shiv-app/sprites/',manual:true,reduced:reduced,hiRes:false /* single-rendition 248px manifest: hi files do not exist */});
+  spriteEngine=ShivEngine.create(parts.canvas,{sprites:'assets/shiv-app/sprites/',manual:true,reduced:reduced,hiRes:false,preload:HOLO_HOME?['wave']:['speak','wave','present'],maxDecodedBytes:4*1024*1024,evictOnIdle:HOLO_HOME,onError:function(){staticFallbackShiv();}}); /* D3: hologram homepage preloads wave only (no unused speak/present); S3: invalid manifest -> static fallback */
+  setTimeout(function(){if(spriteEngine&&!spriteEngine.isReady())staticFallbackShiv();},4000); /* S3 watchdog: never an empty stage */
   three={root:stageEl,zoom:6.2,orbitYaw:0,orbitPitch:0,lastOrbit:0,_zoomTouched:false,turn:1,turnTarget:1,hairLag:0,lidO:0,expr:{browY:0,eyeY:1}};
   webglStatus='sprite2d';
   resizeThree();
@@ -1012,6 +1068,8 @@ function fallback2D(){
 function ease(t){return 1-Math.pow(1-t,3);}
 function lerpAngle(a,b,t){var d=(b-a)%(Math.PI*2);if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;return a+d*t;}
 var lastFrame=0;
+var _lastSpriteSig='',_lastSpriteAt=0,_lastSpeakingFlag=null;
+var stageVisible=true; /* D7: offscreen pause (IntersectionObserver below) */
 var perfState={fps:60,pixelRatio:1,lowSince:0,frame:0,lastRenderMs:0};
 var _dustAt=0;
 function maybeDust(){
@@ -1025,7 +1083,7 @@ function animate(ts,fromLoop){
   if(document.hidden||stage.hidden){setTimeout(function(){requestAnimationFrame(animate);},400);return;}
   requestAnimationFrame(animate);
  }
- if(document.hidden||stage.hidden)return;
+ if(document.hidden||stage.hidden||!stageVisible)return; /* D7 pause: hidden/minimised/offscreen */
  var rawDt=(ts-lastFrame)/1000;var dt=Math.min(rawDt,.05);if(!(dt>0))dt=.016;lastFrame=ts;anim.t+=dt;
  perfState.frame++;
  if(rawDt>0&&rawDt<.5)perfState.fps=perfState.fps*.92+(1/rawDt)*.08;
@@ -1055,12 +1113,15 @@ function animate(ts,fromLoop){
  var headCounter=(1-Math.abs(three.turn))*4*(three.turn<0?-1:1); /* head counter-rotates through the flip */
  var faceShift=Math.max(-1,Math.min(1,yaw))*3.2;
  /* sprite state selection: modes + KB gestures map onto the GIF states.
-    Gesture map: counting->count, thumbsup->thumbsup, shrug->present(1.25x),
-    beckon->wave(1.45x), clap->present(1.7x fast pingpong), point->count. */
+    Gesture map: point/counting->count, present->present, think->think,
+    celebrate->celebrate, listen/listening->listen, wave->wave,
+    thumbsup->thumbsup; legacy shrug->present(1.25x), beckon->wave(1.45x),
+    clap->present(1.7x fast pingpong). The speak state is gated to real clip
+    playback: voice off or JA never selects it (no fake lip-sync). */
  var gestureName=(anim.gesture&&now<anim.gesture.until)?anim.gesture.name:null;
- function gestureState(g){var m={counting:['count',1],shrug:['present',1.25],thumbsup:['thumbsup',1],wave:['wave',1],beckon:['wave',1.45],clap:['present',1.7]};return m[g]||null;}
+ function gestureState(g){var m={point:['count',1],counting:['count',1],present:['present',1],think:['think',1],celebrate:['celebrate',1],listen:['listen',1],listening:['listen',1],shrug:['present',1.25],thumbsup:['thumbsup',1],wave:['wave',1],beckon:['wave',1.45],clap:['present',1.7]};return m[g]||null;}
  var st='idle',rate=1,bobY=reduced?0:Math.sin(t*1.8)*0.8,leanDeg=Math.max(-1,Math.min(1,yaw))*2.2;
- if(mode==='speaking'){var gs=gestureName?gestureState(gestureName):null;if(gs){st=gs[0];rate=gs[1];}else st='speak';bobY+=reduced?0:Math.sin(t*2.1)*1.2;}
+ if(mode==='speaking'){var gs=gestureName?gestureState(gestureName):null;if(gs){st=gs[0];rate=gs[1];}else st=(VOICE_ENABLED&&lang!=='ja')?'speak':'idle';bobY+=reduced?0:Math.sin(t*2.1)*1.2;}
  else if(mode==='walk'){st='hop';anim.walkPhase+=dt*9;bobY-=Math.abs(Math.sin(anim.walkPhase))*3;maybeDust();}
  else if(mode==='climb'||mode==='drop'||mode==='held'){st='hop';bobY+=reduced?0:Math.sin(t*7)*2;}
  else if(mode==='hop'){st='hop';}
@@ -1068,7 +1129,7 @@ function animate(ts,fromLoop){
  else if(mode==='wave'){st='wave';}
  else if(mode==='celebrate'||mode==='finale'){st='celebrate';bobY-=Math.abs(Math.sin(t*2.4))*3;}
  else if(mode==='think'){st='think';}
- else if(mode==='listening'){st='listen';}
+ else if(mode==='listening'||mode==='listen'){st='listen';}
  else if(mode==='point'||mode==='counting'){st='count';}
  else if(mode==='shrug'){st='present';rate=1.25;}
  else if(mode==='thumbsup'){st='thumbsup';}
@@ -1085,9 +1146,17 @@ function animate(ts,fromLoop){
  var zoomScale=SHIV_PAGE?(1.18-(three.zoom-3.4)/4.6*.32):1;
  var zoomDrop=SHIV_PAGE?Math.max(0,(zoomScale-1))*70:0;
  if(spriteEngine){
-  spriteEngine.setState(st,{rate:rate});
-  spriteEngine.setSpeaking(state.speaking?function(){return envMouth;}:null);
-  spriteEngine.render(now,envMouth,{bobY:(bobY+zoomDrop)*1.3,squashX:sq,squashY:sqy,leanDeg:leanDeg,zoom:zoomScale});
+  /* D7 fps accumulator: render on frame ticks (idle 12fps, gestures 24fps),
+     immediately when state/fx buckets change; under reduced motion render
+     only when the visual signature changes (truly static otherwise). */
+  var _sig=st+'|'+rate+'|'+(state.speaking?1:0)+'|'+Math.round(envMouth*20)+'|'+Math.round((bobY+zoomDrop)*2)+'|'+Math.round(leanDeg*5)+'|'+Math.round(zoomScale*100)+'|'+Math.round(sq*50)+'|'+Math.round(sqy*50);
+  var _interval=(st==='idle'&&!state.speaking)?83:42;
+  if(reduced?_sig!==_lastSpriteSig:(_sig!==_lastSpriteSig||now-_lastSpriteAt>=_interval)){
+   _lastSpriteSig=_sig;_lastSpriteAt=now;
+   spriteEngine.setState(st,{rate:rate});
+   spriteEngine.setSpeaking(state.speaking?function(){return envMouth;}:null);
+   spriteEngine.render(now,envMouth,{bobY:(bobY+zoomDrop)*1.3,squashX:sq,squashY:sqy,leanDeg:leanDeg,zoom:zoomScale});
+  }
  }
  perfState.lastRenderMs=0;
 }
@@ -1101,6 +1170,22 @@ function clampPos(x,y){var sz=stageSize(),vw=window.innerWidth||1024,vh=window.i
 var ZONES=[{sel:'#story',key:'story'},{sel:'#projects',key:'projects'},{sel:'#experience',key:'experience'},{sel:'#trophies',key:'trophies'},{sel:'#skills',key:'skills'},{sel:'#library',key:'library'},{sel:'#inspection',key:'inspection'},{sel:'#faq',key:'faq'}];
 var holoNextWave=0;
 var roam={x:0,y:0,fromX:0,fromY:0,targetX:0,targetY:0,start:0,dur:0,state:'attached',kind:'idle',anchor:null,sectionIdx:-1,pendingSection:null,attachedSince:0,nextRoam:0,settleAt:0,lastScrollAt:0,paused:false,token:0,onArrive:null,yaw:.18,roll:0,facePanelLeft:false,squashT:0,lastDwellCheck:0,frameStarted:false};
+/* F2 fix (v8.3 QA HD1): spawnStar read/wrote starsCollected but it was
+   never declared, so every zone/marker/dock click threw ReferenceError.
+   Declare it here, seeded from the persisted zone stamps (main.js
+   'atlas-zones' + any already-stamped markers) so discovered zones do
+   not re-sparkle on revisit. */
+var starsCollected={};
+(function(){try{
+ var seen=[];try{seen=JSON.parse(ls('atlas-zones')||'[]')||[];}catch(e){seen=[];}
+ if(!Array.isArray(seen))seen=[];
+ ZONES.forEach(function(z,i){
+  var sec=null;try{sec=document.querySelector(z.sel);}catch(e){}
+  var name=sec?sec.getAttribute('data-zone-section'):null;
+  if(name&&seen.indexOf(name)>=0)starsCollected[i]=1;
+ });
+ document.querySelectorAll('.marker.stamped,.zone-btn.stamped').forEach(function(b){var i=zoneIndexFor(b.getAttribute('data-target'));if(i>=0)starsCollected[i]=1;});
+}catch(e){}})();
 function clampRoam(){if(HOLO_HOME){renderStage();return;}var c=clampPos(roam.x,roam.y);roam.x=c.x;roam.y=c.y;renderStage();}
 function renderStage(){
  if(HOLO_HOME){stage.style.transform='none';stage.dataset.roamState='hologram';stage.dataset.section=String(roam.sectionIdx);if(!hintPill.hidden)positionHint();return;}
@@ -1410,6 +1495,7 @@ function travelTo(i,manual){
  state.zoneIdx=i;roam.sectionIdx=i;state.sectionIdx=i;
  if(manual)state.manualUntil=Date.now()+4500;
  applyZoneAccent(i);spawnStar(i);
+ if(HOLO_HOME){roam.pendingSection=null;renderStage();return;} /* F2: fixed hologram never roams — accent + star only; no anchor/motion work on the nav path, so a zone click can never throw here */
  refreshGeometry();
  var anchor=chooseSitAnchor(i)||chooseEntryAnchor(i,'down');
  if(anchor&&anchorVisible(anchor)){
@@ -1572,14 +1658,17 @@ function roamTick(ts,dt){
  renderStage();
 }
 function frameLoop(ts){
- if(typeof document==='undefined'||document.hidden||!stage||stage.hidden){roam.frameStarted=false;return;} /* paused while minimised/hidden */
+ if(typeof document==='undefined'||document.hidden||!stage||stage.hidden||!stageVisible){roam.frameStarted=false;return;} /* D7: paused while minimised/hidden/offscreen */
  requestAnimationFrame(frameLoop);
  var dt=Math.min((ts-lastRoamTs)/1000,.05);if(!(dt>0))dt=.016;lastRoamTs=ts;
  roamTick(ts,dt);
  if(three)animate(ts,true);
 }
-function startFrameLoop(){if(roam.frameStarted)return;roam.frameStarted=true;lastRoamTs=performance.now();requestAnimationFrame(frameLoop);}
+function startFrameLoop(){if(roam.frameStarted)return;roam.frameStarted=true;lastRoamTs=performance.now();_lastSpriteSig='';requestAnimationFrame(frameLoop);}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)startFrameLoop();});
+/* D7/G-P3: pause the frame loop while the stage is scrolled offscreen
+   (shiv.html mount) or minimised (display:none stops intersecting). */
+if('IntersectionObserver' in window){try{new IntersectionObserver(function(es){var vis=es.some(function(en){return en.isIntersecting;});stageVisible=vis;if(vis)startFrameLoop();},{threshold:0}).observe(stage);}catch(e){}}
 /* ---- events ---- */
 document.addEventListener('click',function(ev){
  var m=ev.target.closest?ev.target.closest('.marker,.zone-btn'):null;
@@ -1638,7 +1727,7 @@ window.addEventListener('online',function(){roam.paused=false;refreshGeometry();
 var foot=document.querySelector('footer');
 if(foot&&'IntersectionObserver' in window){new IntersectionObserver(function(es){if(es[0].isIntersecting){setMode('finale');anim.modeUntil=performance.now()+4000;showHintPill(5000);if(typeof Music!=='undefined'&&Music&&Music.finaleChord)Music.finaleChord();}},{threshold:.25}).observe(foot);}
 var lastBadgeCount=0;try{lastBadgeCount=(JSON.parse(ls('atlas-badges')||'[]')||[]).length;}catch(e){}
-setInterval(function(){try{var n=(JSON.parse(ls('atlas-badges')||'[]')||[]).length;if(n>lastBadgeCount){lastBadgeCount=n;celebrate();if(SHIV_PAGE){playClip('badge');gesture('clap',1400);}}}catch(e){}},1600);
+setInterval(function(){try{var n=(JSON.parse(ls('atlas-badges')||'[]')||[]).length;if(n>lastBadgeCount){lastBadgeCount=n;celebrate();if(SHIV_PAGE){playClip('badge');gesture('celebrate',1400);}}}catch(e){}},1600);
 function syncViewportVars(){
  var vv=window.visualViewport;
  var h=vv?vv.height:(window.innerHeight||768);
@@ -1669,10 +1758,19 @@ function getRoamState(){var sz=stageSize();return{x:Math.round(roam.x),y:Math.ro
 /* ================= Init ================= */
 function clearLoading(){var _ld=document.getElementById('shivLoading');if(_ld)_ld.remove();}
 function staticFallbackShiv(){
- /* rig init failed: show a static chibi Shiv so the page is never empty;
-    chat/voice keep working without animation */
+ /* rig init failed / manifest invalid (S3): show a static Shiv (idle frame 0)
+    so the page is never empty; chat keeps working without animation */
+ if(webglStatus==='static-fallback')return;
  try{
-  canvasHost.textContent='';var _c=document.createElement('canvas');_c.width=100;_c.height=180;_c.style.width='100%';_c.style.height='100%';canvasHost.appendChild(_c);var _im=new Image();_im.onload=function(){_c.getContext('2d').drawImage(_im,0,0,100,180,0,0,100,180);};_im.src='assets/shiv-app/sprites/idle.webp?v=15';
+  if(spriteEngine){try{spriteEngine.destroy();}catch(e){}spriteEngine=null;}
+  /* keep the .sprite-wrap stage (aspect box + layout) and paint into its
+     canvas when present; only rebuild the host when no stage exists */
+  var _c=(parts.canvas&&parts.canvas.parentNode)?parts.canvas:null;
+  if(!_c){canvasHost.textContent='';_c=document.createElement('canvas');_c.width=100;_c.height=180;_c.style.width='100%';_c.style.height='100%';_c.setAttribute('aria-hidden','true');canvasHost.appendChild(_c);}
+  var _im=new Image();
+  _im.onload=function(){try{var _x=_c.getContext('2d');if(_x)_x.drawImage(_im,0,0,100,180,0,0,100,180);}catch(e){}};
+  _im.onerror=function(){var _p=new Image();_p.onload=function(){try{var _x=_c.getContext('2d');if(_x)_x.drawImage(_p,0,0,_p.width,_p.height,0,0,100,180);}catch(e){}};_p.src='assets/shiv-app/sprites/poster.webp?v=16';};
+  _im.src='assets/shiv-app/sprites/idle.webp?v=16';
   webglStatus='static-fallback';
  }catch(e){}
 }
@@ -1785,7 +1883,12 @@ function ensureAnalyser(audio){
 var clipEnvelopes=null,currentClipKey=null;
 function loadEnvelopes(){
  if(clipEnvelopes||typeof fetch!=='function')return;
- try{fetch('assets/voice/envelopes.json?v=15').then(function(r){return r.json();}).then(function(j){clipEnvelopes=j;}).catch(function(){});}catch(e){}
+ try{fetch('assets/voice/envelopes.json?v=16').then(function(r){return r.json();}).then(function(j){
+  /* S2: keep only arrays of finite numbers, clamped 0..1 */
+  var clean=Object.create(null);
+  if(j&&typeof j==='object'){Object.keys(j).forEach(function(k){if(Array.isArray(j[k]))clean[k]=j[k].map(function(v){v=+v;return isFinite(v)?Math.max(0,Math.min(1,v)):0;});});}
+  clipEnvelopes=clean;
+ }).catch(function(){});}catch(e){}
 }
 function driveMouthFromAnalyser(useAnalyser){
  if(clipAmpTimer)clearInterval(clipAmpTimer);
@@ -1794,9 +1897,11 @@ function driveMouthFromAnalyser(useAnalyser){
  clipAmpTimer=setInterval(function(){
   if(!state.speaking){clearInterval(clipAmpTimer);clipAmpTimer=null;mouthAmp=0;return;}
   if(useAnalyser&&analyser&&sharedAudioCtx&&sharedAudioCtx.state==='running'){analyser.getByteTimeDomainData(buf);var sum=0;for(var i=0;i<buf.length;i++){var v=(buf[i]-128)/128;sum+=v*v;}mouthAmp=Math.min(1,Math.sqrt(sum/Math.max(buf.length,1))*3.2);}
-  else if(clipEnvelopes&&currentClipKey&&clipEnvelopes[currentClipKey]&&currentClip){
-   var env=clipEnvelopes[currentClipKey],idx=Math.floor((currentClip.currentTime||0)*20);
-   mouthAmp=env[Math.min(idx,env.length-1)]||0;
+  else if(currentClip){
+   /* S2: prototype-safe lookup; missing/invalid envelope -> mouth closed */
+   var env=(clipEnvelopes&&currentClipKey&&Object.prototype.hasOwnProperty.call(clipEnvelopes,currentClipKey))?clipEnvelopes[currentClipKey]:null;
+   if(!Array.isArray(env)||!env.length){mouthAmp=0;}
+   else{var idx=Math.floor((currentClip.currentTime||0)*20);var _v=env[Math.min(idx,env.length-1)];mouthAmp=isFinite(+_v)?Math.max(0,Math.min(1,+_v)):0;}
   }else{
    var tt=performance.now()/1000,cyc=tt%1.5;
    mouthAmp=cyc<1.05?Math.max(0,Math.min(1,.3+.3*Math.sin(tt*13)+.18*Math.sin(tt*27+1))):0;
@@ -1855,7 +1960,7 @@ stopSpeaking=function(){stopClipOnly();_stopSpeaking();};
 var _ynChips=ynChips;
 ynChips=function(){_ynChips();playClip('hiring_ask');};
 var _hireYes=hireYes;
-hireYes=function(){_hireYes();playClip('hiring_yes');gesture('thumbsup',1100);gesture('celebrate',1500);};
+hireYes=function(){_hireYes();playClip('hiring_yes');gesture('point',1100);gesture('celebrate',1500);};
 var _greeted=false;
 var _openChat=openChat;
 openChat=function(focus){var first=!_greeted;_openChat(focus);if(first){_greeted=true;playClip('greeting');}};
@@ -2013,7 +2118,7 @@ function ynChips(){
  var m=addMsg(t('h.ask'),'bot',null,{key:'h.ask'});m.appendChild(row);scrollLog();
  hire._ynText=m.firstChild;
 }
-function promptHiring(){if(hire.prompted||hire.stage!=='idle')return;hire.prompted=true;hire.stage='asked';ynChips();gesture('beckon',1800);}
+function promptHiring(){if(hire.prompted||hire.stage!=='idle')return;hire.prompted=true;hire.stage='asked';ynChips();gesture('present',1800);}
 function hireYes(){
  hire.stage='offered';
  hireSay(t('h.yesOffer'),[
@@ -2026,6 +2131,7 @@ function hireYes(){
 function hireNo(){
  hire.stage='idle';
  hireSay(t('h.noClose'),[{label:'act.cv',href:'resume.pdf',dl:1},{label:'act.goZone',zone:'#projects'}],{key:'h.noClose'});
+ gesture('present',1400); /* presenting the CV + projects offer */
 }
 function screeningPrompt(){
  var step=SCREEN_STEPS[hire.stepIdx];
@@ -2037,6 +2143,7 @@ function screeningPrompt(){
  var sk=el('button','shiv-act',t('act.skip'));sk.type='button';sk.setAttribute('data-i18n-label','act.skip');
  sk.addEventListener('click',function(){screeningAnswer('',true);});
  row.appendChild(sk);msg.appendChild(row);scrollLog();
+ gesture('listen',2400); /* Shiv listens while awaiting the screening answer */
 }
 function startScreening(){
  hire.stage='screening';hire.stepIdx=0;hire.data={};
@@ -2069,9 +2176,13 @@ function finishScreening(){
  var ml=el('a','shiv-act',t('act.sendMail'));ml.setAttribute('data-i18n-label','act.sendMail');ml.target='_blank';ml.rel='noopener noreferrer';
  hire._summary={card:card,title:title,pre:pre,note:nt,wa:wa,ml:ml};
  refreshSummaryCard();
+ wa.addEventListener('click',function(){celebrate();}); /* celebrate on send tap */
+ ml.addEventListener('click',function(){celebrate();});
  row.appendChild(wa);row.appendChild(ml);card.appendChild(row);
  log.appendChild(card);scrollLog();
  hireSay(t('h.fit'),null,{key:'h.fit'});
+ anim.pendingGesture=null;anim.modeUntil=0;setMode('idle'); /* screening wait over: end the listen pose so present starts now */
+ gesture('present',1600); /* presenting the summary card */
 }
 function refreshSummaryCard(){
  if(!hire._summary)return;

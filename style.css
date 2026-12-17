@@ -280,7 +280,7 @@ html[lang="ja"] .dock-label{letter-spacing:0}
 /* ===== v10.1: dock auto-hide, HUD compact, zone grid, JA hero ===== */
 .dock{transition:transform .25s ease,opacity .25s ease}
 html.dock-hidden .dock{transform:translate(-50%,-160%)!important;opacity:0;pointer-events:none}
-.dock-topstrip{position:fixed;top:0;left:0;right:0;height:44px;z-index:111;pointer-events:none}
+.dock-topstrip{position:fixed;top:0;left:0;right:0;height:44px;z-index:89;pointer-events:none} /* below HUD (z90): when the dock auto-hides, the top-docked HUD slides into this strip's lane (top:10px) and its buttons must stay clickable; the strip still catches top-edge taps everywhere outside the HUD rect */
 .dock-topstrip.active{pointer-events:auto}
 @media(prefers-reduced-motion:reduce){.dock{transition:none}}
 html[lang="ja"] .hero{padding-top:150px}
@@ -309,3 +309,139 @@ html.dock-hidden .dock{visibility:hidden;transition:transform .35s ease,opacity 
 
 .shiv-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sc-toggle{display:inline-flex;align-items:center;gap:8px;margin-top:8px;min-height:44px;cursor:pointer}
+
+/* ===== v8.3 QA: hologram right-lane reservations (HA7 + Layout merge note) =====
+   These rules shape page layout around the fixed hologram corner, so they
+   live in style.css and apply at first paint. They previously sat in
+   shiv.css, which loads lazily with Shiv — the hero/photo shifted when it
+   arrived (CLS). Lane widths are padding-based (font-independent): the
+   widest fixed element in the corner cluster is the chat pill
+   (min-width 152px + right 12px = 164px from the viewport's right edge;
+   stage+controls reach 101px at <=480, 124px at 481-700), so reserving
+   164px+ keeps every hero CTA clear of stage, controls and chat pill at
+   any font or viewport height. */
+@media(max-width:480px){
+ .badge{max-width:calc(100% - 110px)} /* availability pill wraps clear of the hologram lane */
+ .hero-cta{padding-right:164px} /* HA7: CTAs never slide under the hologram cluster */
+ .hero-cta .cv-group{flex:1 1 100%}
+ .hero-cta .cv-group .btn{flex:1 1 0;padding:10px 8px;font-size:.9rem} /* compact CV pair: labels fit 2 lines max inside the lane */
+ /* HA7 (scroll pass-through): block interactive rows reserve the controls
+    lane (controls pill reaches 101px from the right edge) so project,
+    filter, zone and contact buttons never slide under the hologram while
+    scrolling. Text columns keep full width. */
+ .proj-links,.filter-row,.map-list,.contact-grid,p:has(>.btn),p:has(>.cv-group){padding-right:108px}
+ .proj-links .btn,.filter-row .filter-chip{white-space:normal;flex-shrink:1;min-width:0} /* laned rows: buttons shrink+wrap inside the lane, never overflow it */
+ .footer-cta{margin-right:164px} /* footer CTA rect clears the cluster at bottom scroll (margin, not padding: the rect itself must end left of the lane) */
+ footer p:has(>a){padding-right:164px} /* copyright-line links wrap clear of the cluster */
+}
+@media(min-width:481px) and (max-width:700px){
+ .hero-cta{padding-right:172px} /* chat-pill footprint (164px) + 8px safety */
+ .filter-row,.map-list,.contact-grid,p:has(>.btn),p:has(>.cv-group){padding-right:132px} /* controls reach 124px + 8px safety */
+ .proj-links{padding-right:92px} /* 2-col cards: lane measured from the card's content-right edge (controls left edge + 12px margin) */
+ .proj-links .btn,.filter-row .filter-chip{white-space:normal;flex-shrink:1;min-width:0}
+ .footer-cta{margin-right:172px}
+ footer p:has(>a){padding-right:172px}
+}
+/* Grid tracks must never blow out past the container: bare 1fr tracks size
+   to min-content, which pushed 2-col cards off-viewport at 540px (track
+   291px x2 in a 497px container) and defeated the lanes above. */
+.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.process,.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hero-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
+.proj,.card,.stat,.process>div{min-width:0}
+@media(max-width:640px){.grid2,.grid3,.process,.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.grid2,.grid3,.process{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:641px) and (max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:641px) and (max-width:1100px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:901px) and (max-width:1100px){.hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+@media(min-width:701px) and (max-width:1419px){
+ .proj-links,.filter-row{padding-right:148px} /* controls reach 132px + 16px safety */
+ .proj-links .btn,.filter-row .filter-chip{white-space:normal;flex-shrink:1;min-width:0}
+ p:has(>.btn),p:has(>.cv-group){padding-right:148px}
+ .footer-cta{margin-right:148px}
+ footer p:has(>a){padding-right:148px}
+}
+/* tablet/laptop: reserve a right lane so the hologram never covers the hero photo card or its caption */
+@media(min-width:901px) and (max-width:1419px){
+ .photo-frame{width:min(300px,100%);margin-left:auto;margin-right:118px}
+ .drag-hint{padding-right:118px}
+}
+@media(min-width:901px) and (max-width:1000px){
+ .photo-frame{width:min(272px,100%);margin-right:112px}
+}
+
+/* ===== VD#2 polish item 3: zones HUD collision at <=480px =====
+   A bottom-left HUD at 360px always lands on the hero badge / CTA rows at
+   scroll-return (badge y586-668, Start-exploring y704-752 in a 740px
+   viewport; the wrapped HUD was 190x128 at y602 = 12,408px² over the badge).
+   The bottom strip is fully claimed (hologram lane right, hero CTAs left),
+   so at <=480px the HUD docks at the top instead: a slim single-row pill
+   directly under the floating dock (dock bottom edge 78px; HUD top 80px),
+   sliding up to top:10px when the dock auto-hides on scroll down. The hero
+   gains 8px top padding so the eyebrow clears the HUD's bottom edge.
+   HUD x badge/CTA/chat-pill/stage/controls/eyebrow/h1/dock = 0px² at
+   scroll-return. 481px+ keeps the bottom HUD unchanged. */
+@media(max-width:480px){
+ .hero{padding-top:32px}
+ .hud{top:calc(80px + env(safe-area-inset-top,0px));bottom:auto;left:10px;flex-wrap:nowrap;white-space:nowrap;max-width:calc(100vw - 20px);gap:6px;padding:2px 8px;border-radius:999px;font-size:.7rem;transition:transform .35s ease,top .35s ease}
+ .hud>*{flex:0 0 auto}
+ html.dock-hidden .hud{top:calc(10px + env(safe-area-inset-top,0px))}
+}
+
+/* ===== VD#3 note: zones HUD collision at 701-1199px (1024x800) =====
+   In the two-column hero regime (901-1100px: 1.1fr/.9fr) the hero CTA row
+   wraps to two rows (secondary CV pair y727-776 at 1024x800), and the
+   bottom-left HUD (638x58 at y732-790) covered it: HUD x hero-cta =
+   21,648px² at 1024 (30,798px² at 1100, primary CTA included). At 1150px
+   the CTA bottom edge exactly touches the HUD top edge (0px clearance),
+   and the JA hero (padding-top:150px) pushes its badge/CTA band into the
+   bottom HUD at every width >=901px. In the single-column regime below
+   it (701-900px) the same bottom HUD covered the hero photo frame
+   (HUD x photo 19,198px² at 768x800). Raising the bottom HUD cannot
+   work: clearing the secondary CTA row would put it over the primary
+   row. So, like <=480px, the HUD top-docks in this regime: a slim pill
+   (50px tall: 44px targets + 2px padding) directly under the floating
+   dock (dock bottom edge 80px; HUD top 84px), sliding up to top:10px
+   when the dock auto-hides. The hero gains padding-top:48px so the
+   eyebrow (y149) clears the HUD bottom edge (134px) by 15px at every
+   width in range; both are top-anchored, so the clearance is
+   viewport-height independent. EN keeps the bottom HUD at >=1200px
+   (single-row CTA, 52px clearance at 1200x800); JA top-docks at
+   >=1200px too because its taller hero band collides with a bottom HUD
+   even at 1440x900 (HUD x CTA 22,572px² baseline). */
+@media(min-width:701px) and (max-width:1199px){
+ .hero{padding-top:48px}
+ .hud{top:calc(84px + env(safe-area-inset-top,0px));bottom:auto;max-width:calc(100vw - 20px);gap:10px;padding:2px 12px;font-size:.74rem;transition:transform .35s ease,top .35s ease} /* full natural width: the 100vw-280px cap squeezed the pill to 488px at 768px */
+ html.dock-hidden .hud{top:calc(10px + env(safe-area-inset-top,0px))}
+}
+@media(min-width:1200px){
+ html[lang="ja"] .hud{top:calc(84px + env(safe-area-inset-top,0px));bottom:auto;gap:10px;padding:2px 12px;font-size:.74rem;transition:transform .35s ease,top .35s ease}
+ html[lang="ja"].dock-hidden .hud{top:calc(10px + env(safe-area-inset-top,0px))}
+}
+/* ===== VD#4: zones HUD collision at EN 481-700px =====
+   VD#3 top-docked JA in this range but left EN on the bottom HUD, which
+   still covered the hero photo frame at scroll-return (HUD x photo
+   19,328px² at 540x800, 34,963px² at 700x800; HUD x chat pill
+   176px² / 836px²). The single-column hero puts the photo frame's top
+   edge at y704-730, squarely in the wrapped bottom HUD's band
+   (y686-790), and the pill's right edge grazes the chat pill. So EN
+   joins JA in the top-dock regime, using the same slim single-row pill
+   as 701-1199px (50px tall: 44px targets + 2px padding) directly under
+   the floating dock (dock bottom edge 78-80px; HUD top 84px), sliding
+   up to top:10px when the dock auto-hides. The hero gains
+   padding-top:48px so the EN eyebrow (y149) clears the HUD bottom edge
+   (134px) by 15px at every width in range; both are top-anchored, so
+   the clearance is viewport-height independent. JA keeps its taller
+   hero band (padding-top:150px, eyebrow y251) via the more specific
+   html[lang="ja"] .hero rule, and its HUD text fits the same slim
+   pill. The <=700px wrapped-pill rules (flex-wrap, 100vw-170px cap,
+   18px radius) are overridden here; <=480px keeps its own top-dock
+   block above. HUD x photo/chat-pill/stage/controls/dock/eyebrow/
+   h1/badge/CTA = 0px² at scroll-return for EN+JA 481/540/700. */
+@media(min-width:481px) and (max-width:700px){
+ .hero{padding-top:48px}
+ .hud{top:calc(84px + env(safe-area-inset-top,0px));bottom:auto;flex-wrap:nowrap;white-space:nowrap;max-width:calc(100vw - 20px);gap:8px;padding:2px 12px;border-radius:999px;font-size:.74rem;transition:transform .35s ease,top .35s ease}
+ .hud>*{flex:0 0 auto}
+ html.dock-hidden .hud{top:calc(10px + env(safe-area-inset-top,0px))}
+}

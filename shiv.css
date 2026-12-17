@@ -282,7 +282,7 @@
 .shiv-page-title{font-size:clamp(1.6rem,4vw,2.4rem);margin:10px 0 4px}
 .shiv-page-sub{color:var(--muted,#666);margin:0 0 8px}
 /* v11: controls pill BELOW Shiv's feet (never over head/body), offset right past title end */
-.shiv-controls{top:auto!important;bottom:-46px!important;right:-16px!important;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px;opacity:.55;transition:opacity .25s}
+.shiv-controls{top:auto!important;bottom:-46px!important;right:-16px!important;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px;opacity:.9;transition:opacity .25s} /* .9 rest opacity: control glyphs keep >=3:1 non-text contrast (.55 gave 2.4-2.9:1) */
 .shiv-controls:hover,.shiv-controls:focus-within{opacity:1}
 .shiv-stage.controls-below .shiv-controls{bottom:-46px!important}
 /* v11: bubble speaking indicator */
@@ -401,12 +401,104 @@ body.shiv-dragging{user-select:none;-webkit-user-select:none}
 .shiv-stage.holo::before{content:"";position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);width:96%;height:22px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(64,224,255,.5),rgba(64,224,255,0) 70%);pointer-events:none;z-index:0}
 .shiv-stage.holo::after{content:"";position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);width:150%;height:36px;background:linear-gradient(to top,rgba(64,224,255,.30),rgba(64,224,255,0));clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);pointer-events:none;z-index:0}
 @keyframes holoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes holoFlicker{0%,92%,96.5%,100%{opacity:.94}93.5%{opacity:.76}95%{opacity:.87}}
-.shiv-stage.holo-home{position:absolute;right:14px;bottom:calc(88px + env(safe-area-inset-bottom,0px));left:auto;top:auto;width:104px;height:140px;z-index:112;pointer-events:auto}
+@keyframes holoFlicker{0%,92%,96.5%,100%{opacity:.94}93.5%{opacity:.86}95%{opacity:.90}} /* dip floor .86: white-pixel luminance delta .073, below WCAG 2.3.1 general-flash threshold (.10); 1 dip/7s */
+.shiv-stage.holo-home{position:absolute;right:14px;bottom:calc(132px + env(safe-area-inset-bottom,0px));left:auto;top:auto;width:104px;height:140px;z-index:112;pointer-events:auto} /* raised so controls + cone clear the chat pill (was overlapping it) */
 .shiv-stage.holo-home .shiv-controls{bottom:-44px}
-.shiv-stage.holo-home .shiv-name{bottom:-58px}
+.shiv-stage.holo-home .shiv-name{display:none} /* chat pill + host aria-label already name him; the pill overlapped the chat pill */
 #shiv-stage-mount .shiv-stage.holo::after{bottom:-34px;height:44px}
 .shiv-modebar.voice-off{grid-template-columns:1fr 44px}
-@media(max-width:700px){.shiv-stage.holo-home{width:92px;height:124px;bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:700px){.shiv-stage.holo-home{width:92px;height:124px;bottom:calc(128px + env(safe-area-inset-bottom,0px))}}
 @media(min-width:1601px){.shiv-stage.holo-home{width:118px;height:158px}}
-@media(prefers-reduced-motion:reduce){.shiv-stage.holo .sprite-wrap{animation:none;opacity:.97}}
+@media(prefers-reduced-motion:reduce){.shiv-stage.holo .sprite-wrap{animation:none;opacity:.97}.shiv-stage.holo .sprite-wrap::after{opacity:.5}.shiv-stage.holo::before,.shiv-stage.holo::after{transition:none}}
+.shiv-chatpill{min-width:152px;justify-content:center} /* reserve width: late i18n text must not grow the pill (CLS) */
+
+/* ===== G2 layout fixes (hologram re-audit): CTA clearance, glow clip, small screens, photo lane, shiv.html 100dvh fit, first-frame placeholder ===== */
+/* 1+2: homepage hologram clears the fixed "Chat with Shiv" CTA (CTA top edge = 56px from viewport bottom).
+   Name pill removed on homepage (the CTA + hint identify Shiv; the host's aria-label carries the name for AT).
+   Controls sit fully below the stage (52px pill, 44px targets kept) with their bottom edge 80px up = 24px clear of the CTA.
+   right:30px + 120% cone + 18px outer blur keep the glow inside the viewport. */
+.shiv-stage.holo-home{right:30px;bottom:calc(132px + env(safe-area-inset-bottom,0px));width:104px;height:140px}
+.shiv-stage.holo-home .shiv-name{display:none}
+.shiv-stage.holo-home .shiv-controls{bottom:-52px!important;right:auto!important;left:50%;transform:translateX(-50%)}
+.shiv-stage.holo .sprite-wrap{filter:drop-shadow(0 0 10px rgba(64,224,255,.55)) drop-shadow(0 0 18px rgba(64,224,255,.28)) brightness(1.06) saturate(1.08)}
+.shiv-stage.holo::after{width:120%;bottom:-26px;height:32px}
+/* 6: first-frame placeholder — materialising glow column behind the sprite until the first frame paints
+   (the engine also paints assets/shiv-app/sprites/poster.webp, idle frame 0, before the strip decodes).
+   After load it reads as the hologram's ambient halo, so no swap is needed. */
+.shiv-stage.holo .sprite-wrap{background:radial-gradient(ellipse 70% 52% at 50% 40%,rgba(140,240,255,.26),rgba(140,240,255,0) 72%);background-repeat:no-repeat}
+.shiv-stage.holo .sprite-wrap::before{content:"";position:absolute;left:50%;bottom:8%;transform:translateX(-50%);width:56%;height:72%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(160,245,255,.36),rgba(160,245,255,0) 68%);pointer-events:none;animation:holoMaterialize 1.6s ease-in-out infinite}
+@keyframes holoMaterialize{0%,100%{opacity:.45}50%{opacity:.9}}
+@media(prefers-reduced-motion:reduce){.shiv-stage.holo .sprite-wrap::before{animation:none;opacity:.6}}
+/* 3: small screens — shrink the hologram so it stays below the hero text/availability pill, suppress the hint pill over text */
+@media(max-width:480px){
+ .shiv-stage.holo-home{width:62px;height:84px;right:20px;bottom:calc(118px + env(safe-area-inset-bottom,0px))}
+ .shiv-hint-pill{display:none!important}
+ /* .badge lane rule moved to style.css (v8.3 HA7 merge: page-layout rules must apply at first paint, not when shiv.css lazy-loads) */
+}
+@media(min-width:481px) and (max-width:700px){
+ .shiv-stage.holo-home{width:88px;height:118px;bottom:calc(128px + env(safe-area-inset-bottom,0px))}
+}
+/* 4: tablet/laptop photo lane (.photo-frame/.drag-hint) moved to style.css (v8.3 HA7 merge — zero CLS). */
+/* 5: shiv.html true 100dvh column — header / title / stage (flex:1, min-height:0) / chat (clamped).
+   The mount takes exactly the remaining column space; the stage fills it (46px bottom padding houses the cone),
+   so the full-body character and the chat input are visible without scroll at every width. */
+.shiv-page-wrap{padding:10px 16px 12px}
+.shiv-body{padding-top:0} /* no fixed dock on shiv.html: the dock clearance would push the 100dvh column off-screen */
+#shiv-page section{padding:0} /* zones + chat panel are <section>s; the site-wide section padding (56px×2) was the overflow */
+.shiv-panel{padding:0}
+.shiv-page-wrap>main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.shiv-zone-stage{flex:1 1 auto;min-height:0}
+#shiv-stage-mount{flex:1 1 auto;min-height:0;height:auto;width:min(560px,94vw);padding:4px 0 56px}
+#shiv-stage-mount .shiv-stage{height:100%!important}
+#shiv-root.panel-open #shiv-stage-mount .shiv-stage{height:100%!important}
+#shiv-stage-mount .shiv-controls{bottom:-54px!important;right:8px!important;left:auto;transform:none} /* in the mount's bottom padding, below his feet, level with the zoom buttons */
+.shiv-zone-chat{flex:0 0 auto;height:clamp(340px,46dvh,520px)}
+/* panel internals fit the clamped chat zone: cap the scrollable rows so the form (chat input) is never pushed out */
+#shiv-page .shiv-head{padding:8px 12px}
+#shiv-page .shiv-modebar{padding-top:6px}
+#shiv-page .shiv-mode-hint{padding-top:4px;font-size:.78rem}
+#shiv-page .shiv-chips{max-height:48px}
+#shiv-page .shiv-note{max-height:38px;overflow-y:auto}
+#shiv-page .shiv-form{padding:10px 12px}
+@media(max-width:480px){
+ .shiv-page-wrap{padding:8px 10px 10px}
+ .shiv-zone-chat{height:clamp(310px,45dvh,400px)}
+ .shiv-page-head{gap:8px;flex-wrap:nowrap}
+ .shiv-page-head .btn{padding:8px 8px;font-size:.8rem;white-space:nowrap}
+ .shiv-page-title{font-size:1.35rem}
+ .shiv-page-sub{font-size:.85rem}
+ #shiv-page .shiv-speak-status{padding:0 12px}
+}
+@media(max-height:560px){
+ .shiv-zone-chat{height:clamp(190px,54dvh,280px)}
+ .shiv-page-sub{display:none}
+}
+
+/* ===== VD#2 polish item 2: larger figure in the shiv.html backdrop card at >=1024 =====
+   The stage is flex:1 in the 100dvh column, so the figure grows by giving the
+   stage zone more of the column: chat zone 46dvh -> 38dvh (panel internals
+   trimmed so the log keeps >=~44px and form/input/Send stay in view), the
+   title trims slightly, and the mount narrows 560 -> 500px so the figure
+   carries the card instead of the backdrop. The drag hint stays in flow
+   below the mount (overlaying it would cover the stage-centred controls
+   pill). 360/768 are untouched. Short landscape viewports keep the
+   max-height:560 chat clamp. */
+@media(min-width:1024px){
+ #shiv-stage-mount{width:min(500px,58vw);padding:4px 0 52px}
+ #shiv-stage-mount .shiv-controls{bottom:-52px!important}
+}
+@media(min-width:1024px) and (min-height:561px){
+ .shiv-zone-top .shiv-page-title{font-size:2rem;margin-top:2px}
+ .shiv-page-sub{font-size:.95rem}
+ .shiv-zone-chat{height:clamp(304px,38dvh,450px)}
+ #shiv-page .shiv-head{padding:4px 12px}
+ #shiv-page .shiv-modebar{padding-top:4px}
+ #shiv-page .shiv-mode-btn{min-height:44px}
+ #shiv-page .shiv-mode-hint{padding-top:3px}
+ #shiv-page .shiv-speak-status:empty{min-height:0;padding-top:0;padding-bottom:0}
+ #shiv-page .shiv-log{padding:8px 12px}
+ #shiv-page .shiv-chips{max-height:44px;padding-bottom:6px}
+ #shiv-page .shiv-note{max-height:30px;padding-bottom:8px}
+ #shiv-page .shiv-form{padding:6px 12px}
+ #shiv-page .shiv-input,#shiv-page .shiv-send{min-height:46px}
+}

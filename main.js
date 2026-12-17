@@ -84,7 +84,7 @@ function dockScaleForDistance(d){d=Math.abs(d||0);if(d>=150)return 1;if(d<=50)re
 /* Press Start */
 var ps=document.getElementById('pressStart');
 var forceIntro=/[?&]intro=1(?:&|$)/.test(location.search);
-function dismissPS(){if(ps){ps.hidden=true;}store('atlas-started','1');}
+function dismissPS(){var hadFocus=!!(ps&&ps.contains(document.activeElement));if(ps){ps.hidden=true;}store('atlas-started','1');if(hadFocus){var sk=document.querySelector('.skip');if(sk)sk.focus({preventScroll:true});else{var h=document.querySelector('h1');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}}}} /* D6: never strand focus at DOM end */
 if(ps&&(forceIntro||(!reduced&&!store('atlas-started')))){ps.hidden=false;var left=4,psC=document.getElementById('psCount');
 var tick=setInterval(function(){left--;var c=document.getElementById('psCount');if(c)c.textContent=Math.max(left,0);if(left<=0){clearInterval(tick);dismissPS();}},1000);
 function stopPS(){clearInterval(tick);dismissPS();}
@@ -302,10 +302,10 @@ var ring=document.getElementById('cursorRing');if(ring){ring.hidden=false;docume
   if(state.loading)return Promise.resolve(false);
   state.loading=true;state.error=null;setPill('loading');
   if(openOnLoad)window.__shivOpenOnLoad=true;
-  return loadStyle('shiv.css?v=15').catch(function(){return true;})
-   .then(function(){if(document.getElementById('hero-canvas'))return loadScript('hero.js?v=15',4000).catch(function(){return true;});return true;})
-   .then(function(){return loadScript('assets/shiv-app/shiv-engine.js?v=15',8000);})
-   .then(function(){return loadScript('shiv.js?v=15',8000);})
+  return loadStyle('shiv.css?v=16').catch(function(){return true;})
+   .then(function(){if(document.getElementById('hero-canvas'))return loadScript('hero.js?v=16',4000).catch(function(){return true;});return true;})
+   .then(function(){return loadScript('assets/shiv-app/shiv-engine.js?v=16',8000);})
+   .then(function(){return loadScript('shiv.js?v=16',8000);})
    .then(function(){state.loaded=true;state.loading=false;document.documentElement.classList.add('shiv-loaded');if(pill)pill.remove();return true;})
    .catch(function(e){state.loading=false;state.error=String(e&&e.message||e);setPill('paused');return false;});
  }
