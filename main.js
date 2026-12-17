@@ -208,6 +208,23 @@ window.addEventListener('scroll',function(){
   _holoLastY=y;
  });
 },{passive:true});
+/* v8.4.1.2 (user iPhone footer test): while the footer is in view the
+   hologram cluster steps aside entirely (html.holo-footer, styled in
+   shiv.css) so it can never cover the footer CTA or legal links. The
+   footer is the conversion zone; Shiv returns as soon as the reader
+   scrolls back up into content. Threshold: footer top above 60% of
+   the viewport height. */
+(function(){
+ var foot=document.querySelector('footer');if(!foot)return;
+ function check(){
+  var r=foot.getBoundingClientRect();
+  document.documentElement.classList.toggle('holo-footer',r.top<window.innerHeight*0.6&&r.bottom>0);
+ }
+ var tick=false;
+ window.addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;check();});},{passive:true});
+ window.addEventListener('resize',check,{passive:true});
+ check();
+})();
 /* Markers + small-screen zone buttons */
 var markers=Array.prototype.slice.call(document.querySelectorAll('.marker'));
 function goZone(btn){award('First Click');btn.classList.add('pop','stamped');var zone=btn.getAttribute('data-zone');seeZone(zone);
@@ -333,10 +350,10 @@ var ring=document.getElementById('cursorRing');if(ring){ring.hidden=false;docume
   if(state.loading)return Promise.resolve(false);
   state.loading=true;state.error=null;setPill('loading');
   if(openOnLoad)window.__shivOpenOnLoad=true;
-  return loadStyle('shiv.css?v=18').catch(function(){return true;})
-   .then(function(){if(document.getElementById('hero-canvas'))return loadScript('hero.js?v=18',4000).catch(function(){return true;});return true;})
-   .then(function(){return loadScript('assets/shiv-app/shiv-engine.js?v=18',8000);})
-   .then(function(){return loadScript('shiv.js?v=18',8000);})
+  return loadStyle('shiv.css?v=19').catch(function(){return true;})
+   .then(function(){if(document.getElementById('hero-canvas'))return loadScript('hero.js?v=19',4000).catch(function(){return true;});return true;})
+   .then(function(){return loadScript('assets/shiv-app/shiv-engine.js?v=19',8000);})
+   .then(function(){return loadScript('shiv.js?v=19',8000);})
    .then(function(){state.loaded=true;state.loading=false;document.documentElement.classList.add('shiv-loaded');if(pill)pill.remove();return true;})
    .catch(function(e){state.loading=false;state.error=String(e&&e.message||e);setPill('paused');return false;});
  }

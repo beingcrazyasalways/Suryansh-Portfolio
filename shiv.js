@@ -1771,8 +1771,8 @@ function staticFallbackShiv(){
   if(!_c){canvasHost.textContent='';_c=document.createElement('canvas');_c.width=100;_c.height=180;_c.style.width='100%';_c.style.height='100%';_c.setAttribute('aria-hidden','true');canvasHost.appendChild(_c);}
   var _im=new Image();
   _im.onload=function(){try{var _x=_c.getContext('2d');if(_x)_x.drawImage(_im,0,0,100,180,0,0,100,180);}catch(e){}};
-  _im.onerror=function(){var _p=new Image();_p.onload=function(){try{var _x=_c.getContext('2d');if(_x)_x.drawImage(_p,0,0,_p.width,_p.height,0,0,100,180);}catch(e){}};_p.src='assets/shiv-app/sprites/poster.webp?v=18';};
-  _im.src='assets/shiv-app/sprites/idle.webp?v=18';
+  _im.onerror=function(){var _p=new Image();_p.onload=function(){try{var _x=_c.getContext('2d');if(_x)_x.drawImage(_p,0,0,_p.width,_p.height,0,0,100,180);}catch(e){}};_p.src='assets/shiv-app/sprites/poster.webp?v=19';};
+  _im.src='assets/shiv-app/sprites/idle.webp?v=19';
   webglStatus='static-fallback';
  }catch(e){}
 }
@@ -1885,7 +1885,7 @@ function ensureAnalyser(audio){
 var clipEnvelopes=null,currentClipKey=null;
 function loadEnvelopes(){
  if(clipEnvelopes||typeof fetch!=='function')return;
- try{fetch('assets/voice/envelopes.json?v=18').then(function(r){return r.json();}).then(function(j){
+ try{fetch('assets/voice/envelopes.json?v=19').then(function(r){return r.json();}).then(function(j){
   /* S2: keep only arrays of finite numbers, clamped 0..1 */
   var clean=Object.create(null);
   if(j&&typeof j==='object'){Object.keys(j).forEach(function(k){if(Array.isArray(j[k]))clean[k]=j[k].map(function(v){v=+v;return isFinite(v)?Math.max(0,Math.min(1,v)):0;});});}

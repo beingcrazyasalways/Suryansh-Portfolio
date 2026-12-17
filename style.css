@@ -492,3 +492,29 @@ html.dock-hidden .dock{visibility:hidden;transition:transform .35s ease,opacity 
  .hud{font-size:.68rem;gap:5px;padding:2px 8px}
  .hud .shiv-player-card{display:none}
 }
+
+/* ===== v8.4.1.2 footer fix (user iPhone test 18 Dec) =====
+   Footer text touched the left edge, the legal row was squeezed into a
+   narrow lane by the old padding-right cluster reservation, its links
+   were sub-44px inline text, and the bottom row could sit under the
+   hologram cluster / Safari chrome at page end. Now: fluid >=20px
+   inline padding with safe-area, the legal row is a wrapping flex row
+   of >=44px pill links with NO right-lane squeeze, bottom clearance
+   exceeds the full cluster stack, and the cluster quiet-hides while
+   the footer is in view (html.holo-footer, main.js + shiv.css). */
+footer .container{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+@media(min-width:641px){footer .container{padding-left:max(clamp(20px,4vw,32px),env(safe-area-inset-left,0px));padding-right:max(clamp(20px,4vw,32px),env(safe-area-inset-right,0px))}}
+footer p.footer-legal{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding-right:0;line-height:1.5}
+footer p.footer-legal a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:600}
+footer p.footer-legal a:hover{background:var(--raised)}
+footer p.footer-legal span{overflow-wrap:anywhere}
+footer{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
+@media(max-width:700px){
+ footer{padding-bottom:calc(264px + env(safe-area-inset-bottom,0px))} /* cluster stack ~210px + 54px breathing room */
+ html{scroll-padding-bottom:264px}
+ .footer-cta{margin-right:0} /* cluster hides at the footer, so the CTA needs no lane */
+ footer .contact-grid{padding-right:0}
+}
+@media(min-width:701px) and (max-width:1419px){
+ .footer-cta{margin-right:0}
+}

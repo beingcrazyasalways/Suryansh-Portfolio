@@ -609,3 +609,13 @@ body.shiv-dragging{user-select:none;-webkit-user-select:none}
  html.holo-quiet .shiv-chatpill{opacity:.75}
 }
 @media(prefers-reduced-motion:reduce){.shiv-stage.holo-home,.shiv-chatpill{transition:none}}
+
+/* ===== v8.4.1.2: cluster quiet-hides while the footer is in view =====
+   main.js toggles html.holo-footer via IntersectionObserver. The footer
+   is the conversion zone (email CTA, legal links); the hologram steps
+   aside there instead of hovering over tappable links. Panel-open
+   state is unaffected (panel is a separate fixed layer). */
+#shiv-root .shiv-stage,.shiv-controls,.shiv-chatpill,.shiv-lite-pill,.shiv-avatar-btn,.shiv-reopen{transition:opacity .35s ease,visibility 0s}
+html.holo-footer #shiv-root .shiv-stage,html.holo-footer .shiv-controls,html.holo-footer .shiv-chatpill,html.holo-footer .shiv-lite-pill,html.holo-footer .shiv-avatar-btn,html.holo-footer .shiv-reopen{opacity:0!important;visibility:hidden;pointer-events:none!important}
+html.holo-footer #shiv-root.panel-open .shiv-stage{opacity:1!important;visibility:visible}
+@media(prefers-reduced-motion:reduce){#shiv-root .shiv-stage,.shiv-controls,.shiv-chatpill,.shiv-lite-pill,.shiv-avatar-btn,.shiv-reopen{transition:none}}
