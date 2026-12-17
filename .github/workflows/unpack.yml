@@ -1,0 +1,29 @@
+name: unpack
+on:
+  push:
+    paths: ["shiv-v8411-bundle.zip"]
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack bundle
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          unzip -q shiv-v8411-bundle.zip
+          cp -r c2/. .
+          git add -A
+          git commit -m "v8.4.1.1: app Atlas Runner intent + scroll settle"
+          cp -r c3/. .
+          git add -A
+          git commit -m "v8.4.1.1: desktop chat log fix, hologram quiet-on-scroll, scroll pin"
+          cp -r c4/. .
+          git add -A
+          git commit -m "v8.4.1.1: pages — ?v=18"
+          rm -rf c2 c3 c4 shiv-v8411-bundle.zip .github/workflows/unpack.yml
+          git add -A
+          git commit -m "v8.4.1.1: cleanup bundle"
+          git push
