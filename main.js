@@ -53,6 +53,7 @@ function dockScaleForDistance(d){d=Math.abs(d||0);if(d>=150)return 1;if(d<=50)re
  function setHidden(h){
   if(hidden===h)return;hidden=h;
   document.documentElement.classList.toggle('dock-hidden',h);
+  strip.classList.toggle('active',h); /* top-edge tap zone live only while dock hidden */
   dock.setAttribute('aria-hidden',h?'true':'false');
   if(h&&menu&&menu.classList.contains('open'))closeMenu(false);
   try{document.dispatchEvent(new CustomEvent('atlas:dockstate',{detail:{hidden:h}}));}catch(e){}
@@ -104,6 +105,7 @@ var bb=document.getElementById('badgeBtn'),shelf=document.getElementById('badgeS
 if(bb&&shelf)bb.addEventListener('click',function(){shelf.hidden=!shelf.hidden;});
 /* HUD zones + workshops */
 var zonesSeen=jstore('atlas-zones')||[],workSeen=jstore('atlas-workshops')||[],domainsSeen=jstore('atlas-domains')||[];
+if(!Array.isArray(zonesSeen))zonesSeen=[];if(!Array.isArray(workSeen))workSeen=[];if(!Array.isArray(domainsSeen))domainsSeen=[]; /* legacy shapes must not crash sync */
 var hud=document.getElementById('hud'),hudZ=document.getElementById('hudZones'),hudW=document.getElementById('hudWork'),hudDots=document.getElementById('hudDots');
 function showHUD(){if(hud&&!sstore('atlas-hud-off'))hud.classList.add('show');}
 function legacyWorkshopSlugs(){
@@ -130,6 +132,11 @@ function legacyWorkshopSlugs(){
   }
  }catch(e){}
  try{document.querySelectorAll('[data-workshop].visited').forEach(function(c){add(c.getAttribute('data-workshop'));});}catch(e){}
+ /* DOM stamps are a source of truth: a visible VISITED stamp counts even if
+    storage shapes disagree (live QA: stamps showed 10 while counter read 4). */
+ try{document.querySelectorAll('.proj[data-workshop].visited').forEach(function(c){
+  if(c.querySelector('.stamp'))add(c.getAttribute('data-workshop'));
+ });}catch(e){}
  return Object.keys(found);
 }
 function syncWorkshops(){
@@ -147,12 +154,15 @@ var fin=document.getElementById('finale');if(fin&&zonesSeen.length>=8)fin.hidden
 if(window.scrollY>240)showHUD();}
 function seeZone(name){if(!name)return;if(zonesSeen.indexOf(name)<0){zonesSeen.push(name);jstore('atlas-zones',zonesSeen);renderHUD();toastKey('toast.zoneDiscovered',{zone:zoneLabel(name)});if(zonesSeen.length===1)award('First Click');if(zonesSeen.length===4)award('Zone Explorer');if(name==='The Inspection Post')toastKey('toast.inspectionFound');if(zonesSeen.length>=8){award('Atlas Complete');toastKey('toast.atlasComplete');}}}
 var WORK_DOMAINS={'echo-ai-assistant':'ai','seo-geo-audit-toolkit':'seo','phishing-awareness-trainer':'cyber','social-media-planner':'social','crm-pipeline-dashboard':'crm','ai-workflow-automation':'ai','campaign-roi-calculator':'social','ai-support-copilot':'ai','soc-log-triage':'cyber','atlas-runner':'game-dev'};
-function seeWork(slug,domain){if(!slug||!WORK_DOMAINS[slug])return;syncWorkshops();if(workSeen.indexOf(slug)<0){workSeen.push(slug);jstore('atlas-workshops',workSeen);renderHUD();toastKey('toast.workshopVisited',{workshop:workLabel(slug)});award('Workshop Visitor');if(domainsSeen.length>=4)award('All Domains');if(workSeen.length>=10)toastKey('toast.allWorkshops');}}
+function seeWork(slug,domain){if(!slug||!WORK_DOMAINS[slug])return;try{localStorage.setItem('atlas-visit-'+slug,'1');}catch(e){}syncWorkshops();if(workSeen.indexOf(slug)<0){workSeen.push(slug);jstore('atlas-workshops',workSeen);renderHUD();toastKey('toast.workshopVisited',{workshop:workLabel(slug)});award('Workshop Visitor');if(domainsSeen.length>=4)award('All Domains');if(workSeen.length>=10)toastKey('toast.allWorkshops');}}
 window.addEventListener('storage',function(e){if(!e.key||e.key.indexOf('atlas-')===0)renderHUD();});
 window.addEventListener('pageshow',function(){renderHUD();});
 window.addEventListener('focus',function(){renderHUD();});
 document.addEventListener('visibilitychange',function(){if(!document.hidden)renderHUD();});
 renderHUD();
+window.AtlasHUD={sync:renderHUD,count:function(){return workSeen.length;},slugs:function(){return workSeen.slice();}};
+/* catch late demo writes / bfcache restores in the first seconds after load */
+var _hudSyncN=0;var _hudSyncT=setInterval(function(){renderHUD();if(++_hudSyncN>=6)clearInterval(_hudSyncT);},800);
 var hudClose=document.getElementById('hudClose');if(hudClose)hudClose.addEventListener('click',function(){if(hud)hud.classList.remove('show');sstore('atlas-hud-off','1');});
 window.addEventListener('scroll',function(){if(window.scrollY>240)showHUD();},{passive:true});
 if(window.scrollY>240)showHUD();
@@ -269,9 +279,9 @@ var ring=document.getElementById('cursorRing');if(ring){ring.hidden=false;docume
   if(state.loading)return Promise.resolve(false);
   state.loading=true;state.error=null;setPill('loading');
   if(openOnLoad)window.__shivOpenOnLoad=true;
-  return Promise.all([loadStyle('shiv.css?v=10').catch(function(){return true;}),loadScript('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',6000).then(function(){state.three=true;},function(){state.three=false;})])
-   .then(function(){if(state.three&&document.getElementById('hero-canvas'))return loadScript('hero.js?v=10',4000).catch(function(){return true;});return true;})
-   .then(function(){return loadScript('shiv.js?v=10',8000);})
+  return Promise.all([loadStyle('shiv.css?v=11').catch(function(){return true;}),loadScript('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',6000).then(function(){state.three=true;},function(){state.three=false;})])
+   .then(function(){if(state.three&&document.getElementById('hero-canvas'))return loadScript('hero.js?v=11',4000).catch(function(){return true;});return true;})
+   .then(function(){return loadScript('shiv.js?v=11',8000);})
    .then(function(){state.loaded=true;state.loading=false;document.documentElement.classList.add('shiv-loaded');if(pill)pill.remove();return true;})
    .catch(function(e){state.loading=false;state.error=String(e&&e.message||e);setPill('paused');return false;});
  }
