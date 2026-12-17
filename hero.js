@@ -2,19 +2,19 @@
 "use strict";
 var canvas=document.getElementById('hero-canvas');if(!canvas||!window.THREE)return;
 var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function colors(){var light=document.documentElement.getAttribute('data-theme')==='light';return{line:light?0x17181A:0xEDE9E1,faint:light?0x8A8F96:0x6B7178,ember:light?0xB97A14:0xE9A13B};}
+function colors(){var light=document.documentElement.getAttribute('data-theme')==='light';return{line:light?0x17181A:0xEDE9E1,faint:light?0x5C6268:0x9BA1A8,ember:light?0xB97A14:0xE9A13B};}
 var renderer;try{renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});}catch(e){return;}
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
 var scene=new THREE.Scene();var camera=new THREE.PerspectiveCamera(45,1,0.1,100);camera.position.set(0,2.2,9);
 var group=new THREE.Group();scene.add(group);
 /* Mountain ridge: thin line segments */
-function ridge(y,z,seed){var pts=[];var n=28;for(var i=0;i<n;i++){var x=-7+i*(14/(n-1));var h=Math.abs(Math.sin(i*1.7+seed))*2.2+Math.cos(i*.6+seed)*.5;pts.push(new THREE.Vector3(x,y+h,z));}var g=new THREE.BufferGeometry().setFromPoints(pts);return new THREE.Line(g,new THREE.LineBasicMaterial({color:colors().line,transparent:true,opacity:.85}));}
-var r1=ridge(-1.6,-1,1),r2=ridge(-1.9,0,4),r3=ridge(-2.2,1,8);r2.material.opacity=.5;r3.material.opacity=.3;group.add(r1,r2,r3);
+function ridge(y,z,seed){var pts=[];var n=28;for(var i=0;i<n;i++){var x=-7+i*(14/(n-1));var h=Math.abs(Math.sin(i*1.7+seed))*2.2+Math.cos(i*.6+seed)*.5;pts.push(new THREE.Vector3(x,y+h,z));}var g=new THREE.BufferGeometry().setFromPoints(pts);return new THREE.Line(g,new THREE.LineBasicMaterial({color:colors().line,transparent:true,opacity:1}));}
+var r1=ridge(-1.6,-1,1),r2=ridge(-1.9,0,4),r3=ridge(-2.2,1,8);r2.material.opacity=.72;r3.material.opacity=.5;group.add(r1,r2,r3);
 /* Contour verticals */
 var vpts=[];for(var i=0;i<28;i++){var x=-7+i*(14/27);var h=Math.abs(Math.sin(i*1.7+4))*2.2+Math.cos(i*.6+4)*.5;vpts.push(new THREE.Vector3(x,-2.4,0),new THREE.Vector3(x,-1.9+h,0));}
-var vg=new THREE.BufferGeometry().setFromPoints(vpts);var vlines=new THREE.LineSegments(vg,new THREE.LineBasicMaterial({color:colors().faint,transparent:true,opacity:.35}));group.add(vlines);
+var vg=new THREE.BufferGeometry().setFromPoints(vpts);var vlines=new THREE.LineSegments(vg,new THREE.LineBasicMaterial({color:colors().faint,transparent:true,opacity:.55}));group.add(vlines);
 /* Compass rings */
-function ring(rad,tilt){var pts=[];for(var i=0;i<=72;i++){var a=i/72*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*rad,Math.sin(a)*rad,0));}var g=new THREE.BufferGeometry().setFromPoints(pts);var l=new THREE.Line(g,new THREE.LineBasicMaterial({color:colors().faint,transparent:true,opacity:.8}));l.rotation.x=tilt;return l;}
+function ring(rad,tilt){var pts=[];for(var i=0;i<=72;i++){var a=i/72*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*rad,Math.sin(a)*rad,0));}var g=new THREE.BufferGeometry().setFromPoints(pts);var l=new THREE.Line(g,new THREE.LineBasicMaterial({color:colors().faint,transparent:true,opacity:.95}));l.rotation.x=tilt;return l;}
 var ring1=ring(3.4,1.1),ring2=ring(4.1,.6);ring1.position.y=.6;ring2.position.y=.6;group.add(ring1,ring2);
 /* Ember sun */
 var sun=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshBasicMaterial({color:colors().ember}));sun.position.set(2.6,1.6,-1);group.add(sun);
