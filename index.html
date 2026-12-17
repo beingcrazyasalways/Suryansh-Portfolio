@@ -1,10 +1,16 @@
-<?php ?><!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Suryansh Thakur - Portfolio</title>
+    <title>Suryansh Thakur — B.Tech CSE (Cyber Security) '26 | Tech Support, Web & Security</title>
+    <meta name="description" content="Portfolio of Suryansh Thakur — B.Tech CSE (Cyber Security), Lovely Professional University (2026). Tech Support Executive at Kochar Tech, Gurugram; WordPress/web & security developer. Open to tech roles in Noida, Gurgaon and Delhi.">
+    <meta property="og:title" content="Suryansh Thakur — Portfolio">
+    <meta property="og:description" content="B.Tech CSE (Cyber Security) '26 · Tech Support Executive, Kochar Tech · 60%+ first-month conversion, 100% CSAT · Google Cybersecurity Professional Certificate">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://beingcrazyasalways.github.io/Suryansh-Portfolio/">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="portfolio-update.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
@@ -19,6 +25,8 @@
                 <div class="nav-center">
                     <ul class="nav-links">
                         <li><a href="#home" class="active"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="#about"><i class="fas fa-user"></i> About</a></li>
+                        <li><a href="#experience"><i class="fas fa-briefcase"></i> Experience</a></li>
                         <li><a href="#skills"><i class="fas fa-code"></i> Skills</a></li>
                         <li><a href="#projects"><i class="fas fa-project-diagram"></i> Projects</a></li>
                         <li><a href="#education"><i class="fas fa-graduation-cap"></i> Education</a></li>
@@ -26,10 +34,8 @@
                             <a href="#"><i class="fas fa-ellipsis-h"></i> More</a>
                             <div class="dropdown-menu">
                                 <a href="#certificates"><i class="fas fa-certificate"></i> Certificates</a>
-                                <a href="#training"><i class="fas fa-chalkboard-teacher"></i> Training</a>
-                                <a href="#co-curricular"><i class="fas fa-users"></i> Co-Curricular</a>
-                                <a href="#extra-curricular"><i class="fas fa-star"></i> Extra-Curricular</a>
                                 <a href="#achievements"><i class="fas fa-trophy"></i> Achievements</a>
+                                <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
                             </div>
                         </li>
                     </ul>
@@ -38,10 +44,10 @@
                     <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
                         <i class="fas fa-moon"></i>
                     </button>
-                    <a href="construction.html" class="social-link" aria-label="LinkedIn">
+                    <a href="https://www.linkedin.com/in/suryanshthakur1811" class="social-link" target="_blank" rel="noopener" aria-label="LinkedIn">
                         <i class="fab fa-linkedin-in"></i>
                     </a>
-                    <a href="https://github.com/beingcrazyasalways" class="social-link" target="_blank" aria-label="GitHub">
+                    <a href="https://github.com/beingcrazyasalways" class="social-link" target="_blank" rel="noopener" aria-label="GitHub">
                         <i class="fab fa-github"></i>
                     </a>
                     <a href="resume.pdf" class="resume-btn" download>
@@ -55,35 +61,15 @@
 
     <!-- Home Section -->
     <section id="home" class="home">
-        <!-- Floating Icons -->
         <div class="floating-icons">
-            <i class="fas fa-cat icon-float" style="--delay: 0s; --top: 15%; --left: 5%;"></i>
             <i class="fas fa-laptop-code icon-float" style="--delay: 1s; --top: 25%; --right: 8%;"></i>
-            <i class="fas fa-paw icon-float small" style="--delay: 0.5s; --top: 35%; --left: 12%;"></i>
             <i class="fas fa-terminal icon-float" style="--delay: 1.5s; --top: 60%; --right: 6%;"></i>
-            <i class="fas fa-cat icon-float" style="--delay: 2s; --top: 75%; --left: 10%;"></i>
             <i class="fas fa-code icon-float" style="--delay: 0.7s; --top: 85%; --right: 12%;"></i>
-            <i class="fas fa-paw icon-float small" style="--delay: 1.2s; --top: 20%; --left: 88%;"></i>
-            <i class="fas fa-keyboard icon-float" style="--delay: 0.3s; --top: 35%; --left: 92%;"></i>
-            <i class="fas fa-cat icon-float" style="--delay: 1.8s; --top: 45%; --left: 7%;"></i>
-            <i class="fas fa-paw icon-float small" style="--delay: 0.9s; --top: 55%; --right: 15%;"></i>
-            <i class="fas fa-bug icon-float" style="--delay: 1.4s; --top: 65%; --left: 94%;"></i>
-            <i class="fas fa-coffee icon-float" style="--delay: 0.2s; --top: 80%; --right: 18%;"></i>
-            <i class="fas fa-paw icon-float small" style="--delay: 1.6s; --top: 90%; --left: 20%;"></i>
-            <i class="fas fa-fish icon-float" style="--delay: 0.8s; --top: 40%; --right: 25%;"></i>
-            <i class="fas fa-mouse icon-float" style="--delay: 1.3s; --top: 70%; --left: 30%;"></i>
-            <i class="fas fa-paw icon-float small" style="--delay: 0.4s; --top: 15%; --right: 35%;"></i>
-            <!-- Adding more icons -->
-            <i class="fas fa-code-branch icon-float" style="--delay: 0.6s; --top: 28%; --left: 45%;"></i>
-            <i class="fas fa-terminal icon-float" style="--delay: 1.7s; --top: 82%; --right: 42%;"></i>
+            <i class="fas fa-shield-alt icon-float" style="--delay: 1.4s; --top: 65%; --left: 94%;"></i>
             <i class="fas fa-keyboard icon-float" style="--delay: 0.3s; --top: 38%; --left: 22%;"></i>
-            <i class="fas fa-cat icon-float" style="--delay: 1.1s; --top: 62%; --right: 28%;"></i>
-            <i class="fas fa-paw icon-float small" style="--delay: 0.9s; --top: 18%; --left: 75%;"></i>
-            <i class="fas fa-laptop-code icon-float" style="--delay: 1.4s; --top: 52%; --right: 65%;"></i>
+            <i class="fas fa-code-branch icon-float" style="--delay: 0.6s; --top: 28%; --left: 45%;"></i>
             <i class="fas fa-bug icon-float" style="--delay: 0.7s; --top: 88%; --left: 58%;"></i>
-            <i class="fas fa-coffee icon-float" style="--delay: 1.9s; --top: 42%; --right: 48%;"></i>
-            <i class="fas fa-code icon-float" style="--delay: 0.5s; --top: 72%; --left: 38%;"></i>
-            <i class="fas fa-mouse icon-float" style="--delay: 1.6s; --top: 32%; --right: 78%;"></i>
+            <i class="fas fa-network-wired icon-float" style="--delay: 1.2s; --top: 20%; --left: 75%;"></i>
         </div>
         <div class="container">
             <div class="home-content">
@@ -92,31 +78,160 @@
                         <span class="greeting">Hello, I'm</span>
                         <span class="name">Suryansh Thakur</span>
                     </h1>
-                    <h2 class="title">Computer Science Engineering Student</h2>
+                    <h2 class="title">B.Tech CSE (Cyber Security) '26 · Tech Support Executive · Web &amp; Security Developer</h2>
                     <p class="bio">
-                        I'm a passionate developer with experience in web development, cybersecurity, and software engineering. Currently pursuing Computer Science Engineering at Lovely Professional University.
+                        Cyber Security graduate from Lovely Professional University (2026), now working as a Tech Support Executive at Kochar Tech, Gurugram — where I achieved 60%+ conversion in my first month with 100% CSAT. I also build WordPress websites and work on web security, and I'm open to tech roles in Noida, Gurgaon and Delhi.
                     </p>
                     <div class="cta-buttons">
                         <a href="#contact" class="btn btn-primary">Contact Me</a>
                         <a href="#projects" class="btn btn-outline">My Projects</a>
                     </div>
                     <div class="social-links">
-                        <a href="https://github.com/beingcrazyasalways" target="_blank" aria-label="GitHub">
+                        <a href="https://github.com/beingcrazyasalways" target="_blank" rel="noopener" aria-label="GitHub">
                             <i class="fab fa-github"></i>
                         </a>
-                        <a href="https://www.linkedin.com/in/suryanshthakur" target="_blank" aria-label="LinkedIn">
+                        <a href="https://www.linkedin.com/in/suryanshthakur1811" target="_blank" rel="noopener" aria-label="LinkedIn">
                             <i class="fab fa-linkedin-in"></i>
                         </a>
-                        <a href="mailto:suryanshwork1811@gmail.com" aria-label="Email">
+                        <a href="mailto:suryanshthakurwk@gmail.com" aria-label="Email">
                             <i class="fas fa-envelope"></i>
-                        </a>
-                        <a href="tel:+918368440442" aria-label="Phone">
-                            <i class="fas fa-phone"></i>
                         </a>
                     </div>
                 </div>
                 <div class="home-image">
                     <img src="assets/profile.jpg" alt="Suryansh Thakur" class="profile-img">
+                </div>
+            </div>
+            <div class="highlights-strip">
+                <div class="highlight-card">
+                    <span class="highlight-value">60%+</span>
+                    <span class="highlight-label">Conversion in first month at Kochar Tech</span>
+                </div>
+                <div class="highlight-card">
+                    <span class="highlight-value">100%</span>
+                    <span class="highlight-label">CSAT (customer satisfaction)</span>
+                </div>
+                <div class="highlight-card">
+                    <span class="highlight-value">7.67/10</span>
+                    <span class="highlight-label">B.Tech CGPA, LPU (2026)</span>
+                </div>
+                <div class="highlight-card">
+                    <span class="highlight-value">Google</span>
+                    <span class="highlight-label">Cybersecurity Professional Certificate (Jan 2026)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="section-header">
+                <i class="fas fa-user section-icon"></i>
+                <h2 class="section-title">About Me</h2>
+                <p class="section-subtitle">Delhi NCR-based tech professional across support, web development and cybersecurity</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3><i class="fas fa-headset"></i> Customer-Facing Tech Support</h3>
+                    <p>As a Tech Support Executive at Kochar Tech, Gurugram (since August 2026), I handle CRM-based data and cloud queries for customers — combining technical troubleshooting with clear, patient communication. My first month delivered 60%+ conversion and 100% CSAT.</p>
+                </div>
+                <div class="about-card">
+                    <h3><i class="fas fa-shield-alt"></i> Cybersecurity Foundation</h3>
+                    <p>My B.Tech in Computer Science &amp; Engineering (Cyber Security) from Lovely Professional University and the Google Cybersecurity Professional Certificate (January 2026) ground my work in network security, log analysis and incident response, using tools such as Nmap, Wireshark, Metasploit and Kali Linux.</p>
+                </div>
+                <div class="about-card">
+                    <h3><i class="fas fa-laptop-code"></i> Web Development &amp; Growth</h3>
+                    <p>Since November 2025 I have worked self-employed as a WordPress/web and security developer — building responsive websites with attention to speed, SEO and user experience. Earlier, I led sales &amp; marketing at LPU's Division of Youth Capital and managed marketing and the website at Vidyut Technology.</p>
+                </div>
+                <div class="about-card">
+                    <h3><i class="fas fa-bullseye"></i> What I'm Looking For</h3>
+                    <p>I'm open to tech roles in Noida, Gurgaon and Delhi across front-end/UI-UX, cybersecurity/SOC, technical support and IT sales — roles where technical depth and customer understanding both matter.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="experience-section">
+        <div class="container">
+            <div class="section-header">
+                <i class="fas fa-briefcase section-icon"></i>
+                <h2 class="section-title">Experience</h2>
+                <p class="section-subtitle">Professional roles across tech support, web development, sales and marketing</p>
+            </div>
+            <div class="education-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">Aug 2026 – Present</div>
+                        <h3>Tech Support Executive</h3>
+                        <h4>Kochar Tech — Tech Support (Phygital)</h4>
+                        <p class="timeline-location">Udyog Vihar, Gurugram</p>
+                        <p>Handling CRM-based data and cloud queries for customers. Achieved 60%+ conversion in the first month and maintained 100% CSAT.</p>
+                        <div class="program-skills">
+                            <span class="skill-tag">Technical Support</span>
+                            <span class="skill-tag">CRM</span>
+                            <span class="skill-tag">Cloud Queries</span>
+                            <span class="skill-tag">Customer Success</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot">
+                        <i class="fab fa-wordpress"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">Nov 2025 – Present</div>
+                        <h3>WordPress / Web &amp; Security Developer</h3>
+                        <h4>Self-Employed</h4>
+                        <p class="timeline-location">Delhi NCR</p>
+                        <p>Building and maintaining WordPress websites with a focus on security practices, speed, SEO and user experience.</p>
+                        <div class="program-skills">
+                            <span class="skill-tag">WordPress</span>
+                            <span class="skill-tag">HTML/CSS</span>
+                            <span class="skill-tag">SEO</span>
+                            <span class="skill-tag">Web Security</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">2023 – 2026</div>
+                        <h3>Head of Sales &amp; Marketing</h3>
+                        <h4>Division of Youth Capital, Lovely Professional University</h4>
+                        <p class="timeline-location">Jalandhar, Punjab</p>
+                        <p>Led sales and marketing initiatives for the student organisation, coordinating campaigns and outreach.</p>
+                        <div class="program-skills">
+                            <span class="skill-tag">Sales Leadership</span>
+                            <span class="skill-tag">Marketing</span>
+                            <span class="skill-tag">Team Coordination</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">2024 – 2025</div>
+                        <h3>Marketing &amp; Website Manager</h3>
+                        <h4>Vidyut Technology</h4>
+                        <p>Managed marketing activity and the company website, keeping content and online presence up to date.</p>
+                        <div class="program-skills">
+                            <span class="skill-tag">Website Management</span>
+                            <span class="skill-tag">Digital Marketing</span>
+                            <span class="skill-tag">SEO</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -127,8 +242,8 @@
         <div class="container">
             <div class="section-header">
                 <i class="fas fa-code section-icon"></i>
-                <h2 class="section-title">Skills & Expertise</h2>
-                <p class="section-subtitle">A comprehensive overview of my technical capabilities and expertise</p>
+                <h2 class="section-title">Skills &amp; Expertise</h2>
+                <p class="section-subtitle">Technical capabilities across web development, cybersecurity and customer-facing support</p>
             </div>
             <div class="skills-grid">
                 <div class="skill-category" style="--card-index: 0;">
@@ -136,108 +251,75 @@
                         <div class="skill-icon-wrapper">
                             <i class="fas fa-laptop-code skill-icon"></i>
                         </div>
-                        <h3>Frontend Development</h3>
-                        <div class="skill-level">
-                            <div class="level-indicator advanced">
-                                <span>Advanced</span>
-                                <div class="level-bar"></div>
-                            </div>
-                        </div>
+                        <h3>Front-End &amp; Web Development</h3>
                     </div>
                     <div class="skill-items">
-                        <span class="skill-tag"><i class="fab fa-html5"></i> HTML5</span>
-                        <span class="skill-tag"><i class="fab fa-css3-alt"></i> CSS3</span>
+                        <span class="skill-tag"><i class="fab fa-html5"></i> HTML</span>
+                        <span class="skill-tag"><i class="fab fa-css3-alt"></i> CSS</span>
                         <span class="skill-tag"><i class="fab fa-js"></i> JavaScript</span>
-                        <span class="skill-tag"><i class="fab fa-react"></i> React</span>
-                        <span class="skill-tag"><i class="fab fa-bootstrap"></i> Bootstrap</span>
+                        <span class="skill-tag"><i class="fab fa-wordpress"></i> WordPress</span>
+                        <span class="skill-tag"><i class="fas fa-search"></i> SEO</span>
                     </div>
                     <div class="skill-description">
-                        Building responsive and interactive user interfaces with modern web technologies.
+                        Building responsive, accessible interfaces and WordPress websites with attention to speed, SEO and user experience.
                     </div>
                 </div>
 
                 <div class="skill-category" style="--card-index: 1;">
                     <div class="skill-header">
                         <div class="skill-icon-wrapper">
-                            <i class="fas fa-server skill-icon"></i>
+                            <i class="fas fa-code skill-icon"></i>
                         </div>
-                        <h3>Backend Development</h3>
-                        <div class="skill-level">
-                            <div class="level-indicator intermediate">
-                                <span>Intermediate</span>
-                                <div class="level-bar"></div>
-                            </div>
-                        </div>
+                        <h3>Programming</h3>
                     </div>
                     <div class="skill-items">
                         <span class="skill-tag"><i class="fab fa-python"></i> Python</span>
                         <span class="skill-tag"><i class="fab fa-java"></i> Java</span>
-                        <span class="skill-tag"><i class="fab fa-node-js"></i> Node.js</span>
-                        <span class="skill-tag"><i class="fas fa-server"></i> Express</span>
-                        <span class="skill-tag"><i class="fas fa-plug"></i> RESTful APIs</span>
+                        <span class="skill-tag"><i class="fas fa-code"></i> C++</span>
+                        <span class="skill-tag"><i class="fab fa-js"></i> JavaScript</span>
                     </div>
                     <div class="skill-description">
-                        Developing robust server-side applications and APIs with scalable architecture.
+                        Programming foundations from a B.Tech in Computer Science, applied in coursework, capstone work and web projects.
                     </div>
                 </div>
 
-                <div class="skill-category" style="--card-index: 2;">
+                <div class="skill-category featured" style="--card-index: 2;">
                     <div class="skill-header">
                         <div class="skill-icon-wrapper">
-                            <i class="fas fa-database skill-icon"></i>
+                            <i class="fas fa-shield-alt skill-icon"></i>
                         </div>
-                        <h3>Databases</h3>
-                        <div class="skill-level">
-                            <div class="level-indicator intermediate">
-                                <span>Intermediate</span>
-                                <div class="level-bar"></div>
-                            </div>
-                        </div>
+                        <h3>Cybersecurity &amp; Networking</h3>
                     </div>
                     <div class="skill-items">
-                        <span class="skill-tag"><i class="fas fa-database"></i> MySQL</span>
-                        <span class="skill-tag"><i class="fas fa-leaf"></i> MongoDB</span>
-                        <span class="skill-tag"><i class="fas fa-elephant"></i> PostgreSQL</span>
-                        <span class="skill-tag"><i class="fas fa-fire"></i> Firebase</span>
+                        <span class="skill-tag"><i class="fas fa-network-wired"></i> Network Security</span>
+                        <span class="skill-tag"><i class="fas fa-map"></i> Nmap</span>
+                        <span class="skill-tag"><i class="fas fa-wave-square"></i> Wireshark</span>
+                        <span class="skill-tag"><i class="fas fa-bug"></i> Metasploit</span>
+                        <span class="skill-tag"><i class="fab fa-linux"></i> Kali Linux</span>
+                        <span class="skill-tag"><i class="fas fa-user-shield"></i> Incident Response</span>
+                        <span class="skill-tag"><i class="fas fa-file-alt"></i> Log Analysis</span>
                     </div>
                     <div class="skill-description">
-                        Managing and optimizing both SQL and NoSQL databases for efficient data storage.
+                        Network security and incident-response fundamentals from my Cyber Security specialisation and the Google Cybersecurity Professional Certificate.
                     </div>
                 </div>
 
-                <div class="skill-category featured" style="--card-index: 3;">
+                <div class="skill-category" style="--card-index: 3;">
                     <div class="skill-header">
                         <div class="skill-icon-wrapper">
                             <i class="fas fa-tools skill-icon"></i>
                         </div>
-                        <h3>Tools & Technologies</h3>
-                        <div class="skill-level">
-                            <div class="level-indicator advanced">
-                                <span>Advanced</span>
-                                <div class="level-bar"></div>
-                            </div>
-                        </div>
+                        <h3>Support, Tools &amp; Workflow</h3>
                     </div>
                     <div class="skill-items">
-                        <span class="skill-tag"><i class="fab fa-git-alt"></i> Git</span>
-                        <span class="skill-tag"><i class="fab fa-docker"></i> Docker</span>
-                        <span class="skill-tag"><i class="fab fa-aws"></i> AWS</span>
-                        <span class="skill-tag"><i class="fab fa-linux"></i> Linux</span>
-                        <span class="skill-tag"><i class="fas fa-code"></i> VS Code</span>
-                        <span class="skill-tag"><i class="fas fa-paper-plane"></i> Postman</span>
-                        <span class="skill-tag"><i class="fas fa-network-wired"></i> Wireshark</span>
-                        <span class="skill-tag"><i class="fas fa-map"></i> Nmap</span>
-                        <span class="skill-tag"><i class="fas fa-shield-alt"></i> PTK</span>
-                        <span class="skill-tag"><i class="fas fa-image"></i> Image</span>
-                        <span class="skill-tag"><i class="fas fa-bug"></i> Metasploit</span>
-                        <span class="skill-tag"><i class="fas fa-cube"></i> Blender</span>
-                        <span class="skill-tag"><i class="fas fa-cube"></i> Maya</span>
-                        <span class="skill-tag"><i class="fas fa-gamepad"></i> Unity</span>
-                        <span class="skill-tag"><i class="fab fa-linux"></i> Kali Linux</span>
-                        <span class="skill-tag"><i class="fab fa-ubuntu"></i> Ubuntu</span>
+                        <span class="skill-tag"><i class="fas fa-headset"></i> Technical Support</span>
+                        <span class="skill-tag"><i class="fas fa-database"></i> CRM-Based Support</span>
+                        <span class="skill-tag"><i class="fab fa-github"></i> GitHub</span>
+                        <span class="skill-tag"><i class="fas fa-project-diagram"></i> Workflow Automation</span>
+                        <span class="skill-tag"><i class="fas fa-comments"></i> Customer Communication</span>
                     </div>
                     <div class="skill-description">
-                        Proficient in various development tools and technologies for efficient workflow.
+                        CRM-based data/cloud query handling at Kochar Tech, plus GitHub-based development workflows and automation.
                     </div>
                 </div>
             </div>
@@ -250,52 +332,29 @@
             <div class="section-header">
                 <i class="fas fa-rocket section-icon"></i>
                 <h2 class="section-title">Projects</h2>
+                <p class="section-subtitle">Capstone, security and web projects</p>
             </div>
             <div class="project-grid">
                 <div class="project-card featured" style="--card-index: 0;">
                     <div class="project-status status-completed">
-                        <i class="fas fa-check-circle"></i> Completed
+                        <i class="fas fa-graduation-cap"></i> B.Tech Capstone
                     </div>
                     <div class="program-icon-wrapper">
-                        <i class="fas fa-shield-alt program-icon"></i>
+                        <i class="fas fa-robot program-icon"></i>
                     </div>
                     <div class="program-content">
-                        <h3 class="program-title">Ransomware Detection and Response Simulation</h3>
-                        <div class="program-date">
-                            <i class="fas fa-calendar-alt"></i>
-                            November 2024
-                        </div>
+                        <h3 class="program-title">ECHO AI — Intelligent Work Assistant</h3>
                         <p class="program-description">
-                            Simulated a ransomware attack in a controlled virtual environment to study malware behavior and evaluate detection mechanisms.
+                            My B.Tech capstone project: an intelligent work assistant designed to help organise and streamline everyday work tasks through a clean, responsive interface.
                         </p>
-                        <div class="project-stats">
-                            <div class="stat-item">
-                                <i class="fas fa-bug stat-icon"></i>
-                                <div class="stat-info">
-                                    <span class="stat-value">100%</span>
-                                    <span class="stat-label">Detection Rate</span>
-                                </div>
-                            </div>
-                            <div class="stat-item">
-                                <i class="fas fa-clock stat-icon"></i>
-                                <div class="stat-info">
-                                    <span class="stat-value">15min</span>
-                                    <span class="stat-label">Response Time</span>
-                                </div>
-                            </div>
-                        </div>
                         <div class="program-skills">
-                            <span class="skill-tag">Cybersecurity</span>
-                            <span class="skill-tag">Wireshark</span>
-                            <span class="skill-tag">Malware Analysis</span>
-                            <span class="skill-tag">Incident Response</span>
+                            <span class="skill-tag">Capstone Project</span>
+                            <span class="skill-tag">Web Interface</span>
+                            <span class="skill-tag">Productivity</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://github.com/beingcrazyasalways" class="project-link" target="_blank">
-                                <i class="fab fa-github"></i> View Project
-                            </a>
-                            <a href="#" class="project-link">
-                                <i class="fas fa-file-alt"></i> Documentation
+                            <a href="https://github.com/beingcrazyasalways" class="project-link" target="_blank" rel="noopener">
+                                <i class="fab fa-github"></i> GitHub
                             </a>
                         </div>
                     </div>
@@ -306,45 +365,22 @@
                         <i class="fas fa-check-circle"></i> Completed
                     </div>
                     <div class="program-icon-wrapper">
-                        <i class="fas fa-globe program-icon"></i>
+                        <i class="fas fa-shield-alt program-icon"></i>
                     </div>
                     <div class="program-content">
-                        <h3 class="program-title">Responsive Website Development</h3>
-                        <div class="program-date">
-                            <i class="fas fa-calendar-alt"></i>
-                            June-July 2023
-                        </div>
+                        <h3 class="program-title">Ransomware Detection &amp; Response Simulation</h3>
                         <p class="program-description">
-                            Designed and developed a responsive website for a local NGO using WordPress to enhance their online presence and accessibility.
+                            Simulated a ransomware attack in a controlled environment to study malware behaviour, network traffic and detection/response steps using Wireshark and Sysinternals tools.
                         </p>
-                        <div class="project-stats">
-                            <div class="stat-item">
-                                <i class="fas fa-mobile-alt stat-icon"></i>
-                                <div class="stat-info">
-                                    <span class="stat-value">100%</span>
-                                    <span class="stat-label">Mobile Friendly</span>
-                                </div>
-                            </div>
-                            <div class="stat-item">
-                                <i class="fas fa-tachometer-alt stat-icon"></i>
-                                <div class="stat-info">
-                                    <span class="stat-value">95+</span>
-                                    <span class="stat-label">Performance Score</span>
-                                </div>
-                            </div>
-                        </div>
                         <div class="program-skills">
-                            <span class="skill-tag">WordPress</span>
-                            <span class="skill-tag">Responsive Design</span>
-                            <span class="skill-tag">SEO</span>
-                            <span class="skill-tag">Performance</span>
+                            <span class="skill-tag">Cybersecurity</span>
+                            <span class="skill-tag">Wireshark</span>
+                            <span class="skill-tag">Sysinternals</span>
+                            <span class="skill-tag">Incident Response</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://github.com/beingcrazyasalways" class="project-link" target="_blank">
-                                <i class="fab fa-github"></i> View Project
-                            </a>
-                            <a href="#" class="project-link">
-                                <i class="fas fa-external-link-alt"></i> Live Demo
+                            <a href="https://github.com/beingcrazyasalways" class="project-link" target="_blank" rel="noopener">
+                                <i class="fab fa-github"></i> GitHub
                             </a>
                         </div>
                     </div>
@@ -358,134 +394,48 @@
                         <i class="fas fa-user-shield program-icon"></i>
                     </div>
                     <div class="program-content">
-                        <h3 class="program-title">Phishing Awareness Campaign</h3>
-                        <div class="program-date">
-                            <i class="fas fa-calendar-alt"></i>
-                            November 2023
-                        </div>
+                        <h3 class="program-title">Phishing Awareness &amp; Prevention Campaign</h3>
                         <p class="program-description">
-                            Led a comprehensive campaign to educate users about phishing threats and implemented preventive measures.
+                            A security-awareness campaign focused on helping users recognise phishing attempts and adopt preventive habits against social-engineering attacks.
                         </p>
-                        <div class="project-stats">
-                            <div class="stat-item">
-                                <i class="fas fa-users stat-icon"></i>
-                                <div class="stat-info">
-                                    <span class="stat-value">500+</span>
-                                    <span class="stat-label">Users Trained</span>
-                                </div>
-                            </div>
-                            <div class="stat-item">
-                                <i class="fas fa-chart-line stat-icon"></i>
-                                <div class="stat-info">
-                                    <span class="stat-value">85%</span>
-                                    <span class="stat-label">Success Rate</span>
-                                </div>
-                            </div>
-                        </div>
                         <div class="program-skills">
                             <span class="skill-tag">Security Awareness</span>
-                            <span class="skill-tag">Training</span>
+                            <span class="skill-tag">Phishing Prevention</span>
                             <span class="skill-tag">Social Engineering</span>
-                            <span class="skill-tag">Risk Management</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://github.com/beingcrazyasalways" class="project-link" target="_blank">
-                                <i class="fab fa-github"></i> View Project
-                            </a>
-                            <a href="#" class="project-link">
-                                <i class="fas fa-book"></i> Case Study
+                            <a href="https://github.com/beingcrazyasalways" class="project-link" target="_blank" rel="noopener">
+                                <i class="fab fa-github"></i> GitHub
                             </a>
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Training Section -->
-    <section id="training" class="training-section">
-        <div class="container">
-            <div class="section-header">
-                <i class="fas fa-chalkboard-teacher section-icon"></i>
-                <h2 class="section-title">Training</h2>
-            </div>
-            <div class="training-grid">
-                <div class="training-card featured" style="--card-index: 0;">
+                <div class="project-card" style="--card-index: 3;">
                     <div class="project-status status-completed">
                         <i class="fas fa-check-circle"></i> Completed
                     </div>
                     <div class="program-icon-wrapper">
-                        <i class="fas fa-code program-icon"></i>
+                        <i class="fas fa-globe program-icon"></i>
                     </div>
                     <div class="program-content">
-                        <h3 class="program-title">CipherSchool Training in CPP with DSA</h3>
+                        <h3 class="program-title">Responsive WordPress Website for a Local NGO</h3>
                         <div class="program-date">
                             <i class="fas fa-calendar-alt"></i>
-                            June-July 2024
+                            June–July 2023
                         </div>
                         <p class="program-description">
-                            Completed an intensive training program focused on mastering C++ programming and Data Structures & Algorithms (DSA) for problem-solving and competitive coding.
+                            Designed and developed a responsive WordPress website for a local NGO to improve its online presence and make its content accessible across devices.
                         </p>
-                        <div class="project-stats">
-                            <div class="stat-item">
-                                <i class="fas fa-tasks stat-icon"></i>
-                                <div class="stat-info">
-                                    <span class="stat-value">50+</span>
-                                    <span class="stat-label">Problems Solved</span>
-                                </div>
-                            </div>
-                            <div class="stat-item">
-                                <i class="fas fa-code-branch stat-icon"></i>
-                                <div class="stat-info">
-                                    <span class="stat-value">10+</span>
-                                    <span class="stat-label">Projects</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="program-skills">
-                            <span class="skill-tag">C++</span>
-                            <span class="skill-tag">Data Structures</span>
-                            <span class="skill-tag">Algorithms</span>
-                            <span class="skill-tag">Problem Solving</span>
-                            <span class="skill-tag">Competitive Programming</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="training-card" style="--card-index: 1;">
-                    <div class="project-status status-completed">
-                        <i class="fas fa-check-circle"></i> Completed
-                    </div>
-                    <div class="program-icon-wrapper">
-                        <i class="fab fa-wordpress program-icon"></i>
-                    </div>
-                    <div class="program-content">
-                        <h3 class="program-title">WordPress Development</h3>
-                        <p class="program-description">
-                            Comprehensive training in WordPress development, covering theme customization, plugin integration, and website optimization. Focused on creating responsive and user-friendly websites.
-                        </p>
-                        <div class="project-stats">
-                            <div class="stat-item">
-                                <i class="fas fa-laptop-code stat-icon"></i>
-                                <div class="stat-info">
-                                    <span class="stat-value">5+</span>
-                                    <span class="stat-label">Websites Built</span>
-                                </div>
-                            </div>
-                            <div class="stat-item">
-                                <i class="fas fa-plug stat-icon"></i>
-                                <div class="stat-info">
-                                    <span class="stat-value">15+</span>
-                                    <span class="stat-label">Plugins Integrated</span>
-                                </div>
-                            </div>
-                        </div>
                         <div class="program-skills">
                             <span class="skill-tag">WordPress</span>
-                            <span class="skill-tag">PHP</span>
-                            <span class="skill-tag">MySQL</span>
-                            <span class="skill-tag">Theme Development</span>
-                            <span class="skill-tag">Plugin Integration</span>
+                            <span class="skill-tag">Responsive Design</span>
+                            <span class="skill-tag">SEO</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/beingcrazyasalways" class="project-link" target="_blank" rel="noopener">
+                                <i class="fab fa-github"></i> GitHub
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -498,10 +448,32 @@
         <div class="container">
             <div class="section-header">
                 <i class="fas fa-certificate section-icon"></i>
-                <h2 class="section-title">Certificates</h2>
+                <h2 class="section-title">Certifications</h2>
+                <p class="section-subtitle">Professional certification and learning milestones</p>
             </div>
             <div class="certificates-preview">
-                <div class="certificate-card" style="--card-index: 0;">
+                <div class="certificate-card featured-cert" style="--card-index: 0;">
+                    <div class="certificate-content">
+                        <h3 class="certificate-title"><i class="fas fa-shield-alt"></i> Google Cybersecurity Professional Certificate</h3>
+                        <div class="certificate-meta">
+                            <div class="certificate-issuer">
+                                <i class="fas fa-award"></i>
+                                Google · January 2026
+                            </div>
+                        </div>
+                        <p class="certificate-description">
+                            Professional certificate covering cybersecurity foundations including network security, threat detection and incident response — complementing my B.Tech specialisation in Cyber Security.
+                        </p>
+                        <div class="certificate-actions">
+                            <a href="certificates.html" class="certificate-btn view-btn">
+                                <i class="fas fa-eye"></i>
+                                View All Certificates
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="certificate-card" style="--card-index: 1;">
                     <div class="certificate-image">
                         <img src="assets/certificates/cipher-schools.jpg" alt="Web Development Certificate">
                     </div>
@@ -514,24 +486,14 @@
                             </div>
                         </div>
                         <p class="certificate-description">
-                            Full Stack Web Development certification covering modern web technologies, best practices, and hands-on project development.
+                            Web development training covering modern web technologies and hands-on project work.
                         </p>
-                        <div class="certificate-actions">
-                            <a href="#" class="certificate-btn view-btn">
-                                <i class="fas fa-eye"></i>
-                                View Certificate
-                            </a>
-                            <a href="#" class="certificate-btn verify-btn">
-                                <i class="fas fa-check-circle"></i>
-                                Verify
-                            </a>
-                        </div>
                     </div>
                 </div>
 
-                <div class="certificate-card" style="--card-index: 1;">
+                <div class="certificate-card" style="--card-index: 2;">
                     <div class="certificate-image">
-                        <img src="assets/certificates/google-digital.jpg" alt="Python Programming Certificate">
+                        <img src="assets/certificates/google-digital.jpg" alt="Google Digital Marketing Certificate">
                     </div>
                     <div class="certificate-content">
                         <h3 class="certificate-title">Google Digital Marketing</h3>
@@ -542,46 +504,8 @@
                             </div>
                         </div>
                         <p class="certificate-description">
-                            Advanced Digital Marketing Certified Course with SEO management Skills.
+                            Digital marketing certification with SEO management skills.
                         </p>
-                        <div class="certificate-actions">
-                            <a href="#" class="certificate-btn view-btn">
-                                <i class="fas fa-eye"></i>
-                                View Certificate
-                            </a>
-                            <a href="#" class="certificate-btn verify-btn">
-                                <i class="fas fa-check-circle"></i>
-                                Verify
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="certificate-card" style="--card-index: 2;">
-                    <div class="certificate-image">
-                        <img src="assets/certificates/linkedin-cloud.jpg" alt="UI/UX Design Certificate">
-                    </div>
-                    <div class="certificate-content">
-                        <h3 class="certificate-title">UI/UX Design</h3>
-                        <div class="certificate-meta">
-                            <div class="certificate-issuer">
-                                <i class="fas fa-award"></i>
-                                LinkedIn Learning
-                            </div>
-                        </div>
-                        <p class="certificate-description">
-                            Professional UI/UX Design certification focusing on user-centered design principles and modern interface design techniques.
-                        </p>
-                        <div class="certificate-actions">
-                            <a href="#" class="certificate-btn view-btn">
-                                <i class="fas fa-eye"></i>
-                                View Certificate
-                            </a>
-                            <a href="#" class="certificate-btn verify-btn">
-                                <i class="fas fa-check-circle"></i>
-                                Verify
-                            </a>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -594,258 +518,57 @@
         </div>
     </section>
 
-    <!-- Co-Curricular Section -->
-    <section id="co-curricular" class="co-curricular-section">
-        <div class="container">
-            <div class="section-header">
-                <i class="fas fa-users section-icon"></i>
-                <h2 class="section-title">Co-Curricular Activities</h2>
-            </div>
-            <div class="curricular-grid">
-                <div class="curricular-card featured" style="--card-index: 0;">
-                    <div class="activity-status status-active">
-                        <i class="fas fa-circle"></i> Active
-                    </div>
-                    <div class="activity-icon-wrapper">
-                        <i class="fas fa-theater-masks activity-icon"></i>
-                    </div>
-                    <div class="activity-content">
-                        <h3 class="activity-title">Management Head (Event Management & Marketing)</h3>
-                        <div class="activity-date">
-                            <i class="fas fa-calendar-alt"></i>
-                            April 2024
-                        </div>
-                        <p class="activity-description">
-                            Leading cultural performances and event coordination for One India celebrations, promoting unity through arts and culture.
-                        </p>
-                        <div class="activity-stats">
-                            <div class="activity-stat">
-                                <i class="fas fa-users stat-icon"></i>
-                                <div class="stat-info">
-                                    <span class="stat-value">100+</span>
-                                    <span class="stat-label">Participants</span>
-                                </div>
-                            </div>
-                            <div class="activity-stat">
-                                <i class="fas fa-star stat-icon"></i>
-                                <div class="stat-info">
-                                    <span class="stat-value">15+</span>
-                                    <span class="stat-label">Performances</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="activity-tags">
-                            <span class="activity-tag">Event Management</span>
-                            <span class="activity-tag">Dance</span>
-                            <span class="activity-tag">Cultural</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="curricular-card" style="--card-index: 1;">
-                    <div class="activity-status status-active">
-                        <i class="fas fa-circle"></i> Active
-                    </div>
-                    <div class="activity-icon-wrapper">
-                        <i class="fas fa-laptop-code activity-icon"></i>
-                    </div>
-                    <div class="activity-content">
-                        <h3 class="activity-title">Member – Trics Club</h3>
-                        <div class="activity-date">
-                            <i class="fas fa-calendar-alt"></i>
-                            April 2024
-                        </div>
-                        <p class="activity-description">
-                            Active member of the technical club, participating in coding competitions and workshops to enhance technical skills.
-                        </p>
-                        <div class="activity-stats">
-                            <div class="activity-stat">
-                                <i class="fas fa-code stat-icon"></i>
-                                <div class="stat-info">
-                                    <span class="stat-value">20+</span>
-                                    <span class="stat-label">Projects</span>
-                                </div>
-                            </div>
-                            <div class="activity-stat">
-                                <i class="fas fa-trophy stat-icon"></i>
-                                <div class="stat-info">
-                                    <span class="stat-value">5+</span>
-                                    <span class="stat-label">Competitions</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="activity-tags">
-                            <span class="activity-tag">Technical</span>
-                            <span class="activity-tag">Coding</span>
-                            <span class="activity-tag">Development</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="curricular-card" style="--card-index: 2;">
-                    <div class="activity-status status-active">
-                        <i class="fas fa-circle"></i> Active
-                    </div>
-                    <div class="activity-icon-wrapper">
-                        <i class="fas fa-hands-helping activity-icon"></i>
-                    </div>
-                    <div class="activity-content">
-                        <h3 class="activity-title">Member – Robinhood Army</h3>
-                        <div class="activity-date">
-                            <i class="fas fa-calendar-alt"></i>
-                            April 2023
-                        </div>
-                        <p class="activity-description">
-                            Volunteering with Robinhood Army to help underprivileged communities through various social initiatives and food distribution drives.
-                        </p>
-                        <div class="activity-stats">
-                            <div class="activity-stat">
-                                <i class="fas fa-hand-holding-heart stat-icon"></i>
-                                <div class="stat-info">
-                                    <span class="stat-value">50+</span>
-                                    <span class="stat-label">Drives</span>
-                                </div>
-                            </div>
-                            <div class="activity-stat">
-                                <i class="fas fa-users stat-icon"></i>
-                                <div class="stat-info">
-                                    <span class="stat-value">1000+</span>
-                                    <span class="stat-label">People Helped</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="activity-tags">
-                            <span class="activity-tag">Social Service</span>
-                            <span class="activity-tag">Community</span>
-                            <span class="activity-tag">Volunteer</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Extra-Curricular Section -->
-    <section id="extra-curricular" class="extra-curricular-section">
-        <div class="container">
-            <div class="section-header">
-                <i class="fas fa-star section-icon"></i>
-                <h2 class="section-title">Extra-Curricular Activities</h2>
-            </div>
-            <div class="curricular-grid">
-                <div class="curricular-card featured" style="--card-index: 0;">
-                    <div class="activity-status status-active">
-                        <i class="fas fa-circle"></i> Active
-                    </div>
-                    <div class="activity-icon-wrapper">
-                        <i class="fas fa-cube activity-icon"></i>
-                    </div>
-                    <div class="activity-content">
-                        <h3 class="activity-title">3D Animation & Artist</h3>
-                        <div class="activity-date">
-                            <i class="fas fa-calendar-alt"></i>
-                            Since October 2020
-                        </div>
-                        <p class="activity-description">
-                            Creating stunning 3D animations and artwork using industry-standard tools like Blender and Maya. Specializing in character animation and environmental design.
-                        </p>
-                        <div class="activity-stats">
-                            <div class="activity-stat">
-                                <i class="fas fa-film stat-icon"></i>
-                                <div class="stat-info">
-                                    <span class="stat-value">30+</span>
-                                    <span class="stat-label">Projects</span>
-                                </div>
-                            </div>
-                            <div class="activity-stat">
-                                <i class="fas fa-clock stat-icon"></i>
-                                <div class="stat-info">
-                                    <span class="stat-value">3+</span>
-                                    <span class="stat-label">Years</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="activity-tags">
-                            <span class="activity-tag">3D Animation</span>
-                            <span class="activity-tag">Digital Art</span>
-                            <span class="activity-tag">Character Design</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- Achievements Section -->
     <section id="achievements" class="achievements-section">
         <div class="container">
             <div class="section-header">
                 <i class="fas fa-trophy section-icon"></i>
-                <h2 class="section-title">Achievements</h2>
+                <h2 class="section-title">Achievements &amp; Leadership</h2>
             </div>
             <div class="achievements-grid">
                 <div class="achievement-card featured" style="--card-index: 0;">
                     <div class="achievement-icon-wrapper">
-                        <i class="fas fa-users achievement-icon"></i>
+                        <i class="fas fa-chart-line achievement-icon"></i>
                     </div>
-                    <h3 class="achievement-title">Cultural Event Volunteer & Hospitality Coordinator</h3>
+                    <h3 class="achievement-title">60%+ Conversion &amp; 100% CSAT at Kochar Tech</h3>
                     <div class="achievement-date">
                         <i class="fas fa-calendar-alt"></i>
-                        Since September 2022
+                        First month, Aug–Sep 2026
                     </div>
                     <ul>
-                        <li>Successfully coordinated multiple cultural events with 500+ attendees</li>
-                        <li>Managed a team of 20+ volunteers for event operations</li>
-                        <li>Achieved 95% positive feedback from event participants</li>
+                        <li>60%+ conversion in the first month as a Tech Support Executive</li>
+                        <li>100% customer satisfaction (CSAT) on CRM-based data/cloud support</li>
                     </ul>
-                    <div class="achievement-stats">
-                        <div class="stat-item">
-                            <i class="fas fa-users stat-icon"></i>
-                            <div>
-                                <div class="stat-value">500+</div>
-                                <div class="stat-label">Attendees</div>
-                            </div>
-                        </div>
-                        <div class="stat-item">
-                            <i class="fas fa-calendar-check stat-icon"></i>
-                            <div>
-                                <div class="stat-value">10+</div>
-                                <div class="stat-label">Events</div>
-                            </div>
-                        </div>
-                    </div>
                 </div>
 
                 <div class="achievement-card" style="--card-index: 1;">
                     <div class="achievement-icon-wrapper">
-                        <i class="fas fa-award achievement-icon"></i>
+                        <i class="fas fa-graduation-cap achievement-icon"></i>
                     </div>
-                    <h3 class="achievement-title">Zonal and District Level Debate Champion</h3>
+                    <h3 class="achievement-title">B.Tech CSE (Cyber Security), LPU — 2026</h3>
                     <div class="achievement-date">
                         <i class="fas fa-calendar-alt"></i>
-                        Since September 2022
+                        Graduated July 2026 · CGPA 7.67/10
                     </div>
                     <ul>
-                        <li>Won first place in District level Hindi debate competition</li>
-                        <li>Secured top positions in multiple English debate competitions</li>
-                        <li>Represented school at state-level competitions</li>
+                        <li>Completed B.Tech capstone: ECHO AI intelligent work assistant</li>
+                        <li>Google Cybersecurity Professional Certificate (January 2026)</li>
                     </ul>
-                    <div class="achievement-stats">
-                        <div class="stat-item">
-                            <i class="fas fa-trophy stat-icon"></i>
-                            <div>
-                                <div class="stat-value">5+</div>
-                                <div class="stat-label">Awards</div>
-                            </div>
-                        </div>
-                        <div class="stat-item">
-                            <i class="fas fa-star stat-icon"></i>
-                            <div>
-                                <div class="stat-value">10+</div>
-                                <div class="stat-label">Competitions</div>
-                            </div>
-                        </div>
+                </div>
+
+                <div class="achievement-card" style="--card-index: 2;">
+                    <div class="achievement-icon-wrapper">
+                        <i class="fas fa-users achievement-icon"></i>
                     </div>
+                    <h3 class="achievement-title">Sales &amp; Marketing Leadership</h3>
+                    <div class="achievement-date">
+                        <i class="fas fa-calendar-alt"></i>
+                        2023 – 2026
+                    </div>
+                    <ul>
+                        <li>Head of Sales &amp; Marketing, Division of Youth Capital (LPU), 2023–2026</li>
+                        <li>Marketing &amp; Website Manager, Vidyut Technology, 2024–2025</li>
+                    </ul>
                 </div>
             </div>
         </div>
@@ -864,12 +587,12 @@
                         <i class="fas fa-university"></i>
                     </div>
                     <div class="timeline-content">
-                        <div class="timeline-date">2021 - Present</div>
+                        <div class="timeline-date">2022 – 2026</div>
                         <h3>Bachelor of Technology</h3>
-                        <h4>Computer Science and Engineering</h4>
+                        <h4>Computer Science &amp; Engineering (Cyber Security)</h4>
                         <p class="timeline-institution">Lovely Professional University</p>
                         <p class="timeline-location">Jalandhar, Punjab</p>
-                        <p class="timeline-grade">CGPA: 6.61</p>
+                        <p class="timeline-grade">Graduated July 2026 · CGPA: 7.67/10</p>
                     </div>
                 </div>
 
@@ -878,10 +601,10 @@
                         <i class="fas fa-school"></i>
                     </div>
                     <div class="timeline-content">
-                        <div class="timeline-date">2020 - 2021</div>
+                        <div class="timeline-date">2022</div>
                         <h3>Intermediate (CBSE)</h3>
                         <h4>Science Stream</h4>
-                        <p class="timeline-institution">Greenway Modern School</p>
+                        <p class="timeline-institution">Greenway Modern School, New Delhi</p>
                         <p class="timeline-grade">Percentage: 70%</p>
                     </div>
                 </div>
@@ -891,9 +614,9 @@
                         <i class="fas fa-book"></i>
                     </div>
                     <div class="timeline-content">
-                        <div class="timeline-date">2018 - 2019</div>
+                        <div class="timeline-date">2020</div>
                         <h3>High School (CBSE)</h3>
-                        <p class="timeline-institution">Greenway Modern School</p>
+                        <p class="timeline-institution">Greenway Modern School, New Delhi</p>
                         <p class="timeline-grade">Percentage: 70%</p>
                     </div>
                 </div>
@@ -901,16 +624,39 @@
         </div>
     </section>
 
-    <!-- Hire Me Section -->
-    <section class="hire-me-section">
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
         <div class="container">
-            <div class="hire-me-content">
-                <h2>Let's Work Together!</h2>
-                <p>I'm currently available for freelance work and exciting opportunities.</p>
-                <a href="hire-me.html" class="hire-me-btn" target="_blank">
-                    <i class="fas fa-heart"></i>
-                    Hire Me!
+            <div class="section-header">
+                <i class="fas fa-envelope section-icon"></i>
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="section-subtitle">Open to tech roles in Noida, Gurgaon and Delhi — front-end/UI-UX, cybersecurity/SOC, technical support and IT sales</p>
+            </div>
+            <div class="contact-grid">
+                <a href="mailto:suryanshthakurwk@gmail.com" class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <p>suryanshthakurwk@gmail.com</p>
                 </a>
+                <a href="https://www.linkedin.com/in/suryanshthakur1811" class="contact-card" target="_blank" rel="noopener">
+                    <i class="fab fa-linkedin-in"></i>
+                    <h3>LinkedIn</h3>
+                    <p>linkedin.com/in/suryanshthakur1811</p>
+                </a>
+                <a href="https://github.com/beingcrazyasalways" class="contact-card" target="_blank" rel="noopener">
+                    <i class="fab fa-github"></i>
+                    <h3>GitHub</h3>
+                    <p>github.com/beingcrazyasalways</p>
+                </a>
+                <div class="contact-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Location</h3>
+                    <p>Delhi NCR, India</p>
+                </div>
+            </div>
+            <div class="contact-cta">
+                <a href="resume.pdf" class="btn btn-primary" download><i class="fas fa-download"></i> Download Resume</a>
+                <a href="hire-me.html" class="btn btn-outline"><i class="fas fa-heart"></i> Hire Me</a>
             </div>
         </div>
     </section>
@@ -921,11 +667,14 @@
             <div class="footer-content">
                 <div class="footer-left">
                     <div class="social-links">
-                       <a href="construction.html" class="social-link" aria-label="LinkedIn">
+                        <a href="https://www.linkedin.com/in/suryanshthakur1811" class="social-link" target="_blank" rel="noopener" aria-label="LinkedIn">
                             <i class="fab fa-linkedin-in"></i>
                         </a>
-                        <a href="https://github.com/beingcrazyasalways" target="_blank" aria-label="GitHub">
+                        <a href="https://github.com/beingcrazyasalways" class="social-link" target="_blank" rel="noopener" aria-label="GitHub">
                             <i class="fab fa-github"></i>
+                        </a>
+                        <a href="mailto:suryanshthakurwk@gmail.com" class="social-link" aria-label="Email">
+                            <i class="fas fa-envelope"></i>
                         </a>
                     </div>
                 </div>
@@ -944,7 +693,7 @@
                             View Certificates
                         </a>
                     </div>
-                    <p class="copyright">© 2025 Suryansh Thakur. All rights reserved.</p>
+                    <p class="copyright">© 2026 Suryansh Thakur. All rights reserved.</p>
                 </div>
                 <div class="footer-right">
                     <a href="#home" class="back-to-top">
@@ -957,4 +706,4 @@
 
     <script src="script.js"></script>
 </body>
-</html> 
+</html>
