@@ -24,7 +24,7 @@
    canvas is offscreen/minimised (IntersectionObserver). */
 (function (global) {
   'use strict';
-  var V = '?v=19';
+  var V = '?v=48';
   var PINGPONG = { idle: 1, wave: 1, present: 1, think: 1, listen: 1, count: 1 };
   var ONCE = { hop: 1, thumbsup: 1 };
   var STATES = { idle: 1, wave: 1, present: 1, speak: 1, count: 1, think: 1, celebrate: 1, hop: 1, thumbsup: 1, listen: 1 };
