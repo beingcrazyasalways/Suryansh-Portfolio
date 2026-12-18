@@ -6,7 +6,7 @@
 .hero-head{grid-area:head}.hero-body{grid-area:body}
 .hero-name{font-size:clamp(2.9rem,5.6vw,5rem);font-weight:750;line-height:1.02;margin:.18em 0 .3em}
 .hero-visual{grid-area:visual;position:relative;text-align:center;padding-top:6px}
-.globe-sub{font-size:clamp(1.7rem,3vw,2.5rem);font-weight:650;margin:0 0 4px;color:var(--text)}
+.globe-sub{font-size:clamp(1.7rem,3vw,2.5rem);font-weight:650;margin:0 0 4px;color:var(--text);padding:0 76px} /* v8.9: keep heading glyphs clear of the absolute counter (JA overlap) */
 .globe-sub em{font-style:italic;font-weight:550}
 .globe-counter{position:absolute;top:14px;right:2px;font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--faint)}
 .globe-stage{position:relative;width:min(580px,100%);aspect-ratio:1;margin:6px auto 0;perspective:850px;touch-action:pan-y;cursor:grab;z-index:1}
