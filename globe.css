@@ -55,9 +55,20 @@
 }
 /* Stacked ≤900 (iPad portrait + mobile): name → photo → intro → globe */
 @media(max-width:900px){
-  .hero88{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "photo" "body" "visual"}
-  .hero-photo{grid-area:photo;position:static;width:min(300px,78%);margin:18px auto 4px}
-  .hero-visual{margin-top:22px}
+  .hero88{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "photo" "body" "visual";row-gap:0}
+  /* v8.8.3 spacing rhythm (user feedback 18 Dec): one tight vertical scale —
+     eyebrow → name → hand line → photo → lead → badge → CTAs → globe */
+  .hero{padding-top:20px}
+  .hero-name{margin:.14em 0 .16em}
+  .hero-head .hand{margin:0 0 2px}
+  .hero-photo{grid-area:photo;position:static;width:min(360px,88%);margin:16px auto 10px}
+  .hero-body .lead{margin-top:8px;line-height:1.66}
+  .hero-body .badge{margin-top:16px}
+  .hero-body .hero-cta{margin-top:18px}
+  .hero-body .notice{margin-top:12px}
+  .hero-visual{margin-top:30px}
+  .globe-sub{margin-bottom:2px}
+  .globe-stage{margin-top:4px}
   .hero-visual .globe-avail,.hero-visual .globe-roles,.hero-visual .globe-selected,.hero-visual .globe-hint{padding-left:0;text-align:center}
   .globe-avail{justify-content:center}
   .globe-stage{width:min(520px,92%)}
