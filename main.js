@@ -111,7 +111,7 @@ if(bb&&shelf)bb.addEventListener('click',function(){shelf.hidden=!shelf.hidden;}
 var zonesSeen=jstore('atlas-zones')||[],workSeen=jstore('atlas-workshops')||[],domainsSeen=jstore('atlas-domains')||[];
 if(!Array.isArray(zonesSeen))zonesSeen=[];if(!Array.isArray(workSeen))workSeen=[];if(!Array.isArray(domainsSeen))domainsSeen=[]; /* legacy shapes must not crash sync */
 var hud=document.getElementById('hud'),hudZ=document.getElementById('hudZones'),hudW=document.getElementById('hudWork'),hudDots=document.getElementById('hudDots');
-function showHUD(){if(hud&&!sstore('atlas-hud-off')){hud.classList.add('show');hud.classList.remove('hud-hide');if(typeof _hudFadeSoon==='function')_hudFadeSoon();}}
+function showHUD(){if(hud&&!sstore('atlas-hud-off')){hud.classList.add('show');if(!_hudScrolling)hud.classList.remove('hud-hide');}}
 function legacyWorkshopSlugs(){
  /* Reconcile every historical storage shape into the canonical slug list:
     canonical array, object maps {slug:true}, comma strings, per-demo keys
@@ -183,14 +183,18 @@ var _hudLastY=window.scrollY,_hudTick=false,_hudFadeT=null;
 /* v8.5: HUD auto-fades after 3.5s so it never sits over reading text;
    scroll-up / zone progress brings it back briefly. */
 function _hudFadeSoon(){if(_hudFadeT)clearTimeout(_hudFadeT);_hudFadeT=setTimeout(function(){if(hud&&!hud.matches(':hover')&&!hud.contains(document.activeElement))hud.classList.add('hud-hide');},3500);}
+var _hudStopT=null,_hudScrolling=false;
 window.addEventListener('scroll',function(){
  if(_hudTick)return;_hudTick=true;
  requestAnimationFrame(function(){
   _hudTick=false;
   if(!hud||!hud.classList.contains('show')){_hudLastY=window.scrollY;return;}
   var y=window.scrollY;
-  if(y>560&&y>_hudLastY+6)hud.classList.add('hud-hide');
-  else if(y<_hudLastY-4||y<=560){hud.classList.remove('hud-hide');_hudFadeSoon();}
+  /* v8.8.2: get out of the way the moment scrolling starts (either
+     direction); fade back in only once scrolling has stopped. */
+  if(Math.abs(y-_hudLastY)>2){_hudScrolling=true;hud.classList.add('hud-hide');}
+  if(_hudStopT)clearTimeout(_hudStopT);
+  _hudStopT=setTimeout(function(){_hudScrolling=false;if(hud&&hud.classList.contains('show'))hud.classList.remove('hud-hide');},500);
   _hudLastY=y;
  });
 },{passive:true});
@@ -356,11 +360,11 @@ var ring=document.getElementById('cursorRing');if(ring){ring.hidden=false;docume
   if(state.loading)return Promise.resolve(false);
   state.loading=true;state.error=null;setPill('loading');
   if(openOnLoad)window.__shivOpenOnLoad=true;
-  return loadStyle('shiv.css?v=54').catch(function(){return true;})
-   .then(function(){if(document.getElementById('hero-canvas'))return loadScript('hero.js?v=54',4000).catch(function(){return true;});return true;})
-   .then(function(){return loadScript('assets/shiv-app/shiv-engine.js?v=54',8000);})
-   .then(function(){return loadScript('shiv-ai-client.js?v=54',4000).catch(function(){return true;});}) /* Shiv AI client (Gemini fallback); failure = rule-only chat */
-   .then(function(){return loadScript('shiv.js?v=54',8000);})
+  return loadStyle('shiv.css?v=55').catch(function(){return true;})
+   .then(function(){if(document.getElementById('hero-canvas'))return loadScript('hero.js?v=55',4000).catch(function(){return true;});return true;})
+   .then(function(){return loadScript('assets/shiv-app/shiv-engine.js?v=55',8000);})
+   .then(function(){return loadScript('shiv-ai-client.js?v=55',4000).catch(function(){return true;});}) /* Shiv AI client (Gemini fallback); failure = rule-only chat */
+   .then(function(){return loadScript('shiv.js?v=55',8000);})
    .then(function(){state.loaded=true;state.loading=false;document.documentElement.classList.add('shiv-loaded');if(pill)pill.remove();return true;})
    .catch(function(e){state.loading=false;state.error=String(e&&e.message||e);setPill('paused');return false;});
  }
