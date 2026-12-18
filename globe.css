@@ -28,8 +28,9 @@
 .globe-dive-img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top center;border-radius:12px;border:1px solid var(--line);margin-bottom:16px;display:block;background:var(--bg)}
 .globe-dive-img[hidden]{display:none}
 /* Photo card overlaps the globe's lower-left edge, in front of it */
-.hero-photo{position:absolute;z-index:4;width:min(232px,24%);left:45%;bottom:2%;margin:0;box-shadow:0 24px 54px var(--shadow)}
-.globe-avail{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;font-size:.95rem}
+.hero-photo{position:absolute;z-index:4;width:min(218px,23%);left:43%;bottom:5%;margin:0;box-shadow:0 24px 54px var(--shadow)}
+.globe-avail{display:flex;align-items:center;justify-content:flex-start;gap:10px;margin-top:22px;font-size:.95rem}
+.hero-visual .globe-avail,.hero-visual .globe-roles,.hero-visual .globe-selected,.hero-visual .globe-hint{padding-left:296px;text-align:left}
 .globe-orb{width:22px;height:22px;border-radius:50%;flex:none;background:radial-gradient(circle at 32% 30%,#FFE3B3,var(--accent) 55%,#B96A1B);box-shadow:0 6px 16px var(--shadow)}
 .globe-avail a{color:var(--text);text-underline-offset:4px}
 .globe-roles{margin-top:10px;font-size:.88rem;line-height:1.55;color:var(--muted)}
@@ -48,14 +49,17 @@
 .globe-dive-card .row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
 /* iPad 901–1100: two columns, tighter overlap */
 @media(max-width:1100px) and (min-width:901px){
-  .hero-photo{width:min(196px,22%);left:40%}
+  .hero-photo{width:min(186px,21%);left:40%;bottom:6%}
   .globe-stage{width:min(500px,100%)}
+  .hero-visual .globe-avail,.hero-visual .globe-roles,.hero-visual .globe-selected,.hero-visual .globe-hint{padding-left:262px}
 }
 /* Stacked ≤900 (iPad portrait + mobile): name → photo → intro → globe */
 @media(max-width:900px){
   .hero88{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "photo" "body" "visual"}
   .hero-photo{grid-area:photo;position:static;width:min(300px,78%);margin:18px auto 4px}
   .hero-visual{margin-top:22px}
+  .hero-visual .globe-avail,.hero-visual .globe-roles,.hero-visual .globe-selected,.hero-visual .globe-hint{padding-left:0;text-align:center}
+  .globe-avail{justify-content:center}
   .globe-stage{width:min(520px,92%)}
   .globe-counter{top:10px}
 }
