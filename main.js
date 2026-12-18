@@ -111,7 +111,7 @@ if(bb&&shelf)bb.addEventListener('click',function(){shelf.hidden=!shelf.hidden;}
 var zonesSeen=jstore('atlas-zones')||[],workSeen=jstore('atlas-workshops')||[],domainsSeen=jstore('atlas-domains')||[];
 if(!Array.isArray(zonesSeen))zonesSeen=[];if(!Array.isArray(workSeen))workSeen=[];if(!Array.isArray(domainsSeen))domainsSeen=[]; /* legacy shapes must not crash sync */
 var hud=document.getElementById('hud'),hudZ=document.getElementById('hudZones'),hudW=document.getElementById('hudWork'),hudDots=document.getElementById('hudDots');
-function showHUD(){if(hud&&!sstore('atlas-hud-off'))hud.classList.add('show');}
+function showHUD(){if(hud&&!sstore('atlas-hud-off')){hud.classList.add('show');hud.classList.remove('hud-hide');if(typeof _hudFadeSoon==='function')_hudFadeSoon();}}
 function legacyWorkshopSlugs(){
  /* Reconcile every historical storage shape into the canonical slug list:
     canonical array, object maps {slug:true}, comma strings, per-demo keys
@@ -179,7 +179,10 @@ window.addEventListener('scroll',function(){if(window.scrollY>240)showHUD();},{p
 if(window.scrollY>240)showHUD();
 /* v8.4.1: HUD gets out of the way while scrolling down through content
    (it covered stat cards on phones); it returns on scroll up / near top. */
-var _hudLastY=window.scrollY,_hudTick=false;
+var _hudLastY=window.scrollY,_hudTick=false,_hudFadeT=null;
+/* v8.5: HUD auto-fades after 3.5s so it never sits over reading text;
+   scroll-up / zone progress brings it back briefly. */
+function _hudFadeSoon(){if(_hudFadeT)clearTimeout(_hudFadeT);_hudFadeT=setTimeout(function(){if(hud&&!hud.matches(':hover')&&!hud.contains(document.activeElement))hud.classList.add('hud-hide');},3500);}
 window.addEventListener('scroll',function(){
  if(_hudTick)return;_hudTick=true;
  requestAnimationFrame(function(){
@@ -187,7 +190,7 @@ window.addEventListener('scroll',function(){
   if(!hud||!hud.classList.contains('show')){_hudLastY=window.scrollY;return;}
   var y=window.scrollY;
   if(y>560&&y>_hudLastY+6)hud.classList.add('hud-hide');
-  else if(y<_hudLastY-4||y<=560)hud.classList.remove('hud-hide');
+  else if(y<_hudLastY-4||y<=560){hud.classList.remove('hud-hide');_hudFadeSoon();}
   _hudLastY=y;
  });
 },{passive:true});
@@ -272,6 +275,9 @@ var ec=document.getElementById('eggClose');if(ec&&egg)ec.addEventListener('click
 function runCounter(el){var end=parseFloat(el.getAttribute('data-count')),dec=parseInt(el.getAttribute('data-decimals')||'0',10),suf=el.getAttribute('data-suffix')||'';
 function fmt(v){return v.toFixed(dec)+suf;}
 if(reduced){el.textContent=fmt(end);return;}
+/* v8.5 toolkit: Anime.js eased count-up (React Bits CountUp pattern);
+   falls through to the built-in rAF counter when unavailable. */
+if(window.anime&&window.anime.animate){var _from=dec>0?Math.max(0,end-1.67):Math.floor(end*0.6);var _obj={v:_from};window.anime.animate(_obj,{v:end,duration:1200,ease:'outExpo',onUpdate:function(){el.textContent=fmt(_obj.v);},onComplete:function(){el.textContent=fmt(end);}});return;}
 var from=dec>0?Math.max(0,end-1.67):Math.floor(end*0.6),st=null,dur=1000;
 function step(ts){if(!st)st=ts;var p=Math.min((ts-st)/dur,1);var e=1-Math.pow(1-p,3);el.textContent=fmt(from+(end-from)*e);if(p<1)requestAnimationFrame(step);else el.textContent=fmt(end);}
 requestAnimationFrame(step);}
@@ -350,10 +356,11 @@ var ring=document.getElementById('cursorRing');if(ring){ring.hidden=false;docume
   if(state.loading)return Promise.resolve(false);
   state.loading=true;state.error=null;setPill('loading');
   if(openOnLoad)window.__shivOpenOnLoad=true;
-  return loadStyle('shiv.css?v=19').catch(function(){return true;})
-   .then(function(){if(document.getElementById('hero-canvas'))return loadScript('hero.js?v=19',4000).catch(function(){return true;});return true;})
-   .then(function(){return loadScript('assets/shiv-app/shiv-engine.js?v=19',8000);})
-   .then(function(){return loadScript('shiv.js?v=19',8000);})
+  return loadStyle('shiv.css?v=52').catch(function(){return true;})
+   .then(function(){if(document.getElementById('hero-canvas'))return loadScript('hero.js?v=52',4000).catch(function(){return true;});return true;})
+   .then(function(){return loadScript('assets/shiv-app/shiv-engine.js?v=52',8000);})
+   .then(function(){return loadScript('shiv-ai-client.js?v=52',4000).catch(function(){return true;});}) /* Shiv AI client (Gemini fallback); failure = rule-only chat */
+   .then(function(){return loadScript('shiv.js?v=52',8000);})
    .then(function(){state.loaded=true;state.loading=false;document.documentElement.classList.add('shiv-loaded');if(pill)pill.remove();return true;})
    .catch(function(e){state.loading=false;state.error=String(e&&e.message||e);setPill('paused');return false;});
  }
@@ -390,3 +397,34 @@ window.addEventListener('atlas:langchange',function(e){syncCvLinks(e.detail&&e.d
 document.addEventListener('atlas:langchange',function(e){syncCvLinks(e.detail&&e.detail.lang?e.detail.lang:(document.documentElement.lang==='ja'?'ja':'en'));});
 syncCvLinks(document.documentElement.lang==='ja'?'ja':'en');
 })();
+
+/* ===== v8.5 (user iPhone screenshots 18 Dec 05:48 IST) ===== */
+/* D2: hologram cluster steps aside while the hero is in view
+   (html.holo-hero, styled in shiv.css) so it never covers the hero
+   notice line, CTAs or photo. Returns once the hero scrolls away. */
+(function(){
+ var hero=document.querySelector('.hero');if(!hero)return;
+ function check(){
+  var r=hero.getBoundingClientRect();
+  document.documentElement.classList.toggle('holo-hero',r.bottom>window.innerHeight*0.35&&r.top<window.innerHeight);
+ }
+ var tick=false;
+ window.addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;check();});},{passive:true});
+ window.addEventListener('resize',check,{passive:true});
+ check();
+})();
+/* D4: stamp each table cell with its column header so the stacked
+   phone layout can label rows (CSS td::before). Re-stamps on language
+   change because headers re-render from the dictionary. */
+function stampTableLabels(){
+ document.querySelectorAll('table').forEach(function(tb){
+  var heads=Array.prototype.map.call(tb.querySelectorAll('thead th'),function(th){return th.textContent.trim();});
+  tb.querySelectorAll('tbody tr').forEach(function(tr){
+   Array.prototype.forEach.call(tr.children,function(td,i){if(heads[i])td.setAttribute('data-label',heads[i]);});
+  });
+ });
+}
+stampTableLabels();
+if(window.AtlasI18n&&window.AtlasI18n.onChange)window.AtlasI18n.onChange(function(){setTimeout(stampTableLabels,0);});
+/* Toolkit note: Anime.js count-ups live inside runCounter (above);
+   the ridge line-draw lives in hero.js. */

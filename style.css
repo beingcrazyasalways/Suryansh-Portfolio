@@ -518,3 +518,81 @@ footer{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
 @media(min-width:701px) and (max-width:1419px){
  .footer-cta{margin-right:0}
 }
+
+/* ===== v8.5 mobile fix (user iPhone screenshots 18 Dec 05:48 IST) =====
+   D1 type/buttons, D2 fixed-element overlaps, D3 ridge backdrop calm,
+   D4 responsive table. Toolkit discipline: Pro Max spacing/type scale,
+   17-tip polish (buttons one line, nothing scrolls sideways, focus ring
+   kept, tinted shadows), Impeccable (no thin small text), Unslop
+   (no pill-everything excess: CTAs become tidy two-row grid). */
+/* iOS text autosizing inflated hero text/buttons in webviews: pin the
+   adjustment so the authored scale is what renders. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(max-width:640px){
+ body{line-height:1.6}
+ h1{font-size:clamp(2.15rem,11vw,2.9rem)}
+ h2{font-size:clamp(1.55rem,6.8vw,2rem)}
+ .lead{font-size:1rem;line-height:1.62}
+ .hand{font-size:1.18rem}
+ .eyebrow{font-size:.74rem}
+ .badge{font-size:.8rem;padding:6px 12px;max-width:100%}
+ .btn{font-size:.9375rem;padding:10px 18px;min-height:48px;white-space:nowrap}
+ .hero{padding-top:56px;padding-bottom:56px} /* HUD (top-docked) clears the eyebrow; bottom room for the photo */
+ /* Hero CTAs: two tidy rows, single-line labels, no 164px lane squeeze
+    (the hologram cluster now steps aside while the hero is in view —
+    html.holo-hero in shiv.css — so the lane is free). */
+ .hero-cta{padding-right:0;gap:10px}
+ .hero-cta>.btn{flex:1 1 0;min-width:0}
+ .hero-cta .cv-group{flex:1 1 100%;display:flex;gap:10px}
+ .hero-cta .cv-group .btn{flex:1 1 0;min-width:0;font-size:.875rem;padding:10px 10px;white-space:nowrap;word-break:keep-all}
+ .hero .note-sm{font-size:.8rem}
+ section{padding:clamp(44px,10vw,64px) 0}
+ /* Interactive rows keep the controls lane (scroll-rest safety) but
+    buttons wrap as whole pills to the next line instead of wrapping
+    their own text. */
+ .proj-links,.filter-row{padding-right:108px}
+ .proj-links .btn,.filter-row .filter-chip{white-space:nowrap;flex-shrink:0}
+ .stat{padding:16px 10px}
+ .stat .num{font-size:clamp(1.6rem,7vw,2rem)}
+ .stat .lbl{font-size:.82rem;line-height:1.45}
+ /* D3: stats sit on a tidy panel; the ridge canvas fades out behind
+    them instead of spiking through the cards. */
+ .stats{background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:0 10px 28px var(--shadow)}
+ #hero-canvas{opacity:.55;-webkit-mask-image:linear-gradient(to bottom,#000 44%,transparent 80%);mask-image:linear-gradient(to bottom,#000 44%,transparent 80%)} /* v8.5.1 F4: canvas art fully clears before the CTA/notice zone on phones */
+ .drag-hint{font-size:.72rem}
+}
+/* HUD: hide together with the dock instead of sliding to the very top
+   over hero text; frosted panel keeps transient pass-under readable. */
+.hud{background:color-mix(in srgb,var(--panel) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+@media(max-width:1199px){
+ html.dock-hidden .hud{transform:translateY(-260%);opacity:0;pointer-events:none}
+}
+/* D4: tables stack into labelled rows on phones — no clipped columns,
+   no sideways scroll. Labels come from the header cells (main.js
+   stamps data-label; the static text stays the fallback). */
+@media(max-width:640px){
+ .table-wrap{overflow:visible}
+ table{min-width:0;width:100%}
+ table thead{display:none}
+ table tr{display:block;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;background:var(--panel);overflow:hidden}
+ table td{display:flex;gap:12px;align-items:baseline;border:none;border-bottom:1px solid var(--line);padding:10px 12px;font-size:.92rem;line-height:1.5}
+ table td:last-child{border-bottom:none}
+ table td::before{content:attr(data-label);flex:0 0 34%;font-family:"IBM Plex Mono","Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",monospace;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);font-weight:600}
+ table td:first-child{font-weight:700;color:var(--text)}
+}
+/* v8.5b: hero CTA hierarchy — primary full-width row, then two tidy
+   rows; every label fits its pill (no clipped text). HUD auto-fades
+   (main.js timer) so it never sits over reading text. */
+@media(max-width:640px){
+ .hero-cta>.btn:first-child{flex:1 1 100%}
+ .hero-cta .btn{overflow:hidden;text-overflow:ellipsis}
+ .hud{font-size:.66rem;gap:4px;padding:2px 8px}
+}
+/* ASN Finserv client-work card (patch 18 Dec 2026) */
+.client-grid{grid-template-columns:1fr}
+.client-card{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:22px;align-items:start}
+.client-body{display:flex;flex-direction:column;gap:10px;min-width:0}
+.proj-thumb{margin:0;min-width:0}
+.proj-thumb img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:calc(var(--radius) - 6px);border:1px solid var(--line)}
+.proj-thumb figcaption{margin-top:8px}
+@media(max-width:900px){.client-card{grid-template-columns:1fr}}

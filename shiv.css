@@ -619,3 +619,31 @@ body.shiv-dragging{user-select:none;-webkit-user-select:none}
 html.holo-footer #shiv-root .shiv-stage,html.holo-footer .shiv-controls,html.holo-footer .shiv-chatpill,html.holo-footer .shiv-lite-pill,html.holo-footer .shiv-avatar-btn,html.holo-footer .shiv-reopen{opacity:0!important;visibility:hidden;pointer-events:none!important}
 html.holo-footer #shiv-root.panel-open .shiv-stage{opacity:1!important;visibility:visible}
 @media(prefers-reduced-motion:reduce){#shiv-root .shiv-stage,.shiv-controls,.shiv-chatpill,.shiv-lite-pill,.shiv-avatar-btn,.shiv-reopen{transition:none}}
+
+/* ===== v8.5 (user iPhone screenshots 18 Dec 05:48 IST) =====
+   D2: while the hero is in view the hologram cluster steps aside
+   entirely (same pattern as holo-footer), so it can never cover the
+   hero notice line, CTAs or photo. It returns once the hero scrolls
+   away; panel-open is exempt. The hero carries its own in-flow
+   "Chat with Shiv" button for discoverability. */
+html.holo-hero #shiv-root:not(.panel-open) .shiv-stage.holo-home,
+html.holo-hero #shiv-root:not(.panel-open) .shiv-chatpill,
+html.holo-hero #shiv-root:not(.panel-open) .shiv-hint-pill{opacity:0;visibility:hidden;pointer-events:none}
+.shiv-stage.holo-home,.shiv-chatpill{transition:opacity .3s ease,visibility .3s}
+/* D5 chat UI (Kokonut-style suggestion chips): chips wrap onto visible
+   rows instead of a hidden-scrollbar sideways strip that looked
+   clipped; the chat zone grows to house two chip rows on phones. */
+#shiv-page .shiv-chips,.shiv-chips{flex-wrap:wrap;overflow:visible;max-height:none}
+.shiv-chip{flex:0 1 auto;white-space:nowrap;font-size:.8rem;padding:7px 12px}
+@media(max-width:480px){
+ .shiv-zone-chat{height:clamp(470px,63dvh,610px)}
+ #shiv-page .shiv-chips{max-height:none;padding-bottom:8px}
+ #shiv-page .shiv-msg{font-size:.95rem;line-height:1.55}
+}
+@media(min-width:481px) and (max-width:767px){
+ .shiv-zone-chat{height:clamp(440px,56dvh,560px)}
+ #shiv-page .shiv-chips{max-height:none}
+}
+
+/* Shiv AI honesty note (rendered only when AI_ENABLED) */
+.shiv-ai-note{font-size:.75rem;line-height:1.4;opacity:.75;margin:8px 2px 0}

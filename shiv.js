@@ -27,7 +27,7 @@ en:{
  'ui.speaking':'Shiv is speaking…','ui.voiceAuto':'Shiv voice','ui.retryVoice':'Play my voice','ui.askShiv':'Ask Shiv →','ui.expand':'Expand chat','ui.pageTitle':'Shiv AI — the Virtual Suryansh','ui.pageSub':"I'm Shiv — Suryansh's virtual self. Ask me anything.",'ui.backAtlas':'← Back to the Atlas','ui.dragHint':'Drag Shiv anywhere — tap him to chat',
  'ui.hintMove':'Use \u2190 \u2192 or tap a zone to move Shiv. Click Shiv to chat.',
  'ui.hintSwipe':'Tap a zone to send Shiv there. Tap Shiv to chat.',
- 'ui.fallback':"That's outside what I can answer from Suryansh's profile. Ask me about his projects, skills, experience, education or availability — or reach the real Suryansh directly:",
+ 'ui.fallback':"That's beyond my reach right now.", /* v8.6.24 (user pivot): unexpected questions get the beyond-reach line + suggestion chips */
  'ui.suggest':'Closest matches:',
  'chip.who':'Who are you?','chip.projects':'Show me projects','chip.hire':'Are you available to hire?','chip.cv':'Download CV','chip.contact':'Contact','chip.soc':"What's the SOC demo?",'chip.why':'Why hire you?','chip.tour':'Give me a tour',
  'act.openDemo':'Open demo','act.toggleTheme':'Switch theme','act.switchLang':'Switch to Japanese','act.github':'GitHub','act.cv':'Download CV','act.whatsapp':'WhatsApp','act.email':'Email','act.linkedin':'LinkedIn','act.goZone':'Take me there','act.certs':'See certificates','act.hire':'Hiring page',
@@ -50,9 +50,11 @@ en:{
  'a.experience':"Four stops on my Route Log: Tech Support Executive at Kochar Tech, Gurugram (Aug 2026–present) — CRM data and cloud queries, 60%+ conversion, 100% CSAT. Self-employed WordPress/web and security developer (Nov 2025–present). Head of Sales & Marketing at LPU's Division of Youth Capital (Aug 2023–May 2026). Marketing & Website Manager at Vidyut Technology (Jun 2024–May 2025). Ask me about any one of them.",
  'a.kochar':"At Kochar Tech (Udyog Vihar, Gurugram) I work as a Tech Support Executive in the Tech Support (Phygital) team since August 2026, handling CRM-based data and cloud queries. My results: 60%+ conversion in my first month and a 100% CSAT score. My CRM dashboard and AI Support Copilot demos come straight from this work.",
  'a.selfemployed':"Since November 2025 I've run a self-employed practice building WordPress websites with security, speed, SEO and UX baked in — customised themes and plugins, events, forms and blogs. My ten Atlas workshops grew out of these experiments.",
+ 'a.freelanceRate':"For freelance or client website work I price project by project, not from a fixed rate card — scope, pages, features, timeline and support all change the quote, so I won't invent a number here. Send me the brief on WhatsApp or email and I'll come back with a clear scope and price before any work starts.",
  'a.youthcapital':"From August 2023 to May 2026 I was Head of Sales & Marketing at LPU's Division of Youth Capital — three years leading campaigns, outreach and a team. That's where my sales and marketing instincts (and my CRM/ROI demos) come from.",
  'a.vidyut':"At Vidyut Technology (June 2024–May 2025) I was Marketing & Website Manager — fresh content, SEO basics and a consistent online presence. My first taste of owning a web property end to end.",
- 'a.projects':"I built ten live, working demos — every one runs in your browser with sample data: ECHO AI (task assistant), SEO+GEO Audit Toolkit, Phishing Awareness Trainer, Social Media Content Planner, CRM Sales Pipeline, AI Workflow Builder, Campaign ROI Planner, AI Support Copilot, the SOC Log Triage Console and Atlas Runner, a playable endless-runner game. Ask about any by name, or tap Workshops and I'll walk you there.",
+ 'a.projects':"I built ten live, working demos — every one runs in your browser with sample data: ECHO AI (task assistant), SEO+GEO Audit Toolkit, Phishing Awareness Trainer, Social Media Content Planner, CRM Sales Pipeline, AI Workflow Builder, Campaign ROI Planner, AI Support Copilot, the SOC Log Triage Console and Atlas Runner, a playable endless-runner game. Separate from the demos, my client work includes ASN Finserv — a live 15-page finance and loans website with an EMI calculator, booking flow and admin panel. Ask me about it by name. Ask about any by name, or tap Workshops and I'll walk you there.",
+ 'a.asn':"ASN Finserv is my client project — a 15-page website I built for a Delhi NCR finance and loans consultancy (founder Neeraj Srivastava). It covers six services (housing, property, personal, business and car loans, plus insurance), with an EMI calculator whose maths I verified, an eligibility checker, apply and consultation-booking flows over WhatsApp, email and Google Meet, and a password-protected admin panel with a lead pipeline and CSV export. I also built its SEO/GEO foundations — structured data, sitemap and honest DSA disclaimers. It is a fast static site with zero third-party requests. The live preview is asn-finserv-website.vercel.app. Honest scope: I describe the build, not client results — the client is reviewing the preview before final launch.",
  'a.demo.echo':"ECHO AI — the Dawn Desk (Workshop No. 1) is my B.Tech capstone: an intelligent work assistant that captures tasks, auto-categorises them by type and effort, suggests what to do next, and builds a time-blocked 'Plan my day' with breaks and overload nudges. Built in vanilla JavaScript with localStorage persistence.",
  'a.demo.seo':"The SEO + GEO Audit Toolkit — the Inspector's Ledger (Workshop No. 2) scores pages for both Google and AI answer engines: 11 SEO checks (title, meta, headings, alt text, links) and 10 GEO checks for AI-answer readiness, plus keyword density, readability and a prioritised fix list. It audited this very site — see the Inspection Post (SEO 95/100, GEO 91/100).",
  'a.demo.phishing':"My Phishing Awareness Trainer — the Case File (Workshop No. 3) shows 10 simulated emails and asks you to click the red flags, with scoring and a category breakdown. It grew out of a real phishing awareness campaign I run for a local business (Jan 2026–present). All fictional, zero credential fields.",
@@ -75,7 +77,7 @@ en:{
  'a.availability':"I can join within 15 days — my notice period is 15 days or less, so I can start by early January 2027. I'm actively looking now.",
  'a.salary':"I'd rather discuss salary on a quick call, so we can align on the role, growth and the full package together. I'm flexible for the right opportunity — shall I connect you with the real me?",
  'a.location':"I'm based in Delhi NCR (Ghaziabad) and I'm looking for roles in Noida, Gurgaon or Delhi — on-site or hybrid. I'm happy to discuss the specifics of any role on a call.",
- 'a.workstyle':"I prefer a five-day week; six days is acceptable. Night and rotational shifts are fine for me — support roles taught me that rhythm. I'm currently on a 15-day-or-less notice period.",
+ 'a.workstyle':"I prefer a five-day week; six days is acceptable. Night and rotational shifts are fine for me — support roles taught me that rhythm. Weekend working is fine when the roster needs it. I already commute daily to Udyog Vihar, Gurugram for my current role, so regular office hours and daily on-site attendance work for me. I'm currently on a 15-day-or-less notice period.",
  'a.hiring':"Next steps are simple: download my CV, or message me on WhatsApp/email with the role. I reply fast — support work trains you that way — and I can interview promptly, then join within 15 days of an offer.",
  'a.interview':"I'm available for interviews now and I can join within 15 days of an offer. The fastest way to set one up is WhatsApp or email — buttons below.",
  'a.contact':"Fastest way to reach me: WhatsApp +91-8595843182 or email suryanshthakurwk@gmail.com. I'm also on LinkedIn (linkedin.com/in/suryanshthakur1811) and GitHub (github.com/beingcrazyasalways). I reply the same day.",
@@ -125,7 +127,7 @@ en:{
  'a.japanese':"This site speaks English and Japanese, with a full Japanese 履歴書 — I built it for Japanese recruiters. I speak English and Hindi fluently; the Japanese here is my site's second language, and my demos all switch too.",
  'a.whyShiv':"Shiv is my pet name — Suryansh is my full name. Same person! I'm my virtual self here so you can ask me anything, anytime — and the real me is one tap away on WhatsApp or email.",
  'a.virtual':"I'm Shiv — my virtual self, scripted from my verified CV facts. I answer as myself, in my own words, from my real record. Anything beyond my guidebook, the real me answers on email or WhatsApp — same day.",
- 'a.workmode':"I'm based in Ghaziabad, Delhi NCR, and I'm looking at on-site or hybrid roles in Noida, Gurgaon or Delhi. Remote is something I'm open to discussing for the right role — let's talk specifics on a call.",
+ 'a.workmode':"Right now I work on-site in Gurugram (Udyog Vihar) and live in Ghaziabad, Delhi NCR. For my next role I'm open to on-site or hybrid in Noida, Gurgaon or Delhi; remote is something I'm open to discussing for the right role — let's talk specifics on a call.",
  'a.response':"I reply the same day on WhatsApp and email — support work trained me that way. Interviews: I'm available now, and I can join within 15 days of an offer.",
  'a.relocation':"I live in Ghaziabad and work across Delhi NCR — Noida, Gurgaon and Delhi are all home turf for me. My search is focused on NCR roles; for anything beyond that, let's discuss the specifics on a call.",
  'a.securityProjects':"My security builds: a phishing awareness campaign for a local business plus the trainer demo built from it; a ransomware simulation analysed with Wireshark and Sysinternals during my degree; and the SOC Log Triage Console demo — fictional alerts with transparent severity scoring that shows my L1 triage workflow. Honest scope: degree specialisation + Google Cybersecurity Certificate, not a specific SIEM product claim.",
@@ -177,7 +179,7 @@ ja:{
  'ui.speaking':'シヴが話しています…','ui.voiceAuto':'シヴの声','ui.retryVoice':'声を再生','ui.askShiv':'シヴに聞く →','ui.expand':'チャットを広げる','ui.pageTitle':'Shiv AI — バーチャル・スーリヤンシュ','ui.pageSub':'スーリヤンシュについて何でも聞いてください','ui.backAtlas':'← アトラスへ戻る','ui.dragHint':'シヴはドラッグで移動できます。タップで会話',
  'ui.hintMove':'\u2190 \u2192 キー、またはゾーンをタップしてシヴを移動できます。シヴをクリックすると会話できます。',
  'ui.hintSwipe':'ゾーンをタップするとシヴが移動します。シヴをタップすると会話できます。',
- 'ui.fallback':'その質問はスーリヤンシュのプロフィールからはお答えできません。プロジェクト、スキル、職務経験、学歴、入社可能時期について聞いてください。または、スーリヤンシュ本人へ直接ご連絡ください：',
+ 'ui.fallback':'それは今の私の範囲を超えています。', /* v8.6.24 (user pivot): JA beyond-reach line */
  'ui.suggest':'近い候補：',
  'chip.who':'スーリヤンシュとは？','chip.projects':'プロジェクトを見せて','chip.hire':'採用可能ですか？','chip.cv':'CVをダウンロード','chip.contact':'お問い合わせ','chip.soc':'SOCデモとは？','chip.why':'採用する理由は？','chip.tour':'案内して',
  'act.openDemo':'ライブデモ','act.toggleTheme':'テーマを切り替える','act.switchLang':'Switch to English','act.github':'GitHub','act.cv':'CVをダウンロード','act.whatsapp':'WhatsApp','act.email':'メール','act.linkedin':'LinkedIn','act.goZone':'そこへ行く','act.certs':'資格を見る','act.hire':'採用ページ',
@@ -200,9 +202,11 @@ ja:{
  'a.experience':'ルート・ログの4つの停留所：Kochar Tech（グルグラム）のテクニカルサポート担当（2026年8月〜現在）——CRMデータとクラウドに関する問い合わせ対応、コンバージョン率60%以上、CSAT 100%。自営のWordPress／ウェブ・セキュリティ開発者（2025年11月〜現在）。LPUのDivision of Youth Capitalで営業・マーケティング責任者（2023年8月〜2026年5月）。Vidyut Technologyでマーケティング・ウェブサイト担当（2024年6月〜2025年5月）。どれについても聞いてください。',
  'a.kochar':'Kochar Tech（グルグラム、Udyog Vihar）では2026年8月からテクニカルサポート（Phygital）チームでテクニカルサポート担当を務め、CRMベースのデータとクラウドに関する問い合わせに対応しています。実績は初月コンバージョン率60%以上、CSAT 100%です。CRMダッシュボードとAIサポートコパイロットのデモはこの実務から生まれました。',
  'a.selfemployed':'2025年11月からは自営で、セキュリティ、速度、SEO、UXを組み込んだWordPressウェブサイトを制作しています。テーマやプラグインのカスタマイズ、イベント、フォーム、ブログに対応します。10のアトラス・ワークショップはこれらの実験から生まれました。',
+ 'a.freelanceRate':'フリーランスやクライアント向けのウェブサイト制作は、固定の料金表ではなくプロジェクトごとに見積もりします。範囲、ページ数、機能、納期、サポート内容で価格が変わるため、ここで数字をでっち上げることはしません。要件をWhatsAppまたはメールで送っていただければ、作業開始前に明確な範囲と価格をご提示します。',
  'a.youthcapital':'2023年8月から2026年5月まで、LPUの学生団体Division of Youth Capitalで営業・マーケティング責任者を務め、3年間キャンペーン、アウトリーチ、チーム運営を率いました。営業とマーケティングの感覚（そしてCRM／ROIデモの原点）はここで培われました。',
  'a.vidyut':'Vidyut Technology（2024年6月〜2025年5月）ではマーケティング・ウェブサイト担当として、コンテンツ更新、SEOの基礎、オンラインでの一貫した発信を担いました。ウェブ資産を最初から最後まで任された初めての経験です。',
- 'a.projects':'10の実際に動作するデモがあります。すべてブラウザ内でサンプルデータを使って動きます：ECHO AI（タスクアシスタント）、SEO+GEO監査ツールキット、フィッシング対策トレーナー、SNSコンテンツプランナー、CRM営業パイプライン、AIワークフロービルダー、キャンペーンROIプランナー、AIサポートコパイロット、SOCログトリアージコンソール、そしてプレイ可能なエンドレスランナーゲーム「Atlas Runner」です。名前で聞いていただくか、ワークショップへご案内します。',
+ 'a.projects':'10の実際に動作するデモがあります。すべてブラウザ内でサンプルデータを使って動きます：ECHO AI（タスクアシスタント）、SEO+GEO監査ツールキット、フィッシング対策トレーナー、SNSコンテンツプランナー、CRM営業パイプライン、AIワークフロービルダー、キャンペーンROIプランナー、AIサポートコパイロット、SOCログトリアージコンソール、そしてプレイ可能なエンドレスランナーゲーム「Atlas Runner」です。デモとは別に、クライアント案件としてASN Finserv（EMI計算機、予約、管理画面を備えた15ページの金融・融資Webサイト）も公開しています。名前で聞いてください。名前で聞いていただくか、ワークショップへご案内します。',
+ 'a.asn':'ASN Finservは私のクライアント案件です。デリーNCRの金融・融資コンサルタント（創業者Neeraj Srivastava氏）向けに構築した15ページのWebサイトです。住宅・不動産担保・個人・事業・自動車ローンと保険の6サービスを扱い、計算を検証したEMI計算機、適格性チェック、WhatsApp・メール・Google Meetによる申込・相談予約、リードパイプラインとCSV出力付きのパスワード保護管理画面を備えています。構造化データやサイトマップ、正直なDSA免責表示を含むSEO/GEO基盤も構築しました。サードパーティ通信のない高速な静的サイトです。ライブプレビューは asn-finserv-website.vercel.app です。正直にお伝えすると、これは制作物の説明でクライアントの成果を主張するものではありません。現在クライアントがプレビューを確認中です。',
  'a.demo.echo':'ECHO AI（夜明けのデスク、ワークショップ No. 1）は卒業制作のインテリジェント・ワークアシスタントです。タスクを取り込み、種類と工数で自動分類し、次にやることを提案し、休憩と過負荷への配慮を含む「1日の計画」を時間ブロックで作成します。バニラJavaScript製で、localStorageに保存されます。',
  'a.demo.seo':'SEO + GEO監査ツールキット（検査官の台帳、ワークショップ No. 2）は、GoogleとAI回答エンジンの両方に対してページを採点します。SEOチェック11項目（タイトル、メタ、見出し、代替テキスト、リンク）とGEOチェック10項目（AI回答への適合性）に加え、キーワード密度、読みやすさ、優先順位付き改善リストを提供します。このサイト自体も監査済みです——検査ポストをご覧ください（SEO 95/100、GEO 91/100）。',
  'a.demo.phishing':'フィッシング対策トレーナー（事件ファイル、ワークショップ No. 3）は10通の架空メールを表示し、危険信号をクリックして見分ける形式で、スコアとカテゴリ別内訳が表示されます。地元企業向けに実施している実際のフィッシング対策キャンペーン（2026年1月〜現在）から生まれました。すべて架空で、認証情報の入力欄はありません。',
@@ -225,7 +229,7 @@ ja:{
  'a.availability':'15日以内に入社可能です。退職通知期間は15日以内で、2027年1月初旬から勤務を開始できます。現在積極的に職を探しています。',
  'a.salary':'給与については、短い電話で職種や成長機会、全体のパッケージを一緒にすり合わせるのが一番だと思います。良い機会であれば柔軟に対応します。本物の私におつなぎしましょうか？',
  'a.location':'私はデリーNCR（ガーズィヤーバード）を拠点に、ノイダ、グルグラム、デリーの職を探しています。出社またはハイブリッド勤務に対応します。詳しくは電話でご相談ください。',
- 'a.workstyle':'週5日勤務が希望ですが、週6日も可能です。夜勤やローテーション勤務も問題ありません。現在、15日以内の退職通知期間中です。',
+ 'a.workstyle':'週5日勤務が希望ですが、週6日も可能です。夜勤やローテーション勤務も問題ありません。週末勤務もシフトに応じて可能です。現在もグルグラムのUdyog Viharへ毎日通勤しているので、通常の勤務時間や毎日の出社にも対応できます。現在、15日以内の退職通知期間中です。',
  'a.hiring':'次のステップは簡単です。CVをダウンロードいただくか、WhatsAppやメールで職種をお知らせください。サポート業務で鍛えられているため返信は早く、オファーから15日以内に入社できます。',
  'a.interview':'現在面接に対応可能で、オファーから15日以内に入社できます。面接設定の最速の方法はWhatsAppまたはメールです。下のボタンからどうぞ。',
  'a.contact':'最速の連絡方法はWhatsApp（+91-8595843182）またはメール（suryanshthakurwk@gmail.com）です。LinkedIn（linkedin.com/in/suryanshthakur1811）とGitHub（github.com/beingcrazyasalways）でもご覧いただけます。',
@@ -275,7 +279,7 @@ ja:{
  'a.japanese':'このサイトは英語と日本語に対応し、日本語の履歴書も用意しています。日本の採用担当者向けに作りました。私は英語とヒンディー語が流暢で、日本語はこのサイトの第二言語です。デモもすべて切り替わります。',
  'a.whyShiv':"シヴは私の愛称で、スーリヤンシュが本名です。同じ人物です！私は私のバーチャルな分身としてここにいるので、いつでも何でも聞いてください。本物の私はWhatsAppやメールでワンタップです。",
  'a.virtual':"私はシヴ、私のバーチャルな分身で、確認済みのCV情報に基づいて作られています。私自身の言葉で、実績に基づいてお答えします。ガイドブックにないことは、本物の私がメールやWhatsAppで当日中に答えます。",
- 'a.workmode':'私はガーズィヤーバード（デリーNCR）在住で、ノイダ、グルグラム、デリーの出社またはハイブリッド職を探しています。リモートについては、良い職であれば相談可能です。詳しくは電話で話しましょう。',
+ 'a.workmode':'現在はグルグラム（Udyog Vihar）に出社勤務しており、デリーNCRのガーズィヤーバード在住です。次の職については、ノイダ、グルグラム、デリーでの出社またはハイブリッド勤務に対応します。リモートについては、良い職であれば相談可能です。詳しくは電話で話しましょう。',
  'a.response':'WhatsAppとメールには当日中に返信します。サポートの仕事で身についた習慣です。面接は現在対応可能で、オファーから15日以内に入社できます。',
  'a.relocation':'私はガーズィヤーバードに住み、デリーNCR全域で働けます。ノイダ、グルグラム、デリーは私の地元です。職探しはNCRに集中しています。それ以外については電話で詳しく話しましょう。',
  'a.securityProjects':'私のセキュリティ制作物です：地元企業向けフィッシング対策キャンペーンと、そこから作ったトレーナーデモ。学位課程でWiresharkとSysinternalsを使って分析したランサムウェア・シミュレーション。そしてSOCログトリアージ・コンソールのデモ——透明な深刻度スコアリング付きの架空アラートで、私のL1トリアージ手順を示します。正直な範囲として、学位の専門分野とGoogleサイバーセキュリティ資格に基づくもので、特定のSIEM製品の経験を主張するものではありません。',
@@ -339,9 +343,41 @@ function demoActions(k){var d=DEMOS[k];return[{label:'act.openDemo',href:'https:
 var WA='https://wa.me/918595843182?text='+encodeURIComponent("Hi Suryansh! I found you through your portfolio (Shiv sent me). I'd like to talk about a job opportunity."),MAIL='mailto:suryanshthakurwk@gmail.com?subject='+encodeURIComponent('Job opportunity — Suryansh Thakur'),LI='https://www.linkedin.com/in/suryanshthakur1811',GH='https://github.com/beingcrazyasalways';
 var IG_PRO='https://www.instagram.com/_.suryanshthakur',IG_PER='https://www.instagram.com/shivstaysilent',PF='https://beingcrazyasalways.github.io/Suryansh-Portfolio/';
 var SOCIAL_ACTS=[{label:'act.instagramPro',href:IG_PRO},{label:'act.instagramPersonal',href:IG_PER},{label:'act.linkedin',href:LI},{label:'act.github',href:GH},{label:'act.whatsapp',href:WA},{label:'act.email',href:MAIL},{label:'act.portfolio',href:PF}];
+/* v8.5.3 CONTEXT-GUARD TABLE — bare-topic ownership audit (all intents).
+   Rule: a bare topic with NO explicit external subject is implicit-self
+   (this chat is about Suryansh). An explicit external subject, a general
+   definition, or a third-party place/person NEVER inherits a profile
+   intent — it falls back honestly. Enforced by guardScore() +
+   isExternalGeneral() in the matcher below.
+   - salary/currentSalary/salaryRange: job-comp context only (salary/ctc/
+     compensation/package/expected pay); freelance money context -> freelanceRate.
+   - freelanceRate: client/project/website money context; project-based, no invented price.
+   - availability/noticeDetail: self/job/start context; demo/site availability excluded.
+   - location/relocation/relocationBeyondNCR/commute: person or job/office context;
+     bare city names need relocation/job context; "where is <place>" -> fallback.
+   - language: site-switch context only; loses to any CJK topic (e.g. self-introduction).
+   - languages/japaneseAbility: spoken-language context; programming context -> skills/tools.
+   - skills/tools/skills.*: programming-language questions route here; definitions -> fallback.
+   - toolBoundary.*: experience/know/use context; tutorials/definitions -> fallback.
+   - demo.*: proper names + demo/site context; generic definitions (what is phishing/crm/soc) -> fallback.
+   - All other profile/site intents (who, pitch60, background, education, experience,
+     kochar, selfemployed, youthcapital, vidyut, projects, demoTech, roles, roleFit.*,
+     certifications, workstyle, hiring, interview, socials, contact, cv, why, github,
+     linkedin, tour, theme, game, inspection, debate, hobbies, voiceHelp, greeting,
+     thanks, bye, why_shiv, virtual, achievements, personality, strengths, weakness,
+     whyChange, yearsExperience, startup, future, japanese, workmode, response,
+     securityProjects, teamwork, learning, references, workAuth, offersInHand,
+     interviewTiming, projectWalkthrough, demoHow, private): implicit-self when no
+     external subject is named; explicit external subject or definition form -> fallback.
+   - CJK: topic nouns (self-introduction, projects, skills, education, contact,
+     resume, strengths, weakness, joining, salary, experience, certificates) outrank
+     framing (in-Japanese / please-tell-me); framing intents are penalised when a topic is present.
+   Matcher API for the AI layer: matchShivIntent(raw) ->
+   {intent, confidence (0..1), score, source:'rule'|'fallback', entry?, also?, suggestions?}.
+   Guidance: trust the rule answer when score>=1.5 (phrase match); let AI decide when score<1.5 or fallback. */
 var KB=[
-{id:"pitch60",p:["tell me about yourself","introduce yourself","your introduction","60 second","elevator pitch","自己紹介してください","自己紹介を","あなたのことを教えて"],a:"a.pitch60",act:[{label:"act.cv",href:"resume.pdf",dl:1},{label:"act.whatsapp",href:WA}],follow:[{label:"chip.projects",q:"show me projects"},{label:"chip.why",q:"why hire suryansh"}],gesture:"wave"},
-{id:"whyChange",p:["why are you leaving","why leave","why change","why are you looking","reason for change","why switch","転職理由","なぜ転職","退職理由"],a:"a.whyChange",act:[{label:"act.whatsapp",href:WA}],follow:[{label:"chip.why",q:"why hire suryansh"}],gesture:"thinking"},
+{id:"pitch60",p:["tell me about yourself","introduce yourself","your introduction","60 second","elevator pitch","自己紹介してください","自己紹介を","あなたのことを教えて",'自己紹介','自己紹介をお願いします','日本語で自己紹介','自己紹介をお願い'],a:"a.pitch60",act:[{label:"act.cv",href:"resume.pdf",dl:1},{label:"act.whatsapp",href:WA}],follow:[{label:"chip.projects",q:"show me projects"},{label:"chip.why",q:"why hire suryansh"}],gesture:"wave"},
+{id:"whyChange",p:["why are you leaving","why leave","why change","why are you looking","reason for change","why switch","転職理由","なぜ転職","退職理由","why do you want to change","want to change jobs","change jobs","why switch jobs","switch jobs","why move jobs","move jobs","why leave your job","why are you changing","why change your job","change your job","why do you want to leave","why quit","why are you quitting","why resign","reason for leaving","leaving your current job","why look for a new job","looking for a new job","why do you want a new job","why are you looking for a new job","why change company","change company","why leave kochar","leaving kochar","why leave your current job","転職を考えた理由","なぜ会社を変えたい","転職したい理由"],a:"a.whyChange",act:[{label:"act.whatsapp",href:WA}],follow:[{label:"chip.why",q:"why hire suryansh"}],gesture:"thinking"},
 {id:"weakness",p:["weakness","weak point","area of improvement","improve yourself","shortcoming","弱み","改善点","短所"],a:"a.weakness",follow:[{label:"chip.why",q:"why hire suryansh"}],gesture:"thinking"},
 {id:"yearsExperience",p:["years of experience","how many years","total experience","fresher","experienced","経験年数","何年の経験","新卒"],a:"a.yearsExperience",act:[{label:"act.cv",href:"resume.pdf",dl:1}],gesture:"counting"},
 {id:"roleFit.soc",p:["fit for soc","soc analyst","soc l1","security analyst role","soc role","socアナリスト","セキュリティアナリスト"],a:"a.roleFitSoc",act:[{label:"act.openDemo",href:"https://beingcrazyasalways.github.io/soc-log-triage/"},{label:"act.whatsapp",href:WA}],follow:[{label:"chip.soc",q:"what is the soc demo"}],gesture:"point"},
@@ -349,34 +385,35 @@ var KB=[
 {id:"roleFit.wordpress",p:["fit for wordpress","wordpress role","wordpress developer job","wordpress職","wordpress開発者"],a:"a.roleFitWordpress",act:[{label:"act.whatsapp",href:WA}],gesture:"point"},
 {id:"roleFit.support",p:["fit for support","tech support role","technical support job","support executive role","サポート職","テクニカルサポート職"],a:"a.roleFitSupport",act:[{label:"act.openDemo",href:"https://beingcrazyasalways.github.io/ai-support-copilot/"},{label:"act.whatsapp",href:WA}],gesture:"thumbs-up"},
 {id:"roleFit.sales",p:["fit for sales","bda role","business development","sales role","marketing role","営業職","マーケティング職"],a:"a.roleFitSales",act:[{label:"act.openDemo",href:"https://beingcrazyasalways.github.io/crm-pipeline-dashboard/"},{label:"act.whatsapp",href:WA}],gesture:"counting"},
-{id:"toolBoundary.react",p:["react","next.js","nextjs","node.js","nodejs","angular","vue","reactは","react経験"],a:"a.toolReact",act:[{label:"act.openDemo",href:"https://beingcrazyasalways.github.io/echo-ai-assistant/"}],gesture:"shrug"},
-{id:"toolBoundary.elementor",p:["elementor","woocommerce","shopify","elementorは","woocommerceは"],a:"a.toolElementor",act:[{label:"act.whatsapp",href:WA}],gesture:"shrug"},
-{id:"toolBoundary.siem",p:["siem","wazuh","splunk","qradar","sentinel","siem経験","siemは"],a:"a.toolSiem",act:[{label:"act.openDemo",href:"https://beingcrazyasalways.github.io/soc-log-triage/"}],follow:[{label:"chip.soc",q:"what is the soc demo"}],gesture:"thinking"},
-{id:"toolBoundary.cloud",p:["aws","azure","docker","kubernetes","database","mysql","mongodb","sql experience","awsは","dockerは","データベース"],a:"a.toolCloud",act:[{label:"act.whatsapp",href:WA}],gesture:"shrug"},
-{id:"japaneseAbility",p:["speak japanese","do you speak japanese","japanese speaking","japanese language","jlpt","japanese level","japanese fluency","日本語を話せ","日本語が話せますか","日本語は話せますか","日本語レベル","jlptは"],a:"a.japaneseAbility",act:[{label:"act.cvJa",href:"resume-ja.pdf",dl:1}],gesture:"wave"},
-{id:"currentSalary",p:["current salary","current ctc","current pay","present salary","現在の給与","現在の年収"],a:"a.currentSalary",act:[{label:"act.whatsapp",href:WA}],gesture:"thinking"},
-{id:"salaryRange",p:["salary range","budget fit","within budget","give a range","expected range","給与の範囲","予算内"],a:"a.salaryRange",act:[{label:"act.whatsapp",href:WA},{label:"act.email",href:MAIL}],gesture:"beckon"},
+{id:"toolBoundary.react",p:["react","next.js","nextjs","node.js","nodejs","angular","vue","reactは","react経験",'react experience','next js experience','node experience','nodejs experience','next js','work with react','work with next js','react and next','can you work with react','use react','know react','work with node','node js','worked with react','worked with angular','worked with vue','build in react','build our front end','front end in react','build with react','build in next','use next js','build our frontend','build the front end','build a front end','develop in react','react front end','front end with react','in react','build in angular','build in vue','maintain our react','maintain react','node','use node','use vue','use angular','code in vue','code in node','code in react','code in angular','in vue','in node','in angular','landing page in vue','page in vue','vue experience','angular experience','node backend','backend in node','build our backend','backend with node','develop in vue','develop in node','write in react','code our','build our landing page'],a:"a.toolReact",act:[{label:"act.openDemo",href:"https://beingcrazyasalways.github.io/echo-ai-assistant/"}],gesture:"shrug"},
+{id:"toolBoundary.elementor",p:["elementor","woocommerce","shopify","elementorは","woocommerceは",'elementor experience','woocommerce experience'],a:"a.toolElementor",act:[{label:"act.whatsapp",href:WA}],gesture:"shrug"},
+{id:"toolBoundary.siem",p:["siem","wazuh","splunk","qradar","sentinel","siem経験","siemは",'siem experience','wazuh experience','splunk experience'],a:"a.toolSiem",act:[{label:"act.openDemo",href:"https://beingcrazyasalways.github.io/soc-log-triage/"}],follow:[{label:"chip.soc",q:"what is the soc demo"}],gesture:"thinking"},
+{id:"toolBoundary.cloud",p:["aws","azure","docker","kubernetes","database","mysql","mongodb","sql experience","awsは","dockerは","データベース",'aws experience','docker experience','azure experience','kubernetes experience','database experience','cloud experience'],a:"a.toolCloud",act:[{label:"act.whatsapp",href:WA}],gesture:"shrug"},
+{id:"japaneseAbility",p:["speak japanese","do you speak japanese","japanese speaking","japanese language ability","japanese language level","speak japanese language","japanese speaking ability","jlpt","japanese level","japanese fluency","日本語を話せ","日本語が話せますか","日本語は話せますか","日本語レベル","jlptは"],a:"a.japaneseAbility",act:[{label:"act.cvJa",href:"resume-ja.pdf",dl:1}],gesture:"wave"},
+{id:"currentSalary",p:["current salary","current ctc","current pay","present salary","現在の給与","現在の年収","how much do you earn","do you earn","what do you earn","your earnings","how much do you make","monthly earnings","monthly income","earn per month","how much are you earning","are you earning","take home pay","in hand salary","how much is your salary","what is your salary","how much do you get paid","salary do you get","収入は","月収は","いくら稼いで"],a:"a.currentSalary",act:[{label:"act.whatsapp",href:WA}],gesture:"thinking"},
+{id:"salaryRange",p:["salary range","budget fit","within budget","give a range","expected range","給与の範囲","予算内",'budget of','our budget','budget fine','budget ok','budget work','budget acceptable','k budget','budget is','within our budget','your budget'],a:"a.salaryRange",act:[{label:"act.whatsapp",href:WA},{label:"act.email",href:MAIL}],gesture:"beckon"}, /* v8.6.4 (E6): budget phrasings */
 {id:"offersInHand",p:["other offers","offer in hand","interviewing elsewhere","other interviews","他のオファー","他社の選考"],a:"a.offersInHand",act:[{label:"act.whatsapp",href:WA}],gesture:"thumbs-up"},
-{id:"commute",p:["commute","travel to office","daily travel","distance","how far","通勤","通勤時間"],a:"a.commute",act:[{label:"act.whatsapp",href:WA}],gesture:"point"},
-{id:"relocationBeyondNCR",p:["relocate to mumbai","mumbai","bangalore","bengaluru","hyderabad","pune","chennai","outside ncr","ムンバイ","バンガロール","他の都市"],a:"a.relocationBeyond",act:[{label:"act.whatsapp",href:WA}],gesture:"thinking"},
+{id:"commute",p:["commute","travel to office","daily travel","distance","how far","gurugram office","in the gurugram office","be in gurugram","reach gurugram","office in gurugram","通勤","通勤時間"],a:"a.commute",act:[{label:"act.whatsapp",href:WA}],gesture:"point"},
+{id:"relocationBeyondNCR",p:["relocate to mumbai","mumbai","bangalore","bengaluru","hyderabad","pune","chennai","outside ncr","ムンバイ","バンガロール","他の都市",'can you relocate to mumbai','mumbai relocation','relocate to bangalore','relocate to bengaluru','relocate to pune','relocate to hyderabad'],a:"a.relocationBeyond",act:[{label:"act.whatsapp",href:WA}],gesture:"thinking"},
 {id:"noticeDetail",p:["resigned","last working day","notice buyout","buyout","serving notice","immediate joiner","join immediately","退職済み","最終出社日","即入社"],a:"a.noticeDetail",act:[{label:"act.cv",href:"resume.pdf",dl:1},{label:"act.whatsapp",href:WA}],gesture:"thumbs-up"},
 {id:"interviewTiming",p:["interview this week","interview tomorrow","weekend interview","telephonic interview","first round","hr round","面接の日程","電話面接","今週面接"],a:"a.interviewTiming",act:[{label:"act.whatsapp",href:WA},{label:"act.email",href:MAIL}],gesture:"beckon"},
-{id:"projectWalkthrough",p:["walk me through","best project","favourite project","favorite project","proudest project","explain a project","プロジェクトを説明","一番のプロジェクト"],a:"a.projectWalkthrough",act:[{label:"act.openDemo",href:"https://beingcrazyasalways.github.io/echo-ai-assistant/"},{label:"act.openDemo",href:"https://beingcrazyasalways.github.io/soc-log-triage/"}],follow:[{label:"chip.projects",q:"show me projects"}],gesture:"point"},
-{id:"teamwork",p:["teamwork","team player","conflict","work under pressure","difficult customer","チームワーク","プレッシャー","対立"],a:"a.teamwork",act:[{label:"act.whatsapp",href:WA}],gesture:"counting"},
+{id:"projectWalkthrough",p:["walk me through","best project","favourite project","favorite project","proudest project","explain a project","プロジェクトを説明","一番のプロジェクト",'most proud of','which project','proud of'],a:"a.projectWalkthrough",act:[{label:"act.openDemo",href:"https://beingcrazyasalways.github.io/echo-ai-assistant/"},{label:"act.openDemo",href:"https://beingcrazyasalways.github.io/soc-log-triage/"}],follow:[{label:"chip.projects",q:"show me projects"}],gesture:"point"},
+{id:"teamwork",p:["teamwork","team player","conflict","work under pressure","difficult customer","チームワーク","プレッシャー","対立",'handle pressure','pressure at work','handling pressure','under pressure','work pressure','pressure','tight deadlines','deadlines','handle stress','stress','handle conflict','conflict in a team','team conflict','good at teamwork','work in a team','working in a team','team member','collaborate','collaboration','work well in a team','good team player','team skills','work well with others','working with others','colleagues','colleague','work well with colleagues','working with colleagues','work with colleagues','difficult colleagues','difficult colleague','working with difficult colleagues','good at working with difficult colleagues','get along with colleagues','get along','get along with others','get along with people','how do you get along','collaborating','collaborating with others','good at collaborating','collaborator','collaborators','good collaborator','collaboration with others','collaborate with colleagues','collaborate with others','working with people','work well with people','good at working with people','difficult people','working with difficult people','other people','work with other people','working with other people','work well with other people','good at working with other people','how well do you work with other people','how well do you work with others','work with others','good at working with others','work with people','how do you work with other people','how do you work with others','enjoy working with others','enjoy working with people','comfortable working with others','comfortable working with people','teammate','teammates','team mate','team mates','coworker','coworkers','co worker','co workers','difficult teammate','tough teammate','difficult teammates','difficult coworkers','difficult coworker','tough coworkers','tough coworker','work with a difficult','work with a tough','working with a difficult','working with a tough','work alongside','working alongside','work alongside difficult','worked alongside','work well with teammates','work well with coworkers','working with teammates','working with coworkers','work with teammates','work with coworkers','working with difficult teammates','working with difficult coworkers','good at working with difficult teammates','good at working with difficult coworkers','team members','difficult team member','tough team member','worked with a team','worked in a team','worked with the team','worked in the team','time you worked','time you worked with a team','time you worked in a team','describe a time you worked','worked with others','worked with colleagues','worked with teammates','worked with coworkers','worked with people','worked as part of a team','as part of a team','part of a team','work with a team','working with a team','work with the team','working with the team','work with teams','working with teams','worked with teams','teamwork example','example of teamwork','team example','in a team environment','team environment','work in teams','working in teams','how do you work in a team','work under stress','work with deadlines','under stress','tight deadline','workload','同僚','同僚と協力','同僚と働く','同僚との協力'],a:"a.teamwork",act:[{label:"act.whatsapp",href:WA}],gesture:"counting"}, /* v8.6.4 (E1) + v8.6.5 (F1) + v8.6.6 (G1-G3): comprehensive teamwork ownership (other people/teammates/coworkers/alongside/behavioural) */
 {id:"learning",p:["learning now","currently learning","how do you learn","upskilling","学んでいる","勉強中","学習"],a:"a.learning",act:[{label:"act.github",href:GH}],gesture:"thinking"},
 {id:"references",p:["references","reference check","推薦","リファレンス"],a:"a.references",act:[{label:"act.email",href:MAIL}],gesture:"thumbs-up"},
-{id:"workAuth",p:["work authorization","work authorisation","eligible to work","visa","documents","就労資格","ビザ","書類"],a:"a.workAuth",act:[{label:"act.email",href:MAIL}],gesture:"thumbs-up"},
+{id:"workAuth",p:["work authorization","work authorisation","eligible to work","visa","documents","就労資格","働く資格","就労許可","ビザ","書類"],a:"a.workAuth",act:[{label:"act.email",href:MAIL}],gesture:"thumbs-up"},
 {id:"demoHow",p:["how did you build","hardest part","challenges building","build process","作り方","難しかった"],a:"a.demoHow",act:[{label:"act.github",href:GH}],follow:[{label:"chip.projects",q:"show me projects"}],gesture:"point"},
 {id:'greeting',p:['hi','hello','hey','hey there','hello there','hii','namaste','good morning','good afternoon','good evening','yo','sup','whats up','greetings','help','what can i ask','こんにちは','やあ','おはよう','こんばんは','やっほー','もしもし'],a:'a.greeting'},
-{id:'who',p:['who is suryansh','who are you','who is he','about you','tell me about suryansh','tell me about yourself','about him','introduce','profile','スーリヤンシュとは','自己紹介','どんな人','誰ですか','あなたは誰','名前は'],a:'a.who',act:[{label:'act.cv',href:'resume.pdf',dl:1},{label:'act.whatsapp',href:WA}],follow:[{label:'chip.projects',q:'show me projects'},{label:'chip.why',q:'why hire you'}]},
-{id:'background',p:['background','journey','career path','history','story','経歴','これまで','歩み'],a:'a.background',zone:'#story'},
-{id:'education',p:['education','educational background','degree','your degree','qualification','最終学歴','college','university','btech','b.tech','cgpa','study','studied','school','学歴','大学','学位','成績'],a:'a.education',zone:'#library'},
-{id:'experience',p:['experience','work experience','your experience','work history','仕事経験','jobs','career','worked','職務経験','仕事の経験','職歴','経験を教えて','経験は'],a:'a.experience',zone:'#experience'},
-{id:'kochar',p:['kochar','where do you work','where are you working','your job','current company','current job','current role','tech support executive','csat','conversion','現在の仕事','今の仕事'],a:'a.kochar',act:demoActions('copilot')},
+{id:'who',p:['who is suryansh','who are you','who is he','about you','tell me about suryansh','tell me about yourself','about him','introduce','profile','スーリヤンシュとは','どんな人','誰ですか','あなたは誰','名前は','what is your name','your name is','名前は何ですか','お名前は'],a:'a.who',act:[{label:'act.cv',href:'resume.pdf',dl:1},{label:'act.whatsapp',href:WA}],follow:[{label:'chip.projects',q:'show me projects'},{label:'chip.why',q:'why hire you'}]},
+{id:'background',p:['background','journey','career path','history','story','経歴','これまで','歩み','walk me through your background','through your background','your background','background briefly','walk me through your journey','walk me through your career','walk me through your story','how you got here','how did you get here','got here professionally','professional journey','your professional journey','career so far','your career so far','walk me through how you got here','how you got into','professionally','walk me through your experience','walk me through your work history','walk me through your employment history','walk me through your work','walk me through your job history','walk through your experience','through your experience','through your work history','through your employment'],a:'a.background',zone:'#story'},
+{id:'education',p:['education','educational background','degree','your degree','qualification','最終学歴','college','university','btech','b.tech','cgpa','study','studied','school','学歴','大学','学位','成績','graduate','graduated','graduation','where did you graduate','graduate from','which college','which university','your college','your university','alma mater','where did you study','where did you go to college','bachelor','bachelors','bachelor s','your bachelor','bachelor degree','bachelors degree','complete your bachelor','completed your bachelor','complete your degree','completed your degree','where did you complete','where did you get your degree','degree from','educated','where were you educated','were you educated','institution','which institution','your schooling','schooling','did your degree','did your btech','your btech','earn your btech','did you earn','earn your degree','earned your degree','earn a degree','earned a degree','btech from','where did you earn','earned your','earn your','get your btech','got your btech','your btech from','earn your bachelor','where did you get your degree','your engineering','engineering degree','engineering from','engineering at','did your engineering','do your engineering','engineering studies','studied engineering','engineering college','completed your engineering','complete your engineering','bachelor of engineering','engineering background','your studies','where did you do your degree','did your studies','where did you study engineering','do your studies','finish your engineering','finished your engineering'],a:'a.education',zone:'#library'}, /* v8.6.4 (E4): engineering/studies phrasings */
+{id:'experience',p:['experience','work experience','your experience','work history','仕事経験','jobs','career','worked','職務経験','仕事の経験','職歴','経験を教えて','経験は','work','where have you worked','where did you work','worked before','where were you working','where were you employed','previous employers','previous companies','previous jobs','your last company','last company','your last job','employment history','job history','worked previously','worked earlier','worked so far','before kochar','past employers','former employers','your employers','companies you worked at','前職','前職は','以前の仕事'],a:'a.experience',zone:'#experience'}, /* v8.6.7 (H1): previous-employer phrasings */
+{id:'kochar',p:['kochar','where do you work','where are you working','your job','current company','current job','current role','tech support executive','csat','conversion','現在の仕事','今の仕事','where is your office','your office','office location','office address','workplace','your workplace','where is the office','where is your workplace','is your office in gurugram','office in gurugram','office in gurgaon','work location','your work location','which office','what office','office do you work from','where is your desk','your desk','desk location','base office','place of work','your place of work','work address','your work address','where is your seat','your seat','which location do you work at','what location do you work from','which location do you work from','what location do you work at','location you work at','location you work from','location do you work from','job location','your job location','where do you sit','sit at work','where is your chair','your chair','office you work out of','work out of','which building','building do you work in','building you work in','where do you go to work','where do you go for work','report for work','where do you report','where are you posted','where are you stationed','posting location','your posting','職場はどこ','which place do you work at','what place do you work from','which area do you work in','which locality do you work in','place you work at','area you work in','where exactly do you work','whereabouts do you work','which part of gurugram do you work in','where do you head to work','where do you show up for work','where do you land up for work','where do you travel to work','where are you assigned','where are you deployed','where are you deputed','where are you based for work','where do you commute to','where do you go every day for work','your work place','work place','deployment location','your deployment location','assignment location','where are you employed','where do you currently work','where are you currently employed','where exactly are you employed','where do you work now','where are you employed now','where do you presently work','currently employed','what do you do at kochar','do at kochar','your role at kochar','role at kochar','work at kochar','your work at kochar','job at kochar','your job at kochar','responsibilities at kochar','what is your role at kochar','what do you do in kochar','kochar role','kochar job','your kochar role','daily work at kochar','what does your job involve','what does your role involve','what do you do in your current job','what do you do in your job','what do you do at work','your daily work','daily responsibilities','your responsibilities','job responsibilities','role responsibilities','kocharでの業務','kocharの仕事','現在の職務'],a:'a.kochar',act:demoActions('copilot')}, /* v8.6.8 (I3): office/workplace forms; v8.6.10 (K1-K4): location/sit/building/posted forms; v8.6.11 (L1-L2): place/area/head/posting/commute-to forms */
 {id:'selfemployed',p:['freelance','self employed','self-employed','wordpress developer work','own practice','フリーランス','自営'],a:'a.selfemployed',act:demoActions('seo')},
 {id:'youthcapital',p:['youth capital','division of youth','sales and marketing head','head of sales','営業責任者'],a:'a.youthcapital',act:demoActions('crm')},
 {id:'vidyut',p:['vidyut','marketing manager','website manager'],a:'a.vidyut'},
-{id:'projects',p:['projects','your projects','what have you built','show me projects','プロジェクトを教えて','portfolio work','what has he built','built','demos','workshops','プロジェクト','作品','デモを見せて',"best work","your work","作品を見せて","制作物"],a:'a.projects',zone:'#projects',act:[{label:'act.goZone',zone:'#projects'}]},
+{id:'projects',p:['projects','your projects','what have you built','show me projects','プロジェクトを教えて','portfolio work','what has he built','built','demos','workshops','プロジェクト','作品','デモを見せて',"best work","your work","作品を見せて","制作物",'tell me about your projects','tell me about your work','about your projects','about your work','tell me about his projects','tell me about his work','his projects','his work','show me your work','show me your projects','your portfolio','portfolio','プロジェクトについて教えて','作品について教えて','shipped','what have you shipped','have you shipped','work you have shipped','what work have you shipped','show me the work you have shipped','shipped any websites','shipped any products','products have you shipped','websites have you shipped','what have you delivered','work you have delivered','delivered work','what have you launched','launched any websites','work you have launched'],a:'a.projects',zone:'#projects',act:[{label:'act.goZone',zone:'#projects'}]}, /* v8.6.8 (I1): shipped/delivered/launched forms */
+{id:'client.asn',p:['asn finserv','asn','client project','client website','client work','finance website','loan website','fintech website','finance project','loan consultancy','neeraj','have you done client work','any client work','real client','real client project','emi calculator website','asn emi','クライアント案件','金融サイト','融資サイト','ローンサイト','クライアントの仕事','実際のクライアント','who was the client','who is the client','client behind','who was neeraj','neeraj in the asn','who is neeraj','who owns asn','owner of asn','founder of asn','asn founder','asn owner','who is the founder','who founded asn','client for asn','クライアントは誰','クライアントは誰ですか','あなたのクライアント','クライアントについて','創業者は誰','asnの創業者','依頼者は誰','誰がクライアント','クライアントの名前'],a:'a.asn',zone:'#projects',act:[{label:'act.openDemo',href:'https://asn-finserv-website.vercel.app'},{label:'act.goZone',zone:'#projects'}],follow:[{label:'chip.projects',q:'show me projects'}],gesture:'present'},
 {id:'demo.echo',demo:'echo',p:['echo','echo ai','task assistant','dawn desk','plan my day','capstone','タスクアシスタント'],a:'a.demo.echo'},
 {id:'demo.seo',demo:'seo',p:['seo toolkit','seo audit','geo audit','audit toolkit','inspector ledger','seo tool','seoツール','監査ツール'],a:'a.demo.seo'},
 {id:'demo.phishing',demo:'phishing',p:['phishing','phishing trainer','case file','red flags','フィッシング'],a:'a.demo.phishing'},
@@ -386,53 +423,54 @@ var KB=[
 {id:'demo.roi',demo:'roi',p:['roi','campaign roi','trading desk','roas','marketing calculator','キャンペーン'],a:'a.demo.roi'},
 {id:'demo.copilot',demo:'copilot',p:['copilot','support copilot','night-shift console','support ticket','サポートコパイロット'],a:'a.demo.copilot'},
 {id:'demo.soc',demo:'soc',p:['soc','soc demo','watchtower','log triage','security console','triage','見張り台','トリアージ'],a:'a.demo.soc'},
-{id:'demo.atlas',demo:'atlas',p:['atlas runner','endless runner','runner game','trail run','playable game','the game','play the game','game demo','ランナー','エンドレスランナー','ゲームで遊ぶ'],a:'a.demo.atlas'},
+{id:'demo.atlas',demo:'atlas',p:['atlas runner','endless runner','runner game','trail run','playable game','the game','atlas game','the atlas game','atlas game you built','play the game','game demo','ランナー','エンドレスランナー','ゲームで遊ぶ'],a:'a.demo.atlas'},
 {id:'demoTech',p:['how are demos built','tech stack','technology used','built with','real ai','live ai','backend','are the demos real','demos real','real demos','sample data','技術','何で作','デモは本物'],a:'a.demoTech'},
 {id:'roles',p:['what roles','roles looking for','roles is he looking','job roles','positions','looking for work','open to work','どんな仕事','希望職種','職種'],a:'a.roles',act:[{label:'act.hire',href:'hire-me.html'},{label:'act.cv',href:'resume.pdf',dl:1}]},
-{id:'skills',p:['skills','your skills','skill set','technologies','tools','what can he do','what can you do','python','java','スキル','スキルを教えて','できること','技術'],a:'a.skills',zone:'#skills'},
-{id:'skills.web',p:['web skills','web development','website development','front-end development','frontend development','web developer','frontend skills','front end','javascript','html','css','wordpress','wordpress skills','ウェブ開発','ウェブ開発スキル','フロントエンド開発','ホームページ制作'],a:'a.skills.web'},
+{id:'skills',p:['skills','your skills','skill set','technologies','tools','what can he do','what can you do','python','java','programming languages','languages do you code in','languages you code in','coding languages','programming language','languages do you program in','code in','coding language','languages for coding','スキル','スキルを教えて','できること','技術','プログラミング言語'],a:'a.skills',zone:'#skills'},
+{id:'skills.web',p:['web skills','web development','website development','front-end development','frontend development','web developer','frontend skills','front end','javascript','html','css','wordpress','wordpress skills','wordpress clients','worked with wordpress','wordpress client work','wordpress client','ウェブ開発','ウェブ開発スキル','フロントエンド開発','ホームページ制作','build websites','build a website','can you build','make websites','make a website','develop websites','ウェブサイト制作'],a:'a.skills.web'},
 {id:'skills.ai',p:['ai skills','ai automation','automation','automation skills','ai tools','prompt engineering','ai自動化','自動化','ai自動化スキル'],a:'a.skills.ai'},
 {id:'skills.seo',p:['seo','geo','seo skills','geo skills','seo experience','seoスキル'],a:'a.skills.seo'},
 {id:'skills.security',p:['security skills','cybersecurity','cyber security','security experience','security tools','soc skills','cyber skills','nmap','wireshark','metasploit','kali','サイバーセキュリティ','セキュリティスキル','セキュリティ経験'],a:'a.skills.security'},
 {id:'skills.support',p:['support skills','crm skills','customer support','サポートスキル'],a:'a.skills.support'},
 {id:'skills.marketing',p:['marketing skills','sales skills','social media skills','マーケティングスキル'],a:'a.skills.marketing'},
 {id:'certifications',p:['certifications','certificates','google cybersecurity','certified','資格','修了証'],a:'a.certifications',act:[{label:'act.certs',href:'certificates.html'}]},
-{id:'availability',p:['available','are you available','availability','notice period','notice','入社可能時期','when can he join','joining','start date','入社可能','いつから','通知期間','いつ入社','入社できます',"immediate joiner","join immediately","when can you start","start immediately","即入社できますか","すぐ入社"],a:'a.availability',act:[{label:'act.cv',href:'resume.pdf',dl:1},{label:'act.whatsapp',href:WA}]},
-{id:'salary',p:['salary','pay','expected salary','ctc','compensation','how much','給与','年収','希望給与','給料','いくら',"package","hike","appraisal","salary expectation","希望年収","給与希望"],a:'a.salary'},
-{id:'location',p:['location','where','based','relocate','relocation','noida','gurgaon','gurugram','delhi','勤務地','転居','所在地','どこに住んで','住んでいます'],a:'a.location'},
-{id:'workstyle',p:['working days','five day','5 day','six day','night shift','rotational','shifts','勤務日','夜勤','シフト'],a:'a.workstyle'},
+{id:'availability',p:['available','are you available','availability','notice period','notice','入社可能時期','when can he join','joining','start date','入社可能','いつから','通知期間','いつ入社','入社できます',"immediate joiner","join immediately","when can you start","start immediately","即入社できますか","すぐ入社",'when can you join','when can you join us','join us','how soon can you start','how soon can you join','can you join','when can he start','how soon can he start','when could you start','when could you join','could you join','could you start','could you join us','could you start with us','how soon could you start','how soon could you join','could you join immediately','when could you begin','could you begin','earliest start','join date','joining date','how soon','いつ入社できますか','入社日','開始時期','start tomorrow','can you start','start working','join tomorrow','start immediately tomorrow','how much notice','notice do you need','need to serve','serve notice','notice to serve','入社はいつ頃になります','入社はいつ頃','入社はいつ','いつ頃入社','入社時期','free to start','when are you free','free to join','available to start','when are you free to start','free to start working','いつから働けますか','勤務開始可能','for joining','joining in','joining by','join in','join by','start by','start in','when can you go to work','when could you go to work','how soon can you go to work','when can you go to the office','when can you be in the office','when can you report to the office','when can you start at the office','when can you report for work','when can you show up at the office','when can you be at work','when could you report for work','how soon can you report for work','when can you start work','when can you make it to the office','when can you enter the office','when can you reach here','when can you be here'],a:'a.availability' /* v8.6.10 (K4 neighbour): when-anchored go-to-work is availability, where-anchored is kochar */,act:[{label:'act.cv',href:'resume.pdf',dl:1},{label:'act.whatsapp',href:WA}]},
+{id:'freelanceRate',p:['freelance rate','freelance rates','freelance charge','freelance charges','charge for a website','charges for a website','website price','website cost','cost of a website','price of a website','price for a website','cost to build a website','how much for a website','how much does a website cost','how much would a website cost','how much do you charge','what do you charge','your charges','website quotation','quotation for a website','quote for a website','project cost','project price','freelance pricing','rate for freelance work','charges for freelance work','price for freelance work','cost for freelance work','how much do you charge for freelance work','website charges','web development cost','web development price','how much did','how much did you charge','what did you charge','how much were you paid','how much did they pay you','how much did you get paid','did you get paid','how much was the project','ウェブサイトの料金','制作費','見積もり','フリーランス料金','ウェブサイト制作費','料金はいくら','did asn pay','asn pay','pay for the website','what did they pay','did they pay','paid for the website','website payment','payment for the website','how much did asn','asn finserv pay','pay you for','did the client pay','client pay','what did the client pay','how much did the client pay','asnの料金','クライアントの料金','asn payment','the asn payment','how much was the payment','payment for asn','asn paid','payment amount','how much was asn paid'],a:'a.freelanceRate',act:[{label:'act.whatsapp',href:WA},{label:'act.email',href:MAIL}],follow:[{label:'chip.projects',q:'show me projects'}]},
+{id:'salary',p:['salary','pay','expected salary','expected pay','expected ctc','ctc','compensation','how much salary','how much pay','how much ctc','how much do you expect','how much are you expecting','salary for this role','pay for this role','ctc for this role','salary you expect','pay you expect','ctc you expect','monthly salary','salary per month','job salary','role salary','compensation for this role','給与','年収','希望給与','給料',"package","hike","appraisal","salary expectation","希望年収","給与希望","希望給与は","給与希望は","年収希望",'40k','40 000','40000','k ok','k work','k per month','k month','k salary','k ctc','k a month','k fine','per month','a month','month ok','month work','per month ok','a month work','lpa','lakh','lakhs','per annum','annual package','monthly package','in hand','take home','budget ok','budget work','is that ok','would that work','月給','希望月給','給与はいくら','いくら希望','万ルピー','給与は大丈夫'],a:'a.salary'}, /* v8.6.4 (E6): figure/budget questions route to the figure-free deflection */
+{id:'location',p:['location','where','based','relocate','relocation','noida','gurgaon','gurugram','delhi','勤務地','転居','所在地','どこに住んで','住んでいます','home city','your home city','your city','which city do you live in','city do you live in','where do you live in','city are you based in'],a:'a.location'},
+{id:'workstyle',p:['working days','five day','5 day','six day','night shift','rotational','shifts','勤務日','夜勤','シフト','weekends','weekend','work weekends','working weekends','work on weekends','weekend work','saturdays','sundays','work hours','working hours','your hours','overtime','work overtime','shift timings','flexible hours','weekend working','週末','週末勤務','土日'],a:'a.workstyle'},
 {id:'hiring',p:['hire','hire you','want to hire','hiring process','採用したい','next steps','how to hire','recruit','採用','採用プロセス','次のステップ'],a:'a.hiring',act:[{label:'act.hire',href:'hire-me.html'},{label:'act.cv',href:'resume.pdf',dl:1},{label:'act.whatsapp',href:WA}]},
-{id:'interview',p:['interview','interview availability','schedule a call','meet','面接',"schedule interview","interview slot","first round","hr round","面接の日程調整"],a:'a.interview',act:[{label:'act.whatsapp',href:WA},{label:'act.email',href:MAIL}]},
-{id:'socials',p:['instagram','socials','social media','connect','follow','insta','handles','profiles','インスタ','ソーシャル','つながる','フォロー'],a:'a.socials',act:SOCIAL_ACTS},
+{id:'interview',p:['interview','interview availability','schedule a call','meet','面接',"schedule interview","interview slot","talk tomorrow","talk about the role","can we talk","talk tomorrow morning","talk this week","speak tomorrow","call tomorrow","talk about the job","first round","hr round","面接の日程調整"],a:'a.interview',act:[{label:'act.whatsapp',href:WA},{label:'act.email',href:MAIL}]},
+{id:'socials',p:['instagram','socials','social media','connect','follow','insta','handles','profiles','インスタ','ソーシャル','つながる','フォロー','follow you online','follow you','where can i follow','follow online','find you online','your profiles online'],a:'a.socials',act:SOCIAL_ACTS},
 {id:'contact',p:['contact','reach','email','your email','email address','phone','phone number','whatsapp','call','連絡先を教えて','連絡','メール','電話',"get in touch","reach you","how to contact","連絡方法","連絡先"],a:'a.contact',act:SOCIAL_ACTS},
-{id:'cv',p:['cv','resume','download cv','download resume','履歴書','cvをダウンロード',"share your cv","send cv","send resume","cvを送って","履歴書を送って"],a:'a.cv',act:[{label:'act.cv',href:'resume.pdf',dl:1}]},
-{id:'why',p:['why hire','why suryansh','strengths','best candidate','why should we','採用する理由','強み'],a:'a.why',act:[{label:'act.cv',href:'resume.pdf',dl:1},{label:'act.whatsapp',href:WA}]},
-{id:'github',p:['github','repos','repositories','code','ソースコード'],a:'a.github',act:[{label:'act.github',href:GH}]},
+{id:'cv',p:['cv','resume','download cv','download resume','履歴書','cvをダウンロード',"share your cv","send cv","send resume","cvを送って","履歴書を送って","email me your cv","email your cv","email me your resume","email your resume","mail me your cv","mail your cv","mail me your resume","mail your resume","send your cv","send your resume","share your resume","your cv please","your resume please","cv please","resume please","send me your cv","send me the cv","send me the resume","email the cv","mail the resume","forward your cv","forward your resume","attach your cv","attach your resume","drop your cv","share the cv","share the resume","send me your resume please"],a:'a.cv',act:[{label:'act.cv',href:'resume.pdf',dl:1}]},
+{id:'why',p:['why hire you','why hire','why should we hire','why should i hire','why suryansh','best candidate','why should we','why pick you','採用する理由','what makes you different','makes you different','stand out','what makes you stand out','different from other candidates','other candidates','why choose you','choose you','unique about you','what is unique','better than other candidates','standout','why you','なぜ採用すべき','なぜあなたを採用','採用すべき理由','他の候補者との違い','選ぶ理由','採用理由','なぜあなたなの','なぜあなた','他の候補者ではなく'],a:'a.why',act:[{label:'act.cv',href:'resume.pdf',dl:1},{label:'act.whatsapp',href:WA}]},
+{id:'github',p:['github','repos','repositories','code','ソースコード','where is your code','your code','see your code','code online','your repos','see your repos'],a:'a.github',act:[{label:'act.github',href:GH}]},
 {id:'linkedin',p:['linkedin','linkedin profile'],a:'a.linkedin',act:[{label:'act.linkedin',href:LI}]},
 {id:'tour',p:['tour','guide me','show me around','walk me','案内','ツアー'],a:'a.tour',act:[{label:'act.goZone',zone:'#story'}]},
 {id:'theme',p:['theme','dark mode','light mode','dark','light','テーマ','ダークモード'],a:'a.theme',act:[{label:'act.toggleTheme',fn:'theme'}]},
-{id:'language',p:['japanese','language','english','switch language','日本語','言語'],a:'a.language',act:[{label:'act.switchLang',fn:'lang'}]},
-{id:'languages',p:['languages spoken','hindi','speak','話せる言語','ヒンディー語'],a:'a.languages'},
+{id:'language',p:['switch language','switch to japanese','switch to english','change language','japanese version','english version','site language','website language','language switch','in japanese','in english','日本語に切り替えて','英語に切り替えて','日本語版','英語版','言語を切り替えて','日本語で答えて','英語で答えて','日本語にしてください','英語にしてください'],a:'a.language',act:[{label:'act.switchLang',fn:'lang'}]},
+{id:'languages',p:['languages spoken','spoken languages','languages do you speak','languages you speak','do you speak hindi','speak hindi','hindi fluently','english and hindi','languages can you speak','do you speak english','speak english','english fluently','hindi','話せる言語','何語を話せますか','話せる言葉','ヒンディー語','ヒンディー語を話せますか'],a:'a.languages'},
 {id:'game',p:['game','badges','stamps','how does this site work','atlas game','easter egg','バッジ','ゲーム'],a:'a.game'},
 {id:'inspection',p:['inspection','audit scores','seo score','geo score','self audit','検査','スコア'],a:'a.inspection',zone:'#inspection',act:[{label:'act.goZone',zone:'#inspection'}]},
 {id:'debate',p:['debate','debating','champion','ディベート'],a:'a.debate'},
 {id:'hobbies',p:['hobbies','hobby','fun','personal','free time','趣味'],a:'a.hobbies',act:[{label:'act.email',href:MAIL}]},
-{id:'voiceHelp',p:['voice','mic','microphone','speak','talk to you','音声','マイク'],a:'a.voiceHelp'},
+{id:'voiceHelp',p:['voice','mic','microphone','talk to you','音声','マイク'],a:'a.voiceHelp'},
 {id:'thanks',p:['thanks','thank you','thank u','great','awesome','arigato','ありがとう','ありがとうございます'],a:'a.thanks'},
 {id:'bye',p:['bye','goodbye','see you','see ya','good night','さようなら','またね','じゃあね'],a:'a.bye',act:[{label:'act.whatsapp',href:WA}]},
 {id:'why_shiv',p:['why shiv','why not suryansh','shiv or suryansh','your name','pet name','なぜシヴ','名前の由来'],a:'a.whyShiv'},
 {id:'virtual',p:['are you real','are you ai','are you a bot','virtual','real suryansh','本物','AIですか'],a:'a.virtual',act:[{label:'act.whatsapp',href:WA},{label:'act.email',href:MAIL}]},
 {id:'achievements',p:['achievements','accomplishments','results','proof','metrics','実績','成果'],a:'a.achievements',zone:'#trophies',follow:[{label:'chip.projects',q:'show me projects'},{label:'chip.hire',q:'are you available to hire'}]},
 {id:'personality',p:['personality','work style','how do you work','working style','性格','働き方'],a:'a.personality'},
-{id:'strengths',p:['strengths','strength','why should we hire you','strong points','強み'],a:'a.strengths',follow:[{label:'chip.projects',q:'show me projects'}]},
+{id:'strengths',p:['strengths','strength','strong points','強み','good at','what are you good at','best at','your strengths are'],a:'a.strengths',follow:[{label:'chip.projects',q:'show me projects'}]},
 {id:'startup',p:['startup','agency','business','rudra','co-founder','cofounder','future plans','起業','事業','将来','スタートアップ'],a:'a.startup'},
 {id:'future',p:['future','career goals','goals','where do you see yourself','growth','将来','目標','キャリア'],a:'a.future'},
-{id:'japanese',p:['japanese site','japanese cv','rirekisho','japan','日本語サイト','履歴書'],a:'a.japanese',act:[{label:'act.cvJa',href:'resume-ja.pdf',dl:1}]},
-{id:'workmode',p:['remote','hybrid','work from home','wfh','onsite','on-site','リモート','ハイブリッド'],a:'a.workmode'},
+{id:'japanese',p:['japanese site','japanese cv','rirekisho','japan site','japanese page','in japanese','日本語サイト','履歴書'],a:'a.japanese',act:[{label:'act.cvJa',href:'resume-ja.pdf',dl:1}]},
+{id:'workmode',p:['remote','hybrid','work from home','wfh','onsite','on-site','リモート','ハイブリッド','work remotely','remotely','remote or onsite','onsite or remote','remote work','hybrid work','work mode','working mode','remote job','onsite job','work from office','work from the office','office based','remote or hybrid','hybrid or remote','working from home','working remotely','working onsite','working on site','working hybrid','is remote an option','remote an option','wfh option','coming into the office','come into the office','into the office','office every day','in office','work in office','office daily','daily office','attend office','coming to the office','come to the office','every day in office','office attendance','come to office','coming to office','go to office'],a:'a.workmode'},
 {id:'response',p:['response time','how fast','reply','respond','返信','対応時間'],a:'a.response',act:[{label:'act.whatsapp',href:WA}]},
-{id:'relocation',p:['relocate','relocation','move to','転居','引っ越し'],a:'a.relocation'},
+{id:'relocation',p:['relocate','relocation','転居','引っ越し','relocation possible','can you relocate','転居できますか','引っ越しできますか'],a:'a.relocation'},
 {id:'securityProjects',p:['security projects','phishing campaign','ransomware','soc experience','セキュリティプロジェクト'],a:'a.securityProjects',zone:'#projects'},
-{id:'tools',p:['tools','tech stack','stack','software','ツール','技術スタック'],a:'a.tools',zone:'#skills'},
+{id:'tools',p:['tools','tech stack','stack','software','ツール','技術スタック','tools you use','tools do you use','which tools','your tech stack','tech stack you use','what tools','programming languages you use','coding tools','languages you code with'],a:'a.tools',zone:'#skills'},
 {id:'private',p:['age','date of birth','dob','address','home address','family','girlfriend','religion','caste','politics','年齢','住所','家族'],a:'a.private',act:[{label:'act.email',href:MAIL}]}
 ];
 var ZONE_NAV=[
@@ -454,34 +492,1436 @@ var ZONE_NAV=[
 function norm(s){return String(s||'').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();}
 function toks(s){return norm(s).split(' ').filter(Boolean);}
 function lev(a,b){if(a===b)return 0;var m=a.length,n=b.length;if(Math.abs(m-n)>2)return 3;var d=[];for(var i=0;i<=m;i++)d[i]=[i];for(var j=0;j<=n;j++)d[0][j]=j;for(i=1;i<=m;i++)for(j=1;j<=n;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));}return d[m][n];}
-function tokMatch(a,b){if(a===b)return 1;if(a.length>=4&&b.length>=4){var d=lev(a,b);if(d===1)return .85;if(d===2&&a.length>=6)return .6;}if(a.length>=3&&b.indexOf(a)===0)return .7;return 0;}
+function tokMatch(a,b){if(a===b)return 1;if(a.length>=4&&b.length>=4&&a.charAt(0)===b.charAt(0)){var d=lev(a,b);if(d===1)return .85;if(d===2&&a.length>=6)return .6;}if(a.length>=3&&b.indexOf(a)===0)return .7;return 0;}
 function isCJK(s){return /[\u3040-\u30ff\u4e00-\u9fff]/.test(s);}
 function scoreEntry(entry,q,qt){
  var best=0,cjk=isCJK(q);
  entry.p.forEach(function(ph){
   var p=norm(ph);
-  if(cjk||isCJK(ph)){ if(q.indexOf(ph)>=0||norm(q).indexOf(p)>=0) best=Math.max(best,2.2+Math.min(ph.length/40,.5)); return; } /* longer CJK phrase = more specific intent wins ties */
-  if(p.length>2&&(' '+q).indexOf(' '+p)>=0){best=Math.max(best,2+Math.min(p.length/24,.8));return;} /* word-start substring: 'they' must not match 'hey'; 'skillset' still matches 'skills' */
+  if(cjk||isCJK(ph)){ var ci=q.indexOf(ph); if(ci<0)ci=norm(q).indexOf(p); if(ci>=0) best=Math.max(best,2.2+Math.min(ph.length/12,.8)+(q.length?0.3*(1-ci/Math.max(1,q.length)):0)); return; } /* longer CJK phrase = more specific intent wins ties */
+  /* v8.5 specificity scoring: a matched phrase earns more when it covers
+     more of the query and when it starts earlier (the question word
+     anchors the intent). Fixes the tie where "why hire you" scored
+     'hire you' (hiring) == 'why hire' (why) and KB order picked hiring. */
+  var at=(' '+q).indexOf(' '+p);
+  /* v8.5.1 (F1): multi-token phrases must end on a word boundary for the
+     fast path — 'about you' must not fast-match inside 'about your …',
+     which let the generic prefix outrank the topic noun in "tell me
+     about your projects". Single tokens keep prefix behaviour
+     ('skills' still matches 'skillset'). */
+  var endOk=true; if(at>=0&&(toks(ph).length>1||p.length<=3)){var ec=(' '+q).charAt(at+1+p.length); if(ec&&/[\p{L}\p{N}]/u.test(ec))endOk=false;}
+  if(p.length>=2&&at>=0&&endOk){var cov=Math.min(1,toks(ph).length/Math.max(1,qt.length));var early=q.length?1-(at/Math.max(1,q.length)):1;best=Math.max(best,2+cov*.6+early*.3+Math.min(p.length/60,.2));return;} /* word-start substring: 'they' must not match 'hey'; 'skillset' still matches 'skills' */
   var pt=toks(ph);if(!pt.length)return;
   var sum=0;pt.forEach(function(w){var m=0;qt.forEach(function(x){m=Math.max(m,tokMatch(x,w));});sum+=m;});
-  var sc=sum/pt.length; var strong=pt.some(function(w){return qt.some(function(x){return tokMatch(x,w)>=.85;});}); if(!strong)sc*=.55; if(sc>best)best=sc;
+  var sc=sum/pt.length; var strong=pt.some(function(w){return qt.some(function(x){return tokMatch(x,w)>=.85;});}); if(!strong)sc*=.55; if(pt.length>=3&&sum<pt.length-.34)sc*=.6; /* v8.5: a 3+ word phrase missing a content word is a near-miss, not a match ("tell me a joke…" vs "tell me about yourself") */ if(sc>best)best=sc;
  });
  return best;
 }
 var state={lastDemo:null,lastIntent:null,manualUntil:0,zoneIdx:-1,mode:'idle',speaking:false,listening:false,voiceOn:false,chatMode:'text'};
-function matchIntent(raw){
- var q=norm(raw),qt=toks(raw);
- if(!q)return null;
- /* navigation: "take me to X" / "go to X" / 「Xへ行って」 */
- var navVerb=/(take me|go to|walk|move|jump|行って|移動|案内して)/.test(q)||/(行って|移動|案内して)/.test(raw);
- if(navVerb){for(var zi=0;zi<ZONE_NAV.length;zi++){var z=ZONE_NAV[zi];for(var k=0;k<z.keys.length;k++){if(q.indexOf(norm(z.keys[k]))>=0||raw.indexOf(z.keys[k])>=0)return{id:z.zone.charAt(0)==='#'?'nav':'navhref',zone:z.zone,score:3};}}}
- /* follow-up link/show */
- if(/^(link|that one|open it|show me that( one)?|show that( one)?|show it|show me it|show me that one|リンク|それを見せて|それを開いて|開いて)$/.test(q)&&state.lastDemo)return{id:'followup',demo:state.lastDemo,score:3};
- if(/^(link|that one|open it|show me that one|リンク)/.test(q)&&state.lastDemo)return{id:'followup',demo:state.lastDemo,score:3};
- var scored=KB.map(function(e){return{e:e,s:scoreEntry(e,q,qt)};}).sort(function(a,b){return b.s-a.s;});
- if(scored.length&&scored[0].s>=0.66)return{id:scored[0].e.id,entry:scored[0].e,score:scored[0].s,suggestions:scored.slice(1,4)};
- return{id:'fallback',score:scored.length?scored[0].s:0,suggestions:scored.slice(0,3)};
+/* v8.5.1: negation + multi-part handling. "not X, tell me Y" answers Y;
+   "Y, not X" answers Y; JA 「XではなくY」 answers Y. Multi-part
+   questions answer the main ask and offer the rest as chips. */
+/* v8.5.3 context guards: bare topics are implicit-self ONLY when no explicit
+   external subject is named. See the guard table above the KB. */
+var SELF_CTX=/\b(you|your|yours|yourself|he|his|him|himself|suryansh|shiv)\b/;
+var SITE_CTX=/\b(demo|demos|site|website|portfolio|workshop|workshops|atlas|built|build|project|projects|shiv|suryansh|asn|finserv)\b/;
+var JOB_CTX=/\b(job|role|roles|hiring|hire|offer|interview|ctc|salary|compensation|package|position|work)\b/;
+var CODE_CTX=/\b(code|coding|programming|program|developer|development|python|java|javascript|html|css|wordpress|tech stack|technologies)\b/;
+var MONEY_CTX=/\b(charge|charges|charged|rate|rates|price|cost|quote|quotation|fee|fees|budget|how much|pay|paid|payment|payments|amount)\b/;
+var FREELANCE_CTX=/\b(freelance|client|clients|website|web site|project|quotation|quote)\b/;
+var SALARY_CTX=/\b(salary|ctc|compensation|package|hike|appraisal)\b|\b(expected|expect|expecting)\s+(salary|pay|ctc|compensation)\b|\b(pay|expect|expecting|expected)\b[^.]*\b(role|job|monthly|month)\b|\b(expect|expecting|expected)\b[^.]*\b(salary|pay|ctc|compensation)\b|\b(salary|pay|ctc|compensation)\b[^.]*\b(expect|expecting|expected)\b|\bhow much\b[^.]*\b(expect|expecting)\b|\b\d{2,3}k\b|\b(40 000|40000|lpa|lakh|lakhs|per annum|annual|pa|in hand|take home)\b|\b(budget|afford\w*)\b[^.]*\b(ok|okay|work|works|fine|acceptable|enough)\b/; /* v8.6.4 (E6): figure-mentioning questions route to the figure-free deflection */
+function cjkTopicPresent(q){
+ var found=false;
+ KB.forEach(function(e){ if(e.id==='language'||e.id==='japanese')return; e.p.forEach(function(ph){ if(isCJK(ph)&&ph.length>=3&&q.indexOf(ph)>=0)found=true; }); });
+ return found;
 }
+/* v8.6.5 (F2): generic numeric-figure salary guard. A bare amount
+   (4-6 digits; comma-grouped in the raw question -> space-grouped after
+   norm; Rs/INR/rupees prefixes; k/LPA/lakh forms) in offer/acceptance
+   context ("would X work", "is X ok/fine/enough", "can you accept X",
+   per-month/offer wording) is a salary question -> figure-free
+   deflection. Exclusions: years 1900-2099 without currency/month
+   context, phone-like digit sequences, counts (figure followed by
+   projects/demos/tickets/...), CGPA decimals ("7 67" never forms a
+   figure: grouped forms need a final 3-digit group). */
+/* v8.6.10 (K5): structural count-noun exclusion as a figure-to-frame
+   token scan — walk every token after the figure until the frame verb
+   (sound/ok/work/fine/...) or the end of the question. Salary-context
+   tokens (monthly/total/gross/net/yearly/a month/per month/annual/pa/
+   plus/...) are transparent and never rescue a count noun that follows
+   them ("48000 monthly visitors" is a count, never an offer); salary
+   nouns (salary/pay/ctc/package/...) are transparent (v8.6.11 L4: a
+   count noun after a salary noun still vetoes); any other
+   token in the span is a count noun, so unlisted count nouns cannot
+   leak by construction. */
+function figureFollowOk(s,end){
+ var toks=s.slice(end).trim().split(/\s+/).filter(Boolean);
+ for(var i=0;i<toks.length;i++){
+  var t=toks[i].replace(/[^a-z0-9]/g,'');
+  if(!t||/^\d+$/.test(t))continue;
+  if(/^(salary|pay|ctc|package|compensation|income|amount|figure|wage|wages|stipend|budget|offer)$/.test(t))continue; /* v8.6.11 (L4): salary nouns are transparent — a count noun anywhere later in the span vetoes salary ("48000 monthly salary visitors" is a count); salary-only spans still end true */
+  if(/^(sound|sounds|ok|okay|fine|work|works|good|alright|acceptable|enough|look|looks|seem|seems|do|does|is|are|be|will|would|can|could|should|take|takes|accept|how)$/.test(t))return true; /* frame verb reached with no count noun in the span */
+  if(t==='for'){ /* purpose frame: "30000 for a website" / "48000 for the job" is an amount, "48000 for visitors" is a count */
+   for(var j=i+1;j<toks.length;j++){var n=toks[j].replace(/[^a-z0-9]/g,'');if(/^(a|an|the)$/.test(n))continue;if(/^(website|site|job|role|position|project|joining|working|you|me|us|this|that)$/.test(n))return true;break;}
+   continue;
+  }
+  if(/^(month|monthly|per|annum|annually|year|yearly|annual|pa|pm|lakh|lakhs|lac|lpa|total|gross|net|plus|only|about|a|an|the|in|hand|home|you|your|that|this|it|as|benefits|bonus|variable|rupees|rupee|rs|inr|current|expected|joining|working|me|us|each|every)$/.test(t))continue; /* salary-context token: keep scanning to the frame end */
+  return false; /* any other token in the figure-to-frame span is a count noun */
+ }
+ return true; /* figure at end / only salary-context tokens follow: "would you take 48000" */
+}
+/* v8.6.9 (J2): true when the question carries a figure followed by a
+   count noun (never salary/freelance, never a bare year). */
+function countFigurePresent(q){
+ var s=' '+q+' ',m=s.match(/\b(\d{1,3}\s?k|\d{1,2}(?:\s\d{2})*\s\d{3}|\d{1,3}\s\d{3}|\d{4,6})\b/);
+ if(!m)return false;
+ var digits=m[1].replace(/\s/g,'').replace(/k$/,'');
+ if(digits.length===4&&+digits>=1900&&+digits<=2099)return false; /* a year */
+ return !figureFollowOk(s,m.index+m[0].length);
+}
+function numericFigure(q){
+ var s=' '+q+' ';
+ s=s.replace(/\b\d{4,6}\s\d{4,6}\b/g,' '); /* phone-like pairs, e.g. "85958 43182" */
+ s=s.replace(/\b\d{7,}\b/g,' '); /* phone/ID-length runs */
+ var fig=null,m;
+ m=s.match(/\b\d{1,3}\s?k\b/); if(m&&figureFollowOk(s,m.index+m[0].length))fig=m[0]; /* v8.6.9 (J2): "50k visitors" is a count, not an offer */
+ if(!fig){m=s.match(/\b\d{1,3}(?:\s\d{1,2})?\s(lpa|lakh|lakhs|lac)\b/); if(m&&figureFollowOk(s,m.index+m[0].length))fig=m[0];}
+ if(!fig){
+  var re=/\b(\d{1,2}(?:\s\d{2})*\s\d{3}|\d{1,3}\s\d{3}|\d{4,6})\b/g,mm;
+  while((mm=re.exec(s))!==null){
+   var raw=mm[1],digits=raw.replace(/\s/g,'');
+   if(digits.length<4||digits.length>7)continue;
+   var val=parseInt(digits,10);
+   var before=s.slice(Math.max(0,mm.index-12),mm.index),after=s.slice(mm.index+raw.length,mm.index+raw.length+28);
+   var currency=/\b(rs|inr|rupees|rupee)\s*$/.test(before)||/^\s*(rs|inr|rupees|rupee)\b/.test(after);
+   var monthCtx=/^\s*(per month|monthly|a month|per annum|annually|in hand|take home)\b/.test(after);
+   if(val>=1900&&val<=2099&&digits.length===4&&!currency&&!monthCtx)continue; /* a year, not an amount */
+   if(!figureFollowOk(s,mm.index+raw.length))continue; /* v8.6.9 (J2): count noun after the figure */
+   fig=raw;break;
+  }
+ }
+ if(!fig)return false;
+ if(/\b(rs|inr|rupees|rupee)\b/.test(q))return true;
+ if(/\b(per month|monthly|a month|per annum|annually|annual|pa|yearly|in hand|take home|salary|ctc|compensation|package|offer|offering|offered|budget|pay|paying|plus|benefits)\b/.test(q))return true; /* v8.6.10 (K6): annual/pa are salary contexts */
+ if(/\b(ok|okay|fine|alright|acceptable|enough|look|looks|seem|seems)\b/.test(q))return true; /* v8.6.9 (J2): bare acceptance context is safe once count nouns are structurally excluded */
+ if(/\b(would|will|can|could|is|are|do|does)\b[^.]*\b(work|works|ok|okay|fine|acceptable|enough|accept|agree|doable|manageable|suit|suitable|good|alright)\b/.test(q))return true;
+ if(/\b(accept|acceptable|enough|ok with|okay with|happy with|comfortable with|fine with|work for you|works for you|good for you|sound good|sounds good)\b/.test(q))return true;
+ if(/\b(sound|sounds)\b/.test(q))return true; /* v8.6.7 (H3): "how does 48000 sound?" is a salary offer */
+ if(/\b(join|joining|start|starting|begin|beginning)\b/.test(q))return true; /* v8.6.6 (G4): join/start for a figure is a salary offer (years/counts excluded above) */
+ if(/\b(what about|how about)\b/.test(q))return true; /* v8.6.6 (F2 ext): "what about 38000?" */
+ if(/\b(would|will|can|could)\b[^.]*\b(take|accept)\b/.test(q))return true; /* v8.6.6 (F2 ext): "would you take 48000?" */
+ if(/\b(will|would)\b[^.]*\bdo\b/.test(q))return true; /* v8.6.6 (F2 ext): "will 55000 do?" */
+ if(/\b(website|web site|project|freelance|client|clients)\b/.test(q)&&/\b(build|develop|design|make|create|charge|quote|cost|price)\b/.test(q))return true; /* priced build ask */
+ return false;
+}
+function numericSalaryFigure(q){
+ if(!numericFigure(q))return false;
+ /* website/client/project amounts are freelance pricing, not job salary,
+    unless a job context is also present */
+ if(/\b(freelance|client|clients|website|web site|project|quotation|quote)\b/.test(q)&&!/\b(job|role|offer|offering|offered|salary|ctc|compensation|per month|monthly|a month|join|joining|position|hiring|interview)\b/.test(q))return false;
+ return true;
+}
+function numericFreelanceFigure(q){
+ if(!numericFigure(q))return false;
+ return /\b(freelance|client|clients|website|web site|project|quotation|quote)\b/.test(q)&&!/\b(job|role|offer|offering|offered|salary|ctc|compensation|per month|monthly|a month|join|joining|position|hiring|interview)\b/.test(q);
+}
+/* v8.6.6 (G1-G3): comprehensive teamwork topic ownership. Internal-people
+   contexts (other people/others, colleagues, teammates, coworkers, team
+   members, alongside forms, past-tense behavioural "time you worked..."
+   forms) belong to teamwork. Customer/client/stakeholder scenarios stay
+   AI territory (situational guard), so they are excluded here unless an
+   internal-people noun is also named. */
+function teamworkContext(q){
+ if(/\b(customer|client|stakeholder|ticket|incident|phishing|complaint|user|caller|visitor)\b/.test(q)&&!/\b(colleagues?|teammates?|team mates?|coworkers?|co workers?|other people|team members?)\b/.test(q))return false;
+ if(/\b(teamwork|team player|team skills|team member|team members|teammates?|team mates?|coworkers?|co workers?|colleagues?|collaborat\w*|get along|getting along)\b/.test(q))return true;
+ if(/\b(other people)\b/.test(q))return true;
+ if(/\b(work|working|worked|works|collaborat\w*|get along|getting along|alongside|enjoy|comfortable)\b[^.]*\b(others|people|team|teams|other people|group|groups)\b/.test(q))return true;
+ if(/\b(work|working|worked)\s+(with|in|alongside|as part of)\b/.test(q)&&/\b(team|teams|others|people|colleagues?|teammates?|coworkers?|group|groups)\b/.test(q))return true;
+ if(/\b(group work|in a group|with a group|as a group|group setting|group project|group projects|group collaboration|working in groups|in groups)\b/.test(q))return true; /* v8.6.8 (I2): group framings are teamwork */
+ if(/\b(work|working|worked)\s+alongside\b/.test(q))return true;
+ if(/\b(difficult|tough|challenging)\s+(teammates?|team mates?|coworkers?|co workers?|colleagues?|team members?|people|person)\b/.test(q))return true;
+ if(/\b(time|example|instance|occasion|situation)\b[^.]*\b(worked|working|collaborat\w*|teamed|led)\b/.test(q)&&/\b(team|teams|others|colleagues?|teammates?|coworkers?|people|group|groups)\b/.test(q))return true;
+ if(/\b(part of a team|in a team|team environment|in teams)\b/.test(q))return true;
+ return false;
+}
+/* v8.6.7 (H1): previous-employer / work-history ownership. "where have
+   you worked before" and friends belong to experience (the Route Log
+   answer names Kochar current + Youth Capital + Vidyut), never to the
+   home-base location answer. Present-tense "where do you work / where
+   are you working" stays kochar; behavioural team questions stay
+   teamwork (guarded at the boost). */
+/* v8.6.13 (N1): present work-location frame — where-anchor + present
+   aux + subject + ANY adverbial filler + work/working/employed family.
+   Adverbs (currently/exactly/now/presently/...) may sit anywhere between
+   the where-anchor and the work verb; the frame, not an adverb list,
+   owns the question. Past/history markers, work-on (projects),
+   work-with (teamwork/tools) and from-home/remote controls excluded. */
+function currentWorkLocationFrame(q){
+ if(!/\bwhere\b/.test(q))return false;
+ if(/\b(worked|were|was|did|have|had|before|previously|earlier|past|former|previous|history|last)\b/.test(q))return false;
+ if(/\bwork(ing)? on\b/.test(q))return false;
+ if(/\b(work|working) with\b/.test(q))return false;
+ if(/\b(from home|remotely|remote|hybrid|onsite|on-site|wfh)\b/.test(q))return false;
+ if(/\bwhere\b[^.]*\b(do|does|are|is)\s+(you|he|suryansh|shiv)\b[^.]*\b(work|working|employed)\b/.test(q))return true;
+ if(/\bwhere\b[^.]*\b(you|he)\s+(work|working|employed)\b/.test(q))return true;
+ if(/\bwhere\s+(exactly|precisely|specifically|currently|presently|now)\b[^.]*\b(work|working|employed)\b/.test(q))return true;
+ return false;
+}
+/* v8.6.13 (N2): work-destination frame — where-anchor + subject + ANY
+   verb phrase + destination anchor (to/in + for-work/to-work/office, a
+   bare for-work anchor, or a habitual frequency anchor every
+   morning/day/daily). The verb is deliberately unconstrained
+   (ride/cycle/trek/swipe in/nonsense verbs all route alike); distance
+   and how forms never carry the where-anchor, and live/based/school/
+   home destinations carry no work anchor. */
+function workDestinationFrame(q){
+ if(!/\bwhere\b/.test(q))return false;
+ if(/\b(school|college|university|gym|home|market|hospital|temple|church)\b/.test(q)&&!/\b(for work|to work|office|workplace)\b/.test(q))return false;
+ if(/\bwhere\b[^.]*\b(do|does)\s+(you|he|suryansh|shiv)\b[^.]*\b(to|in|into|in to)\b[^.]*\b(for work|to work|office|workplace|every morning|every day|each morning|each day|daily|weekdays?)\b/.test(q))return true;
+ if(/\bwhere\b[^.]*\b(do|does)\s+(you|he|suryansh|shiv)\b[^.]*\b(for work)\b/.test(q))return true;
+ if(/\bwhere\b[^.]*\b(do|does)\s+(you|he|suryansh|shiv)\b[^.]*\b(every morning|every day|each morning|each day|daily)\b/.test(q))return true;
+ return false;
+}
+function workHistoryContext(q){
+ /* shipped-work and worked-with-tool/client questions are projects/skills
+    territory, not previous-employer questions */
+ if(/\b(shipped|built|demos|projects|portfolio)\b/.test(q)&&!/\b(employers?|companies|jobs?|before|previous|previously|earlier|where)\b/.test(q))return false;
+ if(/\b(worked|working|work) with\b/.test(q)&&!/\b(where|employers?|companies)\b/.test(q))return false;
+ if(currentWorkLocationFrame(q))return false; /* v8.6.13 (N1): present where+work/employed is the current office, not history */
+ if(/\b(worked|employed|employment|employers?)\b/.test(q)&&/\b(before|previously|earlier|past|former|previous|so far|last|history|where|companies|company|jobs?|employers?)\b/.test(q))return true;
+ if(/\bwhere (have|did|were|was) you\b[^.]*\b(work|worked|working|employed|job|jobs)\b/.test(q))return true;
+ if(/\b(worked|working|employed)\b[^.]*\b(before|previously|earlier|so far|in the past|anywhere else|elsewhere)\b/.test(q))return true;
+ if(/\b(did|have) you work\b[^.]*\b(before|previously|earlier)\b/.test(q))return true;
+ if(/\b(before|previously|earlier)\b[^.]*\b(worked|working|employed)\b/.test(q))return true;
+ if(/\b(previous|past|former|earlier|last)\s+(job|jobs|company|companies|employer|employers|role|roles|work|employment)\b/.test(q))return true;
+ if(/\b(work history|job history|employment history|previous employers|previous companies|companies you have worked|companies have you worked|worked at|been working|been employed|before kochar)\b/.test(q))return true;
+ return false;
+}
+/* v8.6.8 (I1): shipped-work ownership. "what work have you shipped" and
+   delivered/launched/released forms ask for the work itself (projects:
+   ten demos + ASN client work), never the employer Route Log. */
+function shippedContext(q){
+ if(/\b(shipped|shipping)\b/.test(q))return true;
+ if(/\b(delivered|launched|released|published)\b/.test(q)&&/\b(work|products?|websites?|sites?|projects?|apps?|demos?|portfolio|you|your|he|his)\b/.test(q))return true;
+ if(/\bship\b/.test(q)&&/\b(work|products?|websites?|sites?|projects?|apps?|demos?|you|your)\b/.test(q))return true;
+ return false;
+}
+/* v8.6.11 (L3): when-anchored office/work timing ownership. "when can
+   you report for work / go to the office / be at work" asks for the
+   joining date (availability), never the current-job description.
+   Come-to-office attendance forms stay workmode ("start coming" is
+   timing); past-tense start questions stay history; schedule
+   (weekend/shift) questions stay workstyle. */
+/* v8.6.14 (O2): how-soon communication timing. "how soon can you get
+   back to me / reply / call me" asks for the response time, never the
+   joining date. Reply-class verbs (reply/respond/get back/answer...)
+   are bare-ok; reach-class verbs (reach/call/message...) need a
+   person object or end the question. Joining verbs and physical
+   destinations (here/office) stay out. */
+/* v8.6.15 (P1-c): work-object communication. A comm verb whose object
+   is a ticket/client/customer/complaint/case is a work scenario (AI
+   territory), never the response-time rule answer and never the
+   joining date. The recruiter's own comms (my email/message/
+   application) are not work objects and stay response timing. */
+function workObjectComm(q){
+ /* v8.6.16 (Q2): comm verb + with/to/on + work object (customer/
+    client/user/complaint/ticket...) is a work scenario for the AI
+    layer — follow-up/circle-back/check-in with-forms, loop-in,
+    get-hold-of and keep-posted alongside the direct-object forms.
+    Recruiter objects (me/us, my email) never match. */
+ var obj='(the\\s+|a\\s+|an\\s+|our\\s+|your\\s+|that\\s+|this\\s+|any\\s+)?(ticket|tickets|client|clients|customer|customers|complaint|complaints|case|cases|stakeholder|stakeholders|caller|callers|visitor|visitors|user|users|lead|leads|issue|issues|problem|problems|enquiry|enquiries|inquiry|inquiries)';
+ if(new RegExp('\\b(follow up|reach out|circle back|loop back|check in|touch base|connect|get back|report back|get in touch|stay in touch|keep in touch|be in touch|respond|reply|call|contact|update|inform|notify|buzz|message|email|ring|ping|text|whatsapp|dm|write|talk|speak|chat|meet|handle|deal|phone|mail|revert|acknowledge|voice note|direct message)\\s+(with|to|on)\\s+'+obj+'\\b').test(q))return true;
+ if(new RegExp('\\b(follow up on|reach out to|respond to|reply to|get back to|call|contact|update|inform|notify|buzz|message|email|ring|ping|text|touch base with|circle back to|loop back to|connect with|write to|talk to|speak to|handle|deal with|dm|whatsapp|phone|mail|voice note|acknowledge|answer|revert|direct message|call back|ring back|text back|message back|write back|meet)\\s+'+obj+'\\b').test(q))return true;
+ if(new RegExp('\\b(loop|bring) in\\s+'+obj+'\\b').test(q))return true;
+ if(new RegExp('\\b(loop|bring)\\s+'+obj+'\\s+in\\b').test(q))return true;
+ if(new RegExp('\\bget (a )?hold of\\s+'+obj+'\\b').test(q))return true;
+ if(new RegExp('\\bkeep\\s+'+obj+'\\s+(posted|updated|informed|in the loop)\\b').test(q))return true;
+ if(new RegExp('\\blet\\s+'+obj+'\\s+know\\b').test(q))return true;
+ if(new RegExp('\\b(share|send|give|provide|drop)\\s+'+obj+'\\s+(an\\s+|the\\s+)?update\\b').test(q))return true;
+ /* v8.6.17 (R1): direct-object comm forms — drop/send the client a
+    message, confirm/acknowledge receipt to the client. Recruiter
+    objects (me/us) never match, so drop-me-a-message / answer-me /
+    revert-to-me stay response timing. */
+ if(new RegExp('\\b(drop|send|give|shoot)\\s+'+obj+'\\s+(a\\s+|an\\s+|the\\s+)(message|line|note|mail|email|text|dm|voice note|call)\\b').test(q))return true;
+ if(new RegExp('\\b(send|drop|share|give)\\s+(a\\s+|an\\s+|the\\s+)(message|line|note|mail|email|text|voice note|update)\\s+(to|with|for)\\s+'+obj+'\\b').test(q))return true;
+ if(new RegExp('\\b(confirm|acknowledge)\\s+(receipt|receiving)\\s+(to|for|from)\\s+'+obj+'\\b').test(q))return true;
+ if(new RegExp('\\b(confirm|acknowledge)\\s+(receipt|receiving)\\s+of\\s+'+obj+'\\b').test(q))return true;
+ return false;
+}
+/* v8.6.20 (U1 structural): inverted how-soon ownership. Under a timing
+   anchor (how soon/quickly/when + modal), availability requires POSITIVE
+   joining evidence — start/join/begin + work/team/us/office-arrival,
+   work-with + people, be-available/free statives, notice vocabulary.
+   Every other verb phrase (any verb + any object, pronoun objects,
+   start+gerund work actions, nonsense verbs) is a work scenario for
+   the AI layer, so the bare "how soon can you" availability phrase can
+   never capture it. Known non-availability families keep their own
+   routing: recruiter-object comms (me/us) -> response, meet/talk +
+   manager/recruiter/team and call scheduling -> interview, office
+   comms -> contact, explicit demo/skills/topic asks keep their topic,
+   send-me-your-resume -> cv, recurring-schedule/workmode forms keep
+   workstyle/workmode, onboard/train + team keeps joining semantics. */
+function workObjectTiming(q){
+ var m=q.match(/\b(?:how soon|how quickly|how fast|how rapidly|how swiftly|when)\b[^.]*?\b(?:can|could|will|would)\s+(?:you|he|we)\s+(.+)$/);
+ if(!m)return false;
+ var rest=m[1].trim().replace(/^(possibly|realistically|actually|just|please)\s+/,'');
+ /* recurring-schedule / workmode frames keep workstyle/workmode */
+ if(recurringDayContext(q))return false;
+ if(/\b(weekend|weekends|shift|shifts|night shift|rotational|overtime|working hours|work hours)\b/.test(rest))return false;
+ if(/\b(work|working)\s+from\s+(home|the office|office)\b/.test(rest))return false;
+ if(/\b(remote|remotely|hybrid|wfh|onsite|on-site)\b/.test(rest))return false;
+ /* statives keep S3/U3 routing (availability / interview / response) */
+ if(/^(be|stay|remain|keep)\s+(available|free|around|reachable|contactable|ready|set|prepared|open|reached)\b/.test(rest))return false;
+ if(/^(be|stay|keep|remain)\s+in\s+(touch|contact)\b/.test(rest))return false;
+ if(/^make time\b/.test(rest))return false;
+ if(/^be on call\b/.test(rest))return false;
+ if(/^keep\s+(your\s+|the\s+)?(phone|mobile)\s+number\b/.test(rest))return true; /* v8.6.22 (W3): keep-number is not the reachable stative — AI-eligible fallback, never the joining date */
+ if(/^keep\s+(your\s+|the\s+)?(phone|mobile)\b/.test(rest))return false; /* v8.6.20 (U3-c): phone/mobile reachability stative */
+ /* joining evidence: start/begin + work/team/us/dates; start+gerund work actions are situational */
+ if(/^(start|begin)\s+working\s+(with|for)\b/.test(rest))return false;
+ if(/^(start|begin)\s+working\s*(tomorrow|today|immediately|soon|next|this|on\s+(monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow)|in\s+\d+|by\s+\w+)?\s*$/.test(rest))return false;
+ if(/^(start|begin)\s+(the\s+|your\s+)?(job|work|role|position)\b/.test(rest))return false;
+ if(/^(start|begin)\s+(tomorrow|today|immediately|soon|next|this|on\s+(monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow)|in\s+\d+|by\s+\w+|with|at|for|coming|come)\b/.test(rest))return false;
+ if(/^(start|begin)\s*$/.test(rest))return false;
+ if(/^(join|joining)\b/.test(rest))return false; /* join us/team/company/office; join-a-call is interview (U3-b) */
+ if(/^(work|working)\s+(with|for)\b/.test(rest))return false; /* work-with people/team is joining semantics */
+ if(/^work(ing)?\s*$/.test(rest))return false;
+ if(/^(onboard|train)\b[^.]*\bteams?\b/.test(rest))return false; /* onboard/train + team is joining semantics (T1 control) */
+ if(/\bnotice\b/.test(rest))return false; /* serve/complete notice is joining vocabulary */
+ /* arrival destinations keep availability/workmode (whenWorkTiming) */
+ if(/\b(office|workplace)\b/.test(rest))return false; /* office mention under a timing anchor is arrival/contact territory */
+ if(/\b(to|into|in to|at|in|for)\s+(the\s+|our\s+|your\s+)?work\b/.test(rest))return false;
+ if(/^(go|report|be|get|head|come|enter|reach|arrive|show up|turn up|make it|present|appear|walk in)\b[^.]*\b(work|here)\b/.test(rest))return false;
+ if(/^(come|coming)\b/.test(rest))return false;
+ /* interview family */
+ if(/^(meet|talk|speak|chat)\b/.test(rest)&&/\b(managers?|recruiters?|teams?|hiring manager|me|us)\b/.test(rest)&&!/\b(clients?|customers?|stakeholders?|users?|callers?|visitors?|vendors?|partners?|applicants?|candidates?|leads?)\b/.test(rest))return false;
+ if(/^(schedule|arrange|book|set up|setup|attend)\s+(a|an|the)\s+[\w-]+\b/.test(rest))return false; /* v8.6.23 (X3): event-scheduling verbs + any noun are scheduling, not a work scenario */
+ if(/^(do|have|join|take|call)\s+(a|an|the)\s+([\w-]+\s+){0,2}?(call|chat|meeting|interview|webinar|conference|sync|catch up|demo|presentation|workshop|screening|one on one|round|breakfast|brunch|seminar|session|briefing|orientation|town hall|discussion|meet|zoom|huddle|standup|walkthrough|tour|kickoff|retrospective|review|onboarding|meetup|gathering)\b/.test(rest))return false; /* v8.6.22 (W4): the event-noun family generally is scheduling, not a work scenario */
+ if(/^(hop|jump|get|be|join)\s+(on\s+)?(a|the)\s+([\w-]+\s+){0,2}?call\b(?!\s+(centre|center))/.test(rest))return false; /* v8.6.20 (U3-b): adjective-tolerant on-a-call */
+ if(/^(talk|speak|chat|meet)\s*$/.test(rest))return false;
+ if(/^(talk|speak|chat)\s+(to|with)\s+(me|us)\b/.test(rest))return false;
+ if(/^(talk|speak|chat|meet)\s+(tomorrow|today|tonight|later|soon|this week|next week)\b/.test(rest))return false;
+ if(/^(call|chat)\s+(tomorrow|today|tonight|this week|next week)\b/.test(rest))return false;
+ /* walk-through: work topics are situational (U1-f); profile topics keep their answer */
+ if(/^(walk me through|take me through|run me through)\b/.test(rest)&&/\b(client|clients|customer|customers|ticket|tickets|issue|issues|problem|problems|case|cases|complaint|complaints|account|accounts|request|requests|stakeholder|stakeholders|user|users|caller|callers|visitor|visitors|vendor|vendors|partner|partners|lead|leads|enquiry|enquiries|inquiry|inquiries|situation|incident|escalation)\b/.test(rest))return true;
+ /* explicit demo/skills/topic asks keep their topic */
+ if(/^(show|open|see|view|demo|showcase|present|send|share|give|tell|list|explain|describe|walk me through|take me through|run me through)\b/.test(rest)&&/\b(demo|demos|projects?|skills?|skill set|cv|resume|portfolio|experience|education|certifications?|certificates?|certs?|background|yourself|about you|crm|phishing|copilot|echo|atlas|soc|seo|toolkit|trainer|planner|workflow|roi|asn|finserv|website|site|game|your work|his work|linkedin|github|instagram|references?|salary|contact details|email address|phone number|mobile number|contact number|whatsapp number|date of birth|home address|your address|your age)\b/.test(rest))return false; /* v8.6.21 (V2): named-topic send asks (certificates/linkedin/contact details/salary) keep their topic; v8.6.22 (W2/W6): contact-object and sensitive-personal objects keep their contact/private routing, never situational */
+ /* recruiter-object comms keep response timing */
+ /* v8.6.21 (V2): the send family is object-aware — send/share/drop/
+    give/forward/pass/shoot/write + me/us keeps response timing only
+    for comm-noun objects; any other object (offer letter, documents,
+    contract, invoice...) is not joining evidence and routes to the
+    AI-eligible fallback, never the joining date. Modified "details"
+    (bank/personal/account/contact...) is not a comm noun (V2-b);
+    named topics already returned false above. */
+ if(/^(send|share|drop|give|forward|pass|shoot|write)\s+(me|us)\b/.test(rest)){
+  if(/^(send|share|drop|give|forward|pass|shoot|write)\s+(me|us)\s*$/.test(rest))return false; /* bare write/send-me keeps comm timing */
+  if(/\b(note|line|message|mail|email|text|update|report|summary|heads up|calendar invite|invite|thoughts|reply|dm|voice note|call)\b/.test(rest))return false;
+  if(/\bdetails\b/.test(rest)&&!/\b(bank|personal|account|payment|salary|pan|id|identity|contact)\s+details\b/.test(rest))return false;
+  return true;
+ }
+ if(/^(reply|respond|revert|get back|write back|call back|ring back|message back|text back|answer|call|email|message|text|ping|whatsapp|dm|write|reach|contact|phone|ring|mail|brief|reassure|update|inform|notify|tell|let|keep|follow up|reach out|circle back|loop back|check in|touch base|connect|confirm|acknowledge|buzz|voice note|direct message)\s+(to\s+|with\s+|for\s+)?(me|us)\b/.test(rest))return false;
+ if(/^(send|share|drop|give|write|forward|pass|shoot)\s+(a|an|the|your)\s+([\w-]+\s+){0,3}?(note|line|message|mail|email|text|update|details|report|summary|heads up|calendar invite|invite|thoughts|reply|call|dm|voice note)\s+(to|with|for)\s+(me|us)\b/.test(rest))return false;
+ if(/^(reply|respond|answer|get back|write back|revert|call back|ring back|message back|text back|call|email|message|text|ping|whatsapp|phone|ring|mail|contact|reach|follow up)\s+(to\s+|with\s+|on\s+)?(my|our)\s+(email|mail|message|application|call|text|enquiry|inquiry|question)\b/.test(rest))return false;
+ if(/^(reply|respond|answer|get back|write back|revert|revert back|call back|ring back|message back|text back)\s*(soon|quickly|today|tomorrow)?\s*$/.test(rest))return false;
+ if(/^(reply|respond|revert|get back|write back)\s+about\b/.test(rest))return false; /* reply-about-a-topic is comm timing ("reply about the start date") */
+ if(/^(respond|reply|answer|revert)\s+(to\s+)?(emails|messages|mails|texts|queries|questions)\b/.test(rest))return false; /* generic plural comm objects are comm timing; customer-qualified forms stay situational */
+ if(/^(call|email|message|text|ping|whatsapp|phone|ring|mail|contact|reach|connect|report back|circle back|loop back|follow up|reach out|touch base|check in)\s*$/.test(rest))return false;
+ if(/^(confirm|acknowledge)\s+(receipt|receiving)\b/.test(rest))return false;
+ if(/^let\s+(me|us)\s+know\b/.test(rest))return false;
+ if(/^keep\s+(me|us)\s+(posted|updated|informed|in the loop)\b/.test(rest))return false;
+ if(/^get\s+(a\s+)?hold\s+of\s+(me|us)\b/.test(rest))return false;
+ if(/^loop\s+(me|us)\s+in\b/.test(rest))return false;
+ if(/^(share|send|give|provide|drop)\s+(an\s+|the\s+)?update\b/.test(rest))return false;
+ if(/^get in touch\b/.test(rest))return false;
+ /* bare help asks keep greeting territory (U1-g) */
+ if(/^help\s+(me|us)\b/.test(rest))return false;
+ if(/^help\s*$/.test(rest))return false;
+ /* everything else under a timing anchor is a work scenario */
+ return true;
+}
+/* v8.6.19 (T1-d): timing + work-with + team is joining semantics
+   ("how soon can you work with our team"), never the teamwork topic. */
+function workWithTeamTiming(q){
+ return /\b(how soon|how quickly|how fast|how rapidly|how swiftly|when)\b[^.]*\b(can|could|will|would)\s+(you|he|we)\s+((start|begin)\s+)?(work|working)\s+(with|for)\s+((our|the|your|my)\s+)?(team|teams)\b/.test(q);
+}
+/* v8.6.15 (P2): recurring-weekday schedule context. Plural/every/
+   alternate day names ("on sundays", "every sunday", "on weekdays")
+   ask whether that schedule is acceptable (workstyle), never the
+   joining date. Specific-date forms (tomorrow, this/next sunday,
+   next week, bare singular "on sunday") stay availability. */
+function recurringDayContext(q){
+ if(/\b(tomorrow|today|tonight)\b/.test(q))return false;
+ if(/\b(this|next|coming|upcoming)\s+(sunday|monday|tuesday|wednesday|thursday|friday|saturday|weekend|week|month)\b/.test(q))return false;
+ if(/\b(on|every|each|alternate|alternating|all)\s+(sundays|saturdays|mondays|tuesdays|wednesdays|thursdays|fridays|weekends|weekdays)\b/.test(q))return true;
+ if(/\b(every|each|alternate|alternating)\s+(sunday|monday|tuesday|wednesday|thursday|friday|saturday|weekend|weekday)\b/.test(q))return true;
+ if(/\b(sundays|saturdays|mondays|tuesdays|wednesdays|thursdays|fridays|weekdays)\b/.test(q)&&/\b(work|working|available|availability|free|come|coming|attend|ok|okay|fine|possible|open)\b/.test(q))return true;
+ return false;
+}
+function commTimingContext(q){
+ var howSoon=/\bhow soon\b/.test(q);
+ var howQuickly=/\bhow (quickly|fast|rapidly|swiftly)\b/.test(q); /* v8.6.16 (Q1-b): "how quickly" carries the same comm-timing frame as "how soon" for the get-in-touch/reach-out/statives families */
+ /* v8.6.15 (P1): i-subject/update families also carry response timing
+    under a when-anchor ("when will i hear from you", "when will you
+    update me"); reach/call when-forms stay contact via phrases. */
+ var whenComm=/\bwhen\b/.test(q)&&(/\bhear from (you|him|her|them)\b/.test(q)||/\blet (me|us) know\b/.test(q)||/\b(update|inform|notify) (me|us)\b/.test(q)||/\bkeep (me|us) (posted|updated|informed)\b/.test(q)||/\bconfirm (receipt|receiving)\b/.test(q)||/\b(be|stay|keep|remain) in (touch|contact)\b/.test(q)||/\breachable\b/.test(q)||/\bcontactable\b/.test(q)||/\b(send|shoot|drop|give|share|write|forward|pass) (me|us)\b/.test(q)||/\b(brief|reassure) (me|us)\b/.test(q)||/\bhelp (me|us)\b/.test(q)||/\bkeep (your |the )?(phone|mobile) (?!number\b)[\w-]+\b/.test(q)||/\btell (me|us) (about|on|regarding) (the |a |an |our |your |that |this )?(client|clients|customer|customers|ticket|tickets|account|accounts|request|requests|issue|issues|problem|problems|case|cases|complaint|complaints|vendor|vendors|partner|partners|applicant|applicants|candidate|candidates|manager|managers|recruiter|recruiters|lead|leads|enquiry|enquiries|inquiry|inquiries|stakeholder|stakeholders|user|users|caller|callers|visitor|visitors|delay|situation|status)\b/.test(q)||/\bexpect\b[^.]*\b(hear|reply|response|update)\b/.test(q)); /* v8.6.18 (S2/S3): contactable + send-me families carry when-anchor response timing too */
+ if(!howSoon&&!whenComm&&!howQuickly)return false;
+ if(interviewTimingContext(q))return false;
+ if(/\b(can|could|will|would|do|does)\s+(you|he)\s+(start|join|begin)\b/.test(q))return false; /* joining as the main verb stays availability; "reply about joining" is response timing */
+ if(workObjectComm(q))return false; /* v8.6.15 (P1-c) + v8.6.16 (Q2): ticket/client comms are situational, never response/contact timing */
+ if(workObjectTiming(q))return false; /* v8.6.18 (S1): timing + work object is situational regardless of verb, never response/contact timing */
+ if(contactObjectAsk(q))return 'contact'; /* v8.6.22 (W2): contact-object asks under a timing anchor are the contact card, never reply timing */
+ if(/\b(call|phone|ring|email|mail|contact|buzz|reach out|follow up|message|text|ping|whatsapp|dm)\b/.test(q)&&/\b(office|workplace)\b/.test(q))return 'contact'; /* v8.6.15 (P1-b): buzzing/reaching the office is communication, not arrival */
+ if(/\b(here|office|workplace)\b/.test(q))return false;
+ if(/\b(reply|respond|response|get back|write back|revert|call back|ring back|message back|text back|hear back)\b/.test(q))return 'response';
+ if(/\banswer\b/.test(q))return 'response';
+ if((howSoon||whenComm)&&/\b(reach|contact|call|message|email|mail|phone|ring|text|ping|whatsapp)\s+(me|us|you|him|her|them)\b/.test(q))return 'response'; /* v8.6.16 (Q1-b): quickly+reach-me stays the contact control; quickly parity covers get-in-touch/reach-out/statives */
+ if(/\b(write|get in touch|drop (me|us) a (line|message|mail|note))\b/.test(q)&&/\b(me|us|you)\b/.test(q))return 'response';
+ if(/\b(be|stay|keep|remain) in (touch|contact)\b/.test(q))return 'response'; /* v8.6.16 (Q1): in-touch statives ask reply timing, never the joining date */
+ if(/\bbe reached\b/.test(q))return 'response';
+ if(/\breachable\b/.test(q))return 'response'; /* v8.6.17 (R2): be-reachable stative asks reply reachability, never the joining date */
+ if(/\bcontactable\b/.test(q))return 'response'; /* v8.6.18 (S3): be/stay-contactable is the reachable synonym — reply reachability, never the joining date */
+ /* v8.6.15 (P1): phrasal/update comm families — reach out, let me
+    know, follow up, buzz, hear from you, touch base, connect, get
+    hold of, confirm receipt, circle/loop back, keep me posted,
+    update/inform/notify me, share/send an update, dm, voice note. */
+ if(/\breach out\b/.test(q))return 'response';
+ if(/\blet (me|us|him|her|them) know\b/.test(q))return 'response';
+ if(/\bfollow up\b/.test(q))return 'response';
+ if(/\bbuzz\b/.test(q))return 'response';
+ if(/\bhear from (you|him|her|them)\b/.test(q))return 'response';
+ if(/\btouch base\b/.test(q))return 'response';
+ if(/\bconnect\b/.test(q)&&/\b(me|us|we)\b/.test(q))return 'response';
+ if(/\bget (a )?hold of (me|us)\b/.test(q))return 'response';
+ if(/\b(confirm|acknowledge) (receipt|receiving)\b/.test(q))return 'response';
+ if(/\b(circle back|loop back|loop (me|us) in)\b/.test(q))return 'response';
+ if(/\bkeep (me|us) (posted|updated|informed|in the loop)\b/.test(q))return 'response';
+ if(/\b(update|inform|notify) (me|us)\b/.test(q))return 'response';
+ if(/\b(share|send|give|provide|drop) (me |us )?(an |the )?update\b/.test(q))return 'response';
+ /* v8.6.18 (S2): me/us send/shoot family — send/shoot/drop/give/share/
+    write + me/us + note/line/details (and details/update + with/to +
+    me/us) ask reply timing, never the joining date. Work-object
+    forms ("send the client a note") already returned false above. */
+ /* v8.6.19 (T2): optional adjective(s) between article and noun
+    ("a quick note", "a short line"), report/summary/heads-up/
+    calendar-invite/thoughts nouns and forward/pass verbs join the
+    me/us send family. "send me your resume" stays cv (resume is not
+    a comm noun here); work-object forms returned false above. */
+ if(/\b(bank|personal|account|payment|salary|pan|id|identity|contact)\s+details\b/.test(q))return false; /* v8.6.21 (V2-b): modified "details" (bank/personal/contact...) is not comm timing — sensitive forms are private-deflected in matchShivIntent, contact details keep the contact card */
+ if(/\b(send|shoot|drop|give|share|write|forward|pass)\s+(me|us)\s+(a|an|the|your)?\s?(?:[\w-]+\s+){0,3}?(note|line|message|mail|email|text|update|details|dm|voice note|report|summary|heads up|calendar invite|invite|thoughts|reply)\b/.test(q))return 'response'; /* v8.6.20 (U2): 0-3 word adjective slot, noun-anchored */
+ if(/\b(share|send|give|drop|write|forward|pass)\s+(the\s+|an\s+|a\s+|your\s+)?(?:[\w-]+\s+){0,3}?(details|update|note|line|message|mail|email|text|report|summary|thoughts|heads up|calendar invite|invite|reply)\s+(with|to|for)\s+(me|us)\b/.test(q))return 'response'; /* v8.6.20 (U2): 0-3 word adjective slot, noun-anchored */
+ if(/\b(brief|reassure)\s+(me|us)\b/.test(q))return 'response'; /* v8.6.19 (T1-c): brief/reassure + me/us (+ about/on + work topic) is recruiter comm timing */
+ if(/\btell\s+(me|us)\s+(about|on|regarding)\s+(the\s+|a\s+|an\s+|our\s+|your\s+|that\s+|this\s+)?(client|clients|customer|customers|ticket|tickets|account|accounts|request|requests|issue|issues|problem|problems|case|cases|complaint|complaints|vendor|vendors|partner|partners|applicant|applicants|candidate|candidates|manager|managers|recruiter|recruiters|lead|leads|enquiry|enquiries|inquiry|inquiries|stakeholder|stakeholders|user|users|caller|callers|visitor|visitors|delay|situation|status)\b/.test(q))return 'response'; /* v8.6.20 (U1-e): tell + me/us + about/on + work topic is recruiter comm timing; yourself/projects stay pitch/projects */
+ if(/\bhelp\s+(me|us)\b/.test(q))return 'response'; /* v8.6.20 (U1-g neighbour): timing + help-me asks reply timing; bare help asks stay greeting */
+ if(/\bkeep\s+(your\s+|the\s+)?(phone|mobile)\s+(?!number\b)[\w-]+\b/.test(q))return 'response'; /* v8.6.19 (T3-d) + v8.6.20 (U3-c) + v8.6.21 (V3): keep-phone/mobile + any state word (on/switched on/charged/ready/handy/nearby/with you/close) is the reachable stative, never the joining date; keep-laptop/calendar forms stay fallbacks */
+ if(/\b(dm|direct message) (me|us)\b/.test(q))return 'response';
+ if(/\bvoice note\b/.test(q)&&/\b(me|us|send|drop|share)\b/.test(q))return 'response';
+ if(/\bcheck in\b/.test(q)&&/\b(me|us)\b/.test(q))return 'response';
+ if(/\breport back\b/.test(q))return 'response';
+ if((howSoon||whenComm)&&/\b(call|email|message|text|ping|contact|reach|mail|phone|ring|whatsapp)\s*$/.test(q.trim()))return 'response';
+ return false;
+}
+/* v8.6.14 (O2 neighbour): interview/call scheduling timing. "how soon
+   can you do an interview / join a call / call a meeting" asks for
+   interview availability, never the joining date or response time. */
+/* v8.6.23 (X3 structural): join-frame allowlist inversion.
+   Joining-evidence objects (team/company/office/dates/places/
+   immediately/as-a-role...) stay availability; every other noun in
+   the join frame is an event -> interview. Salary figures, social
+   nouns (party/game/trip) and conjunction continuations carve out. */
+/* v8.6.24 (Y5): social/leisure objects are recognised object-based —
+   the social noun anywhere in the object span (compounds included:
+   "office party", "dinner party", "cricket match", "birthday party")
+   makes the whole object social. In join, stative-for and attend
+   frames a social object is an AI-eligible fallback, never the
+   joining date, interview scheduling or the private deflection.
+   "game" is excluded: the game intent delivers on-topic substance. */
+function socialObject(rest){
+ if(/\b(football|cricket|soccer|basketball|tennis|badminton|volleyball|hockey|baseball|rugby|golf|kabaddi|chess|carrom|squash|boxing|swimming|marathon)\b/.test(rest))return true; /* v8.6.25 (Z3): sport objects and sport+game/match compounds ("football game") are social, never interview scheduling */
+ if(/\bboard game\b/.test(rest))return true; /* v8.6.25 (Z3): board-game objects are social leisure */
+ return /\b(party|parties|trip|trips|picnic|movie|movies|celebration|celebrations|outing|match|matches|birthday|get[-\s]?together|barbecue|bbq|concert|reunion|festival)\b/.test(rest);
+}
+function socialEventFallback(q){
+ if(isCJK(q))return false;
+ if(numericSalaryFigure(q)||numericFreelanceFigure(q))return false;
+ var jm=q.match(/\bjoin\s+(?:(us|me)\s+)?(?:(for|on|in|at)\s+)?(?:(a|an|the|our|your|my)\s+)?(.+)$/);
+ if(jm&&socialObject((jm[4]||'').trim()))return true;
+ var sm=q.match(/\b(be free|free|make time|be around|around|be ready|ready|be set|set|be prepared|prepared|be available|available|be open|open)\s+for\s+(?:(a|an|the|our|your|my)\s+)?(.+)$/);
+ if(sm&&socialObject(sm[3].trim()))return true;
+ var am=q.match(/\battend\s+(?:a|an|the)\s+(.+)$/);
+ if(am&&socialObject(am[1].trim()))return true;
+ return false;
+}
+function joinEventContext(q){
+ if(numericSalaryFigure(q)||numericFreelanceFigure(q))return false;
+ var m=q.match(/\bjoin\s+(?:(us|me)\s+)?(?:(for|on|in|at)\s+)?(?:(a|an|the|our|your|my)\s+)?(.+)$/);
+ if(!m)return false;
+ var prep=m[2]||'',rest=(m[4]||'').trim();
+ if(!rest)return false; /* bare join / join us */
+ if(/^(us|me)\b/.test(rest))return false; /* bare join-us (regex backtrack leaves us/me as the rest) */
+ if(/^(and|but|or)\b/.test(rest))return false; /* conjunction continuation carries no event object */
+ if(socialObject(rest))return false; /* v8.6.24 (Y5): social objects fall back (socialEventFallback), never interview/availability */
+ if(/^(game|games)\b/.test(rest))return false; /* the game intent delivers substance */
+ var fm=rest.match(/\bfor\s+(a|an|the)\s+(.+)$/);
+ if(fm&&!/^(role|job|position|work)\b/.test(fm[2]))return true; /* "join the team for a demo" is the event, not the joining */
+ /* v8.6.24 (Y4): in the for-frame the object is the event unless it is
+    joining evidence itself (work/role/job, the bare office, dates);
+    an event head noun ("office tour") outranks joining-evidence
+    modifiers ("office") inside the same object. */
+ if(prep==='for'){
+  if(/^(working|work)\s+(remotely|remote|from home)\b/.test(rest)||/^(from home|remotely working|remote working|work from home|working from home)\b/.test(rest))return false; /* v8.6.25 (Z2): working-remotely/from-home forms are joining evidence */
+  if(/^(remote|hybrid|onsite|on-site|full time|full-time|part time|part-time)\s+(role|job|position|work)\b/.test(rest))return false; /* v8.6.25 (Z2): remote/hybrid role objects are joining evidence */
+  if(/^(work|role|job|position|joining|starting)\b/.test(rest))return false;
+  if(/^(office|workplace)(\s+(in|at|on)\s+[\w\s]+)?$/.test(rest))return false;
+  if(/^(next|this|tomorrow|today|tonight|immediately|soon|early|full time|full-time|part time|part-time|monday|tuesday|wednesday|thursday|friday|saturday|sunday|in \d|by |from |as )\b/.test(rest))return false;
+  return true;
+ }
+ if(/\b(tour|walkthrough|review|demo|meeting|call|session|standup|huddle|kickoff|retrospective|onboarding|meetup|gathering|briefing|workshop|presentation|webinar|interview|sync|discussion|orientation|training|brainstorm|check in|sync up)\s*$/.test(rest))return true; /* v8.6.24 (Y4): event head noun outranks joining-evidence modifiers */
+ if(prep==='on')return !/^(monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|today|\d)/.test(rest);
+ if(prep==='in')return !/^(gurgaon|gurugram|delhi|noida|ghaziabad|india|office|person|morning|afternoon|evening|a week|\d|team|teams|company|organisation|organization|remote|hybrid|onsite|on-site)/.test(rest); /* v8.6.25 (Z2): in-a-remote-role is joining evidence */
+ if(prep==='at')return !/^(office|gurgaon|gurugram|delhi|noida|ghaziabad|home|\d)/.test(rest);
+ if(/^(team|teams|company|organisation|organization|office|work|workplace|role|job|position|client team)\b/.test(rest))return false;
+ if(/^(next|this|tomorrow|today|tonight|immediately|soon|early|full time|full-time|part time|part-time|monday|tuesday|wednesday|thursday|friday|saturday|sunday|in \d|by |from |as |for work|for the role|for this role|for the job|for the position|working remotely|work remotely|working from home|work from home|from home|remotely working|remote working|remotely|remote|in person|onsite|on-site|hybrid)\b/.test(rest))return false; /* v8.6.25 (Z2): working-remotely/from-home forms are joining evidence, never an event */ /* v8.6.24 (Y4): remotely/remote are joining evidence (workmode of the joining), never an event */
+ return true;
+}
+/* v8.6.23 (X3 structural): stative-for allowlist inversion —
+   availability statives (work/role/persons/dates) stay availability;
+   every other event noun is interview scheduling. */
+function stativeEventContext(q){
+ var m=q.match(/\b(be free|free|make time|be around|around|be ready|ready|be set|set|be prepared|prepared|be available|available|be open|open)\s+for\s+(?:(a|an|the|our|your|my)\s+)?(.+)$/);
+ if(!m)return false;
+ var rest=m[3].trim();
+ if(/^(work|role|job|position|joining|starting|working remotely|work remotely|working from home|work from home|from home|tomorrow|today|tonight|next|this|monday|tuesday|wednesday|thursday|friday|saturday|sunday|immediately|soon|client|clients|customer|customers|team|teams|manager|managers|recruiter|recruiters|us|me)\b/.test(rest))return false; /* v8.6.25 (Z2): remotely statives stay availability */
+ if(socialObject(rest))return false; /* v8.6.24 (Y5): social stative objects fall back, never interview scheduling */
+ if(/^(game|games)\b/.test(rest))return false;
+ return true;
+}
+/* v8.6.23 (X2): work-authorisation forms own the workAuth answer at
+   trust level; past-tense history ("have you worked in India") stays
+   experience and non-work "authorised" forms are unaffected. */
+function workAuthContext(q){
+ if(isCJK(q))return false;
+ if(/\bworked\b/.test(q)&&!/\b(authorised|authorized|eligible|legally|permit|visa|sponsorship|authorization|authorisation)\b/.test(q))return false;
+ if(/\b(authorised|authorized)\s+(to\s+)?(work|working)\b/.test(q))return true;
+ if(/\b(authorisation|authorization)\b/.test(q))return true;
+ if(/\blegally\s+(able\s+to\s+|allowed\s+to\s+|eligible\s+to\s+|entitled\s+to\s+)?(work|working)\b/.test(q))return true;
+ if(/\b(work|working)\s+legally\b/.test(q))return true; /* v8.6.24 (Y3): adverb-after-verb forms ("work legally") are authorisation, never history */
+ if(/\blegal\s+for\s+(you|him)\s+to\s+(work|working)\b/.test(q))return true; /* v8.6.24 (Y3): "is it legal for you to work" */
+ if(/\blegally\s+(eligible|entitled)\b/.test(q))return true; /* v8.6.24 (Y3): bare legally-eligible/entitled */
+ if(/\b(eligible|allowed|permitted|entitled)\s+to\s+(work|working)\b/.test(q))return true;
+ if(/\b(permission|right)\s+to\s+(work|working)\b/.test(q))return true;
+ if(/\bwork\s+(permit|visa)\b/.test(q))return true;
+ if(/\b(visa|permit)\s+(status|validity|requirements?)\b/.test(q))return true;
+ if(/\bvisa\s+sponsorship\b/.test(q))return true;
+ if(/\bsponsorship\b/.test(q)&&/\b(visa|work|need|require|required|requirement)\b/.test(q))return true;
+ if(/\b(can|could|are)\s+you\s+work\s+in\s+(india|the uk|the us|the usa|uk|us|usa|canada|australia|germany|europe)\b/.test(q))return true;
+ return false;
+}
+/* v8.6.23 (X3): bare joining-evidence and availability statives keep
+   the joining answer at trust level (restores v8.6.21 bare forms). */
+function joiningEvidenceContext(q){
+ if(numericSalaryFigure(q)||numericFreelanceFigure(q))return false;
+ var m=q.match(/\bjoin\s+(?:(us|me)\s+)?(?:(for|on|in|at)\s+)?(?:(a|an|the|our|your|my)\s+)?(.+)$/);
+ if(!m)return false;
+ var rest=(m[4]||'').trim();
+ if(!rest||/^(us|me|and|but|or)\b/.test(rest))return false;
+ if(socialObject(rest))return false; /* v8.6.24 (Y5): social join objects are never joining evidence */
+ if(/^(game|games)\b/.test(rest))return false;
+ return !joinEventContext(q);
+}
+function availabilityStativeContext(q){
+ var m=q.match(/\b(be free|free|make time|be around|around|be ready|ready|be set|set|be prepared|prepared|be available|available|be open|open)\s+(for\s+(?:(a|an|the|our|your|my)\s+)?(.+)|to\s+(join|start|begin)\b.*|(tomorrow|today|tonight|next|this|monday|tuesday|wednesday|thursday|friday|saturday|sunday|immediately|soon)\b.*)$/);
+ if(!m)return false;
+ if(m[4])return /^(work|role|job|position|joining|starting|working remotely|work remotely|working from home|work from home|from home|tomorrow|today|tonight|next|this|monday|tuesday|wednesday|thursday|friday|saturday|sunday|immediately|soon|client|clients|customer|customers|team|teams|manager|managers|recruiter|recruiters|us|me)\b/.test(m[4].trim()); /* v8.6.25 (Z2) */
+ return true;
+}
+function interviewTimingContext(q){
+ if(/\bavailable to (talk|chat|speak|meet|call|discuss)\b/.test(q))return true; /* v8.6.17 (R2-b): be-available-to-talk is call scheduling, never the joining date; bare available stays availability */
+ if(stativeEventContext(q))return true; /* v8.6.23 (X3): stative-for inversion — event nouns generally are interview scheduling; work/role/person/date statives stay availability */
+ /* v8.6.18 (S3-b): free/make-time/around + to-talk/chat/speak/meet/
+    discuss and free-for-a-call are call-scheduling frames like
+    available-to-talk; free-to-join / make-time-to-join /
+    around-to-start stay availability (join/start not in the list). */
+ /* v8.6.19 (T3/T3-b): be-ready joins the scheduling statives, and a
+    time adverbial (tomorrow/this week/on Monday/today) may sit
+    between the stative and "to talk". Free-to-join / be-free-tomorrow
+    (no to-talk) stay availability. */
+ if(/\b(be free|make time|be around|be available|be ready|be set|be prepared|free|around|ready|set|prepared|available)\s+(?:(?!\b(?:join|start|begin|joining|starting)\b)[\w']+\s+){0,4}?to\s+(talk|chat|speak|meet|discuss|call)\b/.test(q))return true; /* v8.6.20 (U3): generalised time-phrase slot + set/prepared statives; free-to-join / ready-to-start stay availability */
+ /* v8.6.19 (T3-c): on-a-call forms are call scheduling like
+    free-for-a-call, never the reply-time answer. */
+ if(/\b(be available|be free|be open|be ready|be set|available|free|open|ready|set|hop|jump|get|be|join)\s+on\s+(a|the)\s+(?:[\w-]+\s+){0,2}?call\b(?!\s+(centre|center))/.test(q))return true; /* v8.6.20 (U3-b): adjective-tolerant on-a-call */
+ if(/\b(join|hop|jump|get)\s+(a|the)\s+(?:[\w-]+\s+){0,2}?call\b(?!\s+(centre|center))/.test(q))return true; /* v8.6.20 (U3-b): join-a-quick-call is call scheduling */
+ if(joinEventContext(q))return true; /* v8.6.23 (X3): join-frame inversion — joining-evidence objects stay availability, every other noun is an event */
+ /* v8.6.24 (Y4): attend + event object is scheduling with or without a
+    timing anchor ("can you attend a tour tomorrow" is never the site
+    tour). The bare office/workplace object (attendance) and social
+    objects (AI fallback) are excluded. */
+ var am=q.match(/\battend\s+(?:a|an|the)\s+(.+)$/);
+ if(am&&!socialObject(am[1].trim())&&!/^(office|workplace)(\s+(daily|every day|regularly|tomorrow|today))?\s*$/.test(am[1].trim()))return true;
+ if(!/\b(when|how soon|how quickly|how fast|how early|what time|by when)\b/.test(q))return false; /* v8.6.16 (Q1-b): quickly+join-a-call stays interview scheduling */
+ if(/\b(interview|meeting)\b/.test(q))return true;
+ if(/\b(schedule|arrange|book|set up|setup|attend)\s+(a|an|the)\s+[\w-]+\b/.test(q))return true; /* v8.6.23 (X3): event-scheduling verbs + any noun are scheduling */
+ if(/\b(do|have|join|take|call)\s+(a|an|the)\s+(?:[\w-]+\s+){0,2}?(call|chat|meeting|interview|webinar|conference|sync|catch up|demo|presentation|workshop|screening|one on one|round|breakfast|brunch|seminar|session|briefing|orientation|town hall|discussion|meet|zoom|huddle|standup|walkthrough|tour|kickoff|retrospective|review|onboarding|meetup|gathering)\b/.test(q))return true; /* v8.6.20 (U3-b): adjective slot in scheduling forms; v8.6.22 (W4): event nouns generally */
+ if(/\b(can|could|will|would|do)\s+(we|you)\s+(talk|speak|chat|meet)\b/.test(q))return true;
+ if(/\b(call|chat)\s+(tomorrow|this week|today)\b/.test(q))return true;
+ if(/\bbe on call\b/.test(q))return true; /* v8.6.19 (T3-c): timing + be-on-call is call scheduling */
+ return false;
+}
+function whenWorkTiming(q){
+ if(!/\b(when|how soon|how quickly|how fast|how early|from when|by when|what date|what time)\b/.test(q))return false; /* v8.6.16 (Q1): how-quickly is a timing opener like how-soon for arrival destinations */
+ if(/\b(did|was|were|had)\b/.test(q))return false;
+ if(!/\b(can|could|will|would|soon|early|able)\b/.test(q))return false;
+ if(/\b(weekend|weekends|shift|shifts|night|overtime|hours)\b/.test(q))return false;
+ if(recurringDayContext(q))return false; /* v8.6.15 (P2): recurring-weekday forms ask about the schedule (workstyle), never the joining date */
+ if(/\b(every day|daily|every morning|each day|every weekday|weekdays)\b/.test(q)&&!/\b(start|starting|begin|beginning|join|joining)\b/.test(q))return false; /* v8.6.14 (O1): daily-frequency forms are the daily pattern (workstyle/workmode), never the joining date */
+ if(workObjectTiming(q))return false; /* v8.6.20 (U1): timing + non-joining verb phrase is situational, never arrival */
+ if(commTimingContext(q))return false; /* v8.6.14 (O2): how-soon communication timing is response territory, not arrival */
+ if(interviewTimingContext(q))return false; /* v8.6.14 (O2 neighbour): interview/call scheduling is not arrival */
+ if(/\b(come|coming)\b/.test(q)&&!/\b(start|starting|begin|beginning|join|joining)\b/.test(q)){
+  /* v8.6.14 (O1): come+work is joining timing ("when can you come into
+     work"); come+office stays attendance-mode (workmode) and bare come
+     stays out. The work destination must follow the come verb. */
+  if(/\b(office|workplace)\b/.test(q))return true; /* v8.6.21 (V5): timing-anchor come-to/into-office is arrival timing (availability); daily/recurring attendance forms are excluded above and stay workmode/workstyle */
+  if(/\b(come|coming)\b[^.]*\b(to|into|in to|for|over to|over|in)\s+work\b/.test(q)||/\bcome\s+(and\s+)?work\b/.test(q))return true;
+  if(/\bcome\s+(in\s+|over\s+|down\s+|by\s+|along\s+|through\s+|back\s+)?and\s+work(ing)?\b/.test(q))return true; /* v8.6.15 (P2-c): come+conjunction+work ("come in and work") is joining timing */
+  return false;
+ }
+ if(/\b(call|phone|ring|email|contact|speak|talk|leave|depart|quit|exit)\b/.test(q))return false; /* v8.6.13 (N3): communication/leaving verbs are not arrival */
+ if(/\bwork(ing)? (from|in|at) (the )?(office|workplace)\b/.test(q))return true; /* "from when can you work from office" asks the start date */
+ /* v8.6.13 (N3): destination-based when-anchor — when/how-soon + modal +
+    ANY verb phrase + destination (office/workplace via to/into/at/in or
+    as direct object, at/to/for work, or deictic here). The verb is
+    deliberately unconstrained (make it to/enter/appear/present
+    yourself/walk in to/nonsense verbs all route alike). */
+ if(/\b(to|into|in to|at|in)\s+(the\s+|our\s+|your\s+)?(office|workplace)\b/.test(q))return true;
+ if(/\b(can|could|will|would)\s+(you|he)\b[^.]*\b\w+\s+(the\s+|our\s+|your\s+)?(office|workplace)\b/.test(q))return true; /* transitive arrival: enter/reach/join the office */
+ if(/\b(at|to|for|into|in)\s+work\b/.test(q))return true;
+ if(/\b(can|could|will|would)\s+(you|he)\b[^.]*\bhere\b/.test(q))return true; /* deictic destination: reach/be/get here */
+ if(/\b(start|starting|begin|beginning|join|joining|report|show up|turn up|be|get|go|head)\b[^.]*\b(office|work|workplace)\b/.test(q))return true;
+ return false;
+}
+/* v8.6.12 (M3): daily office-arrival time ownership. Habitual present
+   forms ("what time do you reach office", "when do you arrive every
+   day") ask about the daily pattern (workstyle: office hours + daily
+   on-site attendance), never the contact card or the joining date.
+   Joining forms (modal can/could) stay availability via whenWorkTiming. */
+function dailyWorkTiming(q){
+ if(whenWorkTiming(q))return false;
+ if(/\bwhere\b/.test(q))return false; /* v8.6.13 (N3): where-anchored questions are destinations (kochar), never daily timing */
+ if(/\b(did|was|were|had)\b/.test(q))return false;
+ if(/\b(call|phone|ring|email|contact|speak|talk|leave|depart|quit|exit)\b/.test(q))return false; /* v8.6.13 (N3): communication/leaving verbs are not arrival */
+ if(teamworkContext(q))return false; /* v8.6.13 (N3): team-context timing belongs to teamwork */
+ if(/\bwork(ing)? on\b/.test(q))return false; /* v8.6.13 (N3): work-on timing belongs to projects */
+ /* v8.6.13 (N3): destination-based daily frame — habitual present
+    (what time / when+do you / every-day frequency) + office/work/here
+    destination, any verb (enter/make it to/walk in to route alike).
+    Bare "when do you work" carries no destination and stays out. */
+ var dest=/\b(office|workplace|here)\b/.test(q)||/\b(at|to|for|into|in)\s+(the\s+)?work\b/.test(q)||/\b(start|starting|begin|beginning|reach|arrive|enter|join|report)\s+(the\s+)?work\b/.test(q);
+ if(!dest)return false;
+ if(/\b(every day|daily|every morning|each day|every weekday|weekdays)\b/.test(q)&&/\b(when|how soon|how early|what time)\b/.test(q)&&!/\b(start|starting|begin|beginning|join|joining)\b/.test(q))return true; /* v8.6.14 (O1): when-anchored daily-frequency arrival is the daily pattern */
+ if(/\b(what time|when)\b/.test(q)&&/\b(do you|does he|do i)\b/.test(q))return true;
+ if(/\bwhat time\b/.test(q))return true;
+ return false;
+}
+/* v8.6.8 (I3): office-location ownership. "where is your office" asks
+   for the Kochar office (Udyog Vihar, Gurugram), not the home-base
+   answer. Distance/commute framings stay commute territory. */
+function officeContext(q){
+ if(/\b(distance|how far|commute|travel|reach)\b/.test(q)&&/\b(office|workplace|desk|work location|job location)\b/.test(q)&&!/\bwhere\b/.test(q))return false; /* v8.6.13 (N2): where-anchored travel/reach is a destination question, not distance */
+ if(/\b(distance|how far)\b/.test(q)&&/\b(work|job|office|workplace|desk)\b/.test(q))return false; /* v8.6.11 (L2 control): distance-to-work stays commute */
+ if(whenWorkTiming(q))return false; /* v8.6.11 (L3): when-anchored office/work questions are availability, not kochar */
+ if(dailyWorkTiming(q))return false; /* v8.6.12 (M3): daily arrival-time is workstyle, not the office answer */
+ if(/\b(school|college|university|gym|home|market|hospital|temple|church)\b/.test(q)&&!/\b(for work|to work|office|workplace|work)\b/.test(q))return false; /* v8.6.13 (N2): non-work destinations are not the office */
+ if(/\b(call|phone|ring|email|contact|speak|talk)\b/.test(q))return false; /* v8.6.13 (N3): communication questions are not office-location questions */
+ if(currentWorkLocationFrame(q))return true; /* v8.6.13 (N1): present where+work/employed frame names the Kochar office */
+ if(workDestinationFrame(q))return true; /* v8.6.13 (N2): where+any-verb destination frame names the Kochar office */
+ /* v8.6.12 (M1): place-noun + work-verb pattern — (which|what|where) +
+    place noun-phrase (zone/sector/district/corner/end/pocket/...) +
+    work span names the Kochar office. Live/based/from controls carry
+    no work verb and stay location; tool/team/shift noun-phrases are
+    excluded (skills/teamwork/workstyle territory). */
+ if(/\b(which|what)\b[^.]*\b(place|area|locality|location|zone|sector|district|town|region|neighbourhood|neighborhood|corner|end|pocket|part|side|spot|city|block|colony|suburb|vicinity|quarter|belt|hub|enclave|stretch|address)\b[^.]*\b(work|working|job)\b/.test(q))return true;
+ if(/\b(which|what)\s+\w+\b[^.]*\b(work|working)\s+(in|at|from|on|out of)\b/.test(q)&&!/\b(which|what)\s+(do|are|is|did)\b/.test(q)&&!/\b(tool|tools|technology|technologies|tech|language|languages|framework|frameworks|software|stack|project|projects|demo|demos|team|teams|people|client|clients|customer|customers|shift|shifts|day|days|hour|hours|time)\b/.test(q))return true;
+ if(/\b(place|area|locality|location|zone|sector|district|town|region|neighbourhood|neighborhood|corner|end|pocket|part|side|spot|city|block|colony|suburb|vicinity|quarter|belt|hub|enclave|stretch)\b[^.]*\b(work|working)\b/.test(q)&&/\b(you|your|where|which|what)\b/.test(q))return true;
+ if(/\b(part|side|corner|end|pocket) of\b[^.]*\b(work|working)\b/.test(q))return true;
+ if(/\bwhereabouts\b[^.]*\b(work|working|job|office)\b/.test(q))return true;
+ if(/\bwhere\s+(exactly|precisely|specifically)\b[^.]*\b(work|working|job|office)\b/.test(q))return true;
+ if(/\b(exactly|precisely|specifically)\s+where\b[^.]*\b(work|working|job|office)\b/.test(q))return true;
+ if(/\bwhere\b[^.]*\b(work|working)\b[^.]*\b(exactly|precisely|specifically)\b/.test(q))return true;
+ if(/\bbased\b[^.]*\bfor work\b/.test(q))return true; /* based-for-work is the office base; bare "where are you based" stays location */
+ /* v8.6.12 (M2): go-to-work verb family — where-anchored destination
+    verbs (make your way/end up/journey/set off/walk/drive/head/show
+    up/land up/turn up/travel/go/commute/report) + work/office/frequency
+    span name the Kochar office; clock-in idioms imply the workplace.
+    How-anchored distance forms stay commute (excluded above). */
+ if(/\bwhere\b[^.]*\b(make (your|his) way|end up|journey|set off|walk|drive|head|show up|land up|turn up|travel|go|commute|report)\b[^.]*\b(work|office|morning|daily|every day|each day|weekdays?)\b/.test(q))return true;
+ if(/\bwhere\b[^.]*\b(clock in|punch in|sign in|check in)\b/.test(q))return true;
+ if(/\bwhere\b[^.]*\b(show up|land up|turn up)\b/.test(q))return true;
+ if(/\bwhere\b[^.]*\b(assigned|deployed|deputed)\b/.test(q))return true;
+ if(/\b(assigned|deployed|deputed)\b/.test(q)&&/\b(where|location|posting)\b/.test(q))return true;
+ if(/\bwhere\b[^.]*\bcommute to\b/.test(q))return true;
+ if(/\bcommute to\b[^.]*\bfor work\b/.test(q))return true;
+ if(/\bwork place\b/.test(q)&&/\b(your|his|where|you|location|address)\b/.test(q))return true; /* v8.6.11 (L1): "your work place" is the workplace */
+ if(/\b(deployment|assignment|posting)\b[^.]*\b(location|where)\b/.test(q))return true; /* v8.6.11 (L2): deployment/assignment location nouns */
+ if(/\blocation\b[^.]*\b(deployment|assignment|posting)\b/.test(q))return true;
+ /* v8.6.9 (J1): work-location / which-office / desk forms name the Kochar office */
+ if(/\b(work|workplace) location\b/.test(q))return true;
+ if(/\b(place of work|work address)\b/.test(q))return true; /* v8.6.9 (J1): place-of-work / work-address forms */
+ if(/\b(which|what) office\b/.test(q))return true;
+ if(/\boffice\b[^.]*\b(based|work from|working from)\b/.test(q)&&!/\b(home|prefer|every day|daily)\b/.test(q))return true;
+ if(/\b(desk|workstation|cubicle)\b/.test(q)&&/\b(your|his|where|you|location|address)\b/.test(q))return true;
+ if(/\b(your|his) seat\b/.test(q)||/\bwhere is (your|his|the) seat\b/.test(q))return true; /* v8.6.9 (J1): possessive seat only — a "SOC L1 seat" is a role, not furniture */
+ if(/\b(base office|office base)\b/.test(q))return true;
+ if(/\b(come|coming|daily|every day|work from home|working from home|from office|from the office|prefer|remote|hybrid|onsite|on-site)\b/.test(q))return false; /* workmode territory: "coming into the office every day" */
+ /* v8.6.10 (K1): "location … work at/from" paraphrases + bare job location */
+ if(/\bjob location\b/.test(q))return true;
+ if(/\blocation\b[^.]*\b(work|working|job)\b/.test(q))return true;
+ if(/\b(work|working|job)\b[^.]*\blocation\b/.test(q))return true;
+ /* v8.6.10 (K2): sit/chair desk forms */
+ if(/\bwhere do you sit\b/.test(q))return true;
+ if(/\bsit(s|ting)?\b[^.]*\b(work|office|desk)\b/.test(q))return true;
+ if(/\bchair\b/.test(q)&&/\b(your|yours|his|where|work|office|desk)\b/.test(q))return true;
+ /* v8.6.10 (K3): bare office-out-of + building-you-work-in forms (building as a noun: gerund "building websites" must not fire) */
+ if(/\boffice\b[^.]*\bwork out of\b/.test(q))return true;
+ if(/\bwork out of\b/.test(q)&&/\b(office|building)\b/.test(q))return true;
+ if(/\bbuilding\b[^.]*\bwork (in|at|from)\b/.test(q))return true;
+ if(/\bbuilding\b[^.]*\bwhere\b/.test(q))return true; /* "building where you work" */
+ if(/\b(which|what|your|the|office) building\b/.test(q)&&/\b(work|where|located|in|at)\b/.test(q))return true;
+ /* v8.6.10 (K4): go/report/posted work-location forms (where-anchored: "when can you go to work" stays availability) */
+ if(/\bwhere\b[^.]*\bgo (to|for) work\b/.test(q))return true;
+ if(/\bwhere do you report\b/.test(q))return true;
+ if(/\breport\b[^.]*\bwork\b/.test(q)&&/\b(where|report for|report to|report at)\b/.test(q))return true;
+ if(/\bwhere are you (posted|stationed)\b/.test(q))return true;
+ if(/\bposting location\b/.test(q))return true;
+ if(/\b(posted|stationed)\b/.test(q)&&/\b(where|location)\b/.test(q))return true;
+ if(/\b(where is|where's|where are|location of|address of|located|situated)\b[^.]*\b(office|workplace)\b/.test(q))return true;
+ if(/\b(office|workplace)\b[^.]*\b(location|address|where|located|situated|city|area)\b/.test(q))return true;
+ if(/\b(your|his|kochar)\s+(office|workplace)\b/.test(q))return true; /* v8.6.13 (N3): bare "the office" mentions are not office-location questions */
+ return false;
+}
+/* v8.6.22 (W1): send/share/give-me + document-object forms. A document
+   whose name contains a topic noun ("experience letter", "degree
+   certificate", "project report") must not be captured by that topic
+   intent or by the how-soon availability capture: the topic answer
+   never addresses sending the document, so the ask is an AI-eligible
+   fallback. Exceptions where the topic answer itself delivers the
+   substance: bare/skill certificates (the list), references policy
+   (recommendation letters), background-verification documents
+   (workAuth), resume/cv, portfolio link. */
+/* v8.6.23 (X1 structural): send-frame allowlist inversion. In the
+   send/share/give/provide/forward/pass/shoot/show/drop/attach/mail/
+   email/upload + (me|us|your|his|with me|to me|for me) frame, only
+   allowlisted objects keep their routing: contact objects -> contact,
+   comm nouns -> response, sensitive-personal -> private, office
+   address -> kochar, and substance-delivering topics (cv, certificates
+   list, references, workAuth documents, portfolio/linkedin/github,
+   salary, projects/skills/experience/education bare topics, pitch,
+   tour, demo topics). EVERY other object (documents/proof/details
+   with topic nouns, letters, samples, paperwork, contracts,
+   transcripts, files, links...) scores 0 -> AI-eligible fallback.
+   Timing-anchored topic-details and timing-anchored bare documents
+   also fall back; bare education/experience/job details keep their
+   topic answer, bare documents keep workAuth. */
+function sendFrameFallback(q){
+ if(isCJK(q))return false;
+ if(!/\b(send|share|give|provide|forward|pass|shoot|show|drop|attach|mail|email|upload|tell)\b/.test(q))return false; /* v8.6.24 (Y1): tell-me frames carry document objects too */
+ if(!/\b(send|share|give|provide|forward|pass|shoot|show|drop|attach|mail|email|upload)\b/.test(q)&&!/\b(documents?|docs|proof|records?|paperwork|documentation|certificates?|letter|transcripts?|marksheet|details)\b/.test(q))return false; /* v8.6.24 (Y1): a tell-only frame is a send frame only with a document/details object — tell-me-about topics keep their answers */
+ if(!/\b(me|us|your|his|with me|to me|for me)\b/.test(q)&&!/\b(documents?|docs|proof|records?|paperwork|documentation|certificates?|letter|transcripts?|marksheet)\b/.test(q))return false; /* v8.6.24 (Y1): a document object needs no me/us ("share proof of education") */
+ var timing=/\b(how soon|how quickly|how fast|how rapidly|how swiftly)\b/.test(q)||/\bwhen (can|could|will|would) (you|he|we)\b/.test(q);
+ var docNouns=/\b(letter|certificate|certificates|cert|report|documents?|proof|transcripts?|marksheet|marksheets|degree|diploma|copy|files?|documentation|paperwork|samples?|records?|contract|nda|agreement)\b/.test(q);
+ if(contactObjectAsk(q))return false; /* contact card delivers */
+ if(sensitivePersonalAsk(q))return false; /* private deflection delivers */
+ if(/\boffice address\b/.test(q))return false; /* kochar delivers */
+ /* v8.6.24 (Y2): "details of your X" under a timing anchor is a
+    document/details ask, never reply timing; bare forms keep their
+    topic answer (education/experience deliver substance). */
+ if(timing&&/\bdetails of (your|his)\b/.test(q)&&!/\b(salary|ctc|compensation)\b/.test(q))return true;
+ /* v8.6.24 (Y1, object-based): ANY documents/docs/proof/records/
+    paperwork/documentation object in the send frame falls back,
+    whatever its topic qualifier — the topic answer never addresses
+    sending the document. Substance exceptions only: proof of work
+    (projects deliver), internship/training/course/project/demo/
+    academic documents and bare documents (workAuth delivers). */
+ if(/\b(documents?|docs|proof|records?|paperwork|documentation)\b/.test(q)){
+  if(/\bproof of work\b/.test(q))return false;
+  if(/\b(background verification|bgv|document verification)\b/.test(q))return false; /* v8.6.25 (Z1): verification-framed documents keep the workAuth substance */
+  if(/\b(education|educational|schooling|matriculation|postgraduate|undergraduate|graduate|graduation|degree|diploma|university|college|btech|school|qualification|qualifications|academic|student|studies|study|marks|marksheet|class|board|semester|intermediate|master|masters|bachelor|bachelors|secondary|primary|phd|doctorate|mtech|mba|mca|bca|bsc|msc|bcom|mcom|bba|pg|ug|10th|12th|tenth|twelfth|plus two)\b/.test(q))return true; /* v8.6.25 (Z1) + v8.6.26 (AA1): education-family + education-level qualifier documents are AI-eligible fallbacks, never workAuth/education */
+  if(/\b(documents?|docs)\b/.test(q)&&/\b(internship|training|course|project|projects|demo|demos)\b/.test(q))return false; /* v8.6.25 (Z1): workAuth exception restricted to internship/training/course/project/demo documents */
+  if(/\b(documents?|docs)\b/.test(q)&&!timing&&!/\b(experience|job|work|employment|service|company)\b/.test(q))return false; /* bare documents -> workAuth */
+  return true;
+ }
+ if(/\b(resume|cv|curriculum vitae)\b/.test(q))return false;
+ if(/\b(recommendation|reference) letter\b/.test(q))return false; /* references policy delivers */
+ if(/\breferences?\b/.test(q))return false;
+ if(/\bbackground verification\b/.test(q))return false; /* workAuth delivers */
+ if(/\b(salary|ctc|compensation|expected pay)\b/.test(q)&&!/\b(certificate|certificates|letter|slip|payslip|documents?|proof)\b/.test(q))return false; /* figure-free salary delivers; salary certificates fall back */
+ if(/\b(portfolio|linkedin|github|instagram)\b/.test(q)&&!/\b(samples?|files?|documents?|proof|details)\b/.test(q))return false;
+ if(/\b(elevator pitch|introduction|intro)\b/.test(q))return false;
+ if(/\bpitch\b/.test(q)&&!/\b(deck|slides|presentation)\b/.test(q))return false;
+ if(/\b(tour|around)\b/.test(q)&&/\b(show|give)\b/.test(q))return false;
+ if(/\b(shipped|delivered|launched|built)\b/.test(q))return false;
+ if(/\bproof of work\b/.test(q))return false; /* projects/achievements deliver the proof */
+ if(/\b(example|examples|instance|overview|reason|reasons|idea|ideas|brief|gist|rundown|walkthrough)\b/.test(q)&&!/\b(samples?|files?|documents?|proof|letter|certificate|certificates|contract|nda|paperwork)\b/.test(q))return false; /* example/overview asks are topic asks, not document objects */
+ if(/\b(projects?|demos?|skills?|skill set)\b/.test(q)&&!/\b(details|samples?|report|files?|documentation|links?|documents?|proof)\b/.test(q))return false;
+ if(/\b(crm|phishing|copilot|echo|atlas|soc|seo|toolkit|trainer|planner|workflow|roi|asn|finserv|game)\b/.test(q)&&!/\b(details|samples?|report|files?|documentation|links?|documents?|proof)\b/.test(q))return false;
+ if(/\b(certificates?|certifications?|certs?)\b/.test(q)&&!/\b(experience|relieving|appointment|joining|offer|degree|education|educational|schooling|matriculation|postgraduate|undergraduate|graduation|academic|school|college|university|birth|google|internship|training|completion|participation|achievement|merit|character|conduct|transfer|migration|provisional|bonafide|income|salary|employment|service|work|qualification|copy|scan|scanned|intermediate|master|masters|bachelor|bachelors|secondary|primary|phd|doctorate|mtech|mba|mca|bca|bsc|msc|bcom|mcom|bba|pg|ug|10th|12th|tenth|twelfth|diploma|student|studies|study|marks|marksheet|class|board|semester|btech|graduate|qualifications)\b/.test(q))return false; /* certificates list delivers; topic-qualified certificates fall back */
+ if(/\b(experience|education)\b/.test(q)&&!docNouns&&!(timing&&/\bdetails\b/.test(q)))return false;
+ if(/\bqualifications\b/.test(q)&&!docNouns&&!/\bdetails\b/.test(q))return false;
+ if(/\b(background|yourself)\b/.test(q)&&!docNouns&&!/\bdetails\b/.test(q))return false;
+ if(/\b(your|his) work\b/.test(q)&&!/\b(details|samples?|report|files?|documentation|documents?|proof)\b/.test(q))return false;
+ if(/\bjob details\b/.test(q)&&!timing)return false; /* kochar delivers */
+ /* v8.6.24 (Y1): the documents rule is subsumed by the object-based
+    document-object block above */
+ if(/\b(note|line|message|mail|email|text|update|summary|heads up|calendar invite|invite|thoughts|reply|response|dm|voice note|call)\b/.test(q)&&!docNouns)return false; /* comm nouns -> response timing; document objects fall back */
+ if(/\breport\b/.test(q)&&!/\b(project|projects|work|experience|performance|internship|training)\s+report\b/.test(q))return false; /* detailed/final report -> response; topic reports fall back */
+ if(/\bdetails\b/.test(q)&&!/\b(bank|personal|account|payment|salary|pan|id|identity|contact|education|educational|schooling|matriculation|postgraduate|undergraduate|qualification|project|projects|work|demo|demos|experience|job|degree|diploma|college|university|school|course|academic|training|internship|employment|service|company|client|customer|team|manager|intermediate|master|masters|bachelor|bachelors|secondary|primary|phd|doctorate|mtech|mba|mca|bca|bsc|msc|bcom|mcom|bba|pg|ug|10th|12th|tenth|twelfth|graduate|graduation|semester|board|class|student|studies|study|marks|marksheet)\s+details\b/.test(q))return false; /* unqualified "the details" -> response; topic-qualified details fall back */
+ if(/\b(send|share|give|provide|forward|pass|shoot|show|drop|attach|mail|email|upload)\s+(me|us)\s*$/.test(q))return false;
+ if(/\b(email|mail|message|text|whatsapp|dm|call|ping|phone|ring|contact)\s+(me|us)\b/.test(q)&&!/\b(your|his)\s+[\w-]+\s+(details|documents?|letter|certificate|report|samples?|files?|link|proof)\b/.test(q))return false;
+ return true;
+}
+/* v8.6.22 (W2): contact-object asks (email address, phone/mobile/
+   contact number) under send/give/tell-me frames ask for the contact
+   card, never reply timing or the joining date. Comm-action forms
+   ("send me an email", "email me") carry no contact object and stay
+   response timing. */
+function contactObjectAsk(q){
+ if(isCJK(q))return false;
+ if(/\bkeep\s+(your\s+|the\s+|his\s+)?(phone|mobile)\b/.test(q))return false; /* W3: keep-phone forms are reachability/keep-number, never a contact-object ask */
+ if(/\bkeep\s+(your\s+|the\s+|his\s+)?(same\s+)?number\b/.test(q))return false; /* W3: keep-your-number likewise */
+ if(/\b(open|read|check|look at|go through|see|view|browse|scan)\b[^.]*\b(email|mail|inbox|message|application|dm)\b/.test(q)&&!/\b(reply|respond|answer|send|write|forward)\b/.test(q))return false; /* V6: open/read-email frames ask about the recruiter's message, not the contact card */
+ var obj=/\b(email address|e mail address|mail address|phone number|mobile number|contact number|whatsapp number|telephone number|cell number|contact details|your email|his email|your phone|his phone|your mobile|his mobile|your whatsapp|his whatsapp|your number|his number)\b/.test(q)||/\b(email|phone|mobile|whatsapp|contact) (address|number|id)\b/.test(q);
+ if(!obj)return false;
+ return /\b(send|give|tell|share|provide|drop|pass|forward|shoot|show|what|whats|your|his|me|us|please|need|have|get)\b/.test(q);
+}
+/* v8.6.22 (W3): keep-(phone|mobile)+number asks to retain the same
+   number — neither the reachable stative (response) nor a joining
+   date; it falls back to the AI layer. */
+function keepNumberContext(q){
+ return /\bkeep\s+(your\s+|the\s+|his\s+)?(same\s+)?(phone|mobile)\s+number\b/.test(q);
+}
+/* v8.6.22 (W6): sensitive personal asks (date of birth, home address,
+   age) get the private deflection under any frame, matching the bare
+   forms; "email address" and office-address forms are not personal. */
+function sensitivePersonalAsk(q){
+ if(isCJK(q))return false;
+ if(/\bbirthday\s+party\b/.test(q)&&!/\b(date of birth|dob|birth date)\b/.test(q))return false; /* v8.6.24 (Y5): a birthday party is an event object, never a date-of-birth ask */
+ if(/\b(date of birth|dob|birth date|birthday|home address|residential address|permanent address|current address|personal address)\b/.test(q))return true;
+ if(/\b(your|his)\s+(address|age)\b/.test(q))return true;
+ if(/\bhow old (are you|is he|is suryansh)\b/.test(q))return true;
+ return false;
+}
+/* v8.6.25 (Z4): why-change/leave/switch/move-job forms own the
+   whyChange answer at trust level; the Route Log never answers why. */
+function whyChangeContext(q){
+ if(isCJK(q))return /(転職を考えた理由|なぜ会社を変えたい|転職したい理由)/.test(q);
+ if(/\bwhy\b[^.]*\b(change|changing|switch|switching|move|moving|leave|leaving|quit|quitting|resign|resigning)\b/.test(q))return true;
+ if(/\b(reason|reasons)\b[^.]*\b(change|changing|leaving|leave|switch|move|resign)\b/.test(q))return true;
+ if(/\b(want|wants|looking|look|planning|plan|thinking|considering)\b[^.]*\b(change|switch|move|leave)\b[^.]*\b(job|jobs|company|kochar|role)\b/.test(q))return true;
+ if(/\b(change|switch|move)\s+(jobs|job|company)\b/.test(q)&&/\bwhy\b/.test(q))return true;
+ if(/\bwhat made you\b[^.]*\b(change|look|leave|switch|move|apply|search)\b/.test(q))return true; /* v8.6.25 (Z4) */
+ if(/\b(looking|look|searching|hunting) for a change\b/.test(q))return true; /* v8.6.26 (AA2 neighbour): looking-for-a-change is the why-change answer */
+ if(/\bwhy\b/.test(q)&&/\b(job hunting|job hunt|job search|hunting|searching for (a )?(job|role|work)|looking for a change)\b/.test(q))return true; /* v8.6.25 (Z4) */
+ return false;
+}
+/* v8.6.25 (Z4): what-do-you-do / role / responsibilities at Kochar (or
+   in the current job) is the Kochar answer at trust level. */
+function kocharRoleContext(q){
+ if(isCJK(q))return /(kocharでの業務|kocharの仕事|現在の職務)/.test(q);
+ if(/\b(before|prior|previous|previously|earlier|past|former|formerly)\b/.test(q))return false; /* v8.6.25 (Z4): before-Kochar history stays experience */
+ if(/\bkochar\b/.test(q)&&/\b(do|does|did|role|work|working|job|responsibilit\w*|duties|duty|handle|handling|day to day|daily|involve|involves)\b/.test(q))return true;
+ if(/\bwhat do you do\b[^.]*\b(at work|in your (current )?job|in your (current )?role|day to day|daily)\b/.test(q))return true;
+ if(/\b(your|his)\s+(daily work|responsibilities|duties|day to day work|current role|current job duties)\b/.test(q))return true;
+ if(/\bwhat does your (job|role) involve\b/.test(q))return true;
+ return false;
+}
+/* v8.6.25 (Z4): earn/make/income forms asking current pay are the
+   figure-free currentSalary deflection. Degree-earn ("earn your
+   BTech") and expected-pay forms are excluded. */
+function earnContext(q){
+ if(isCJK(q))return /(収入は|月収は|稼いで)/.test(q);
+ if(/\b(expect\w*|want|wants|looking for|hope|hoping|wish)\b/.test(q))return false;
+ if(numericSalaryFigure(q)||numericFreelanceFigure(q))return false; /* v8.6.25 (Z4): numeric offers stay the salary deflection */
+ if(/\b(degree|btech|bachelor|diploma|university|college|graduat\w*)\b/.test(q))return false;
+ if(/\b(asn|finserv|client|clients|freelance|website|web site)\b/.test(q))return false; /* v8.6.25 (Z4): client/freelance money stays freelanceRate, never current pay */
+ if(/\bearnings\b/.test(q))return true;
+ if(/\bhow much\b[^.]*\b(earn|earns|earning|make|makes|making|income|get paid|paid)\b/.test(q))return true;
+ if(/\bdo you earn\b/.test(q)||/\bwhat do you earn\b/.test(q)||/\bare you earning\b/.test(q))return true;
+ if(/\b(earn|earns|earning)\b[^.]*\b(per month|monthly|a month|salary|pay|money|income|ctc|package)\b/.test(q))return true;
+ if(/\b(monthly|per month|a month)\b[^.]*\b(income|pay|earnings|salary)\b/.test(q)||/\b(income|pay|earnings|salary)\b[^.]*\b(monthly|per month|a month)\b/.test(q))return true;
+ if(/\b(take home|in hand)\b/.test(q)&&/\b(pay|salary|income|earn|make|get)\b/.test(q))return true;
+ if(/\bhow much (is|was) your (salary|pay|ctc|package)\b/.test(q))return true;
+ if(/\bhow much salary do you get\b/.test(q)||/\bsalary do you get\b/.test(q))return true;
+ if(/\bhow much (pay|salary|ctc|package|money)\b/.test(q))return true; /* v8.6.25 (Z4): how-much-pay forms ask current pay */
+ return false;
+}
+/* v8.6.25 (Z5): a CV/resume object outranks the email/send frame —
+   the contact card never delivers the CV. */
+function cvObjectContext(q){
+ if(/\b(cv|resume|curriculum vitae)\b/.test(q))return true;
+ if(isCJK(q)&&/(履歴書)/.test(q))return true;
+ return false;
+}
+/* v8.6.25 (Z5): imperative code-writing asks are beyond-reach, never
+   the GitHub pitch. Named boundary tools keep their honest boundary;
+   skill questions ("can you write code in python") keep skills. */
+function codeWritingAsk(q){
+ if(isCJK(q))return /(コードを書|プログラムを書|スクリプトを書)/.test(q);
+ if(/\b(react|vue|angular|node|next|figma|elementor|woocommerce|siem|wazuh|splunk|aws|azure|docker|kubernetes)\b/.test(q))return false;
+ if(/\b(can|could|do|does|know|experience|skills?|proficient|familiar)\b/.test(q)&&/\b(python|java|javascript|html|css|code|coding|programming)\b/.test(q)&&!/\b(write|code|program|programme|script|generate|implement|solve)\b[^.]*\b(for|to|a|an|the|me)\b/.test(q))return false;
+ if(/^\s*(code|program|programme|script)\s+(a|an|the|me|for|in)\b/.test(q))return true;
+ if(/\b(write|writing|generate|create|implement|code|program|programme|script)\b[^.]*\b(code|program|programme|script|algorithm|function|snippet|sorting|binary search|fibonacci|linked list|recursion|loop)\b/.test(q))return true;
+ if(/\b(solve|debug)\b[^.]*\b(coding problem|algorithm|code|bug)\b/.test(q))return true;
+ if(/\bfix\b[^.]*\b(bug|bugs|code|error|errors|crash)\b/.test(q))return true; /* v8.6.25 (Z5): fix-my-code asks are beyond-reach */
+ return false;
+}
+/* v8.6.25 (Z5): translate/say-in-language frames are beyond-reach,
+   never the greeting. Language switching ("switch to japanese")
+   carries no translate frame and keeps its intent. */
+function translateFrame(q){
+ if(isCJK(q))return /翻訳/.test(q);
+ if(/\b(translate|translation|translated|translating)\b/.test(q))return true;
+ if(/\bhow do you say\b/.test(q))return true;
+ if(/\bsay\b[^.]*\bin\s+(french|spanish|german|hindi|japanese|english|italian|portuguese|chinese|korean|arabic|russian|urdu|punjabi|bengali|tamil|telugu|marathi|gujarati|kannada|malayalam)\b/.test(q))return true;
+ if(/\bwhat does\b[^.]*\bmean in\b/.test(q))return true;
+ if(/\bword for\b[^.]*\bin\s+(french|spanish|german|hindi|japanese|english|italian|portuguese|chinese|korean|arabic|russian)\b/.test(q))return true;
+ return false;
+}
+/* v8.6.26 (AA2): job-hunting forms are the roles answer at trust
+   level. Why/change forms stay whyChange; scenario forms are not
+   boosted (the situational guard still owns scenarios). */
+function jobHuntingContext(q){
+ if(isCJK(q))return /(仕事を探していますか|仕事を探して|転職活動中|求職中)/.test(q);
+ if(/\bwhy\b/.test(q))return false;
+ if(/\b(change|switch|leave|leaving|quit|resign)\b/.test(q))return false;
+ if(/\b(are you|you are|you re|do you)\b[^.]*\b(looking|searching|hunting|seeking)\b[^.]*\b(job|jobs|role|roles|work|position|opportunit\w*)\b/.test(q))return true;
+ if(/\b(are you|you are|you re)\b[^.]*\b(job hunting|job hunt|job searching|job search|in the job market|on the job market|actively looking|currently looking|open to work|open to new roles|open to new opportunities|open to new jobs|open for work|available for work)\b/.test(q))return true;
+ if(/\bjob hunting\b/.test(q)&&/\b(you|your)\b/.test(q))return true;
+ if(/\b(actively|currently)\s+(looking|searching|hunting)\b/.test(q)&&/\b(job|jobs|role|roles|work|opportunit\w*)\b/.test(q))return true;
+ if(/\b(do you|are you)\b[^.]*\bwant\b[^.]*\b(new )?(job|jobs|role|roles|work|position)\b/.test(q))return true; /* v8.6.26 (AA2): want-a-new-job forms */
+ return false;
+}
+/* v8.6.26 (AA2): good-fit / suitable / why-hire variants are the why
+   answer at trust level. Named-role fit stays roleFit.*; health-fit
+   forms carry no role noun and are not boosted. */
+function goodFitContext(q){
+ if(isCJK(q))return /(適任|この職に合|この仕事に合|なぜあなたが適)/.test(q);
+ if(/\bfit\b/.test(q)&&/\b(soc|frontend|front end|wordpress|support|sales|marketing|security analyst|web developer|ui developer|bda)\b/.test(q))return false;
+ if(/\b(good|right|strong|perfect|best|ideal|suitable)\s+(fit|candidate|person|match)\b/.test(q))return true;
+ if(/\bwhat makes you\b[^.]*\b(fit|suitable|qualified|right|strong|best|ideal|different|stand out)\b/.test(q))return true;
+ if(/\bwhy\b[^.]*\b(fit|suitable|right person|right candidate|qualified)\b/.test(q))return true;
+ if(/\b(are you|you are)\b[^.]*\b(fit|suitable|qualified|right)\b[^.]*\b(role|job|position|this|our|us|team|company)\b/.test(q))return true;
+ if(/\bwhy should (we|i|you|anyone) (hire|choose|pick|select|take) (you|him|suryansh)\b/.test(q))return true;
+ if(/\bwhy (hire|choose|pick|select) (you|him|suryansh)\b/.test(q))return true;
+ if(/\b(fit|suitable|qualified) for (this|the|our) (role|job|position|team|company)\b/.test(q))return true;
+ return false;
+}
+/* v8.6.26 (AA2): city-from / based / hometown forms are the location
+   answer at trust level. Work/office location forms stay kochar. */
+function cityFromContext(q){
+ if(isCJK(q))return /(出身は|出身地|どこの出身|どこから来|住んでいる都市|住んでいる街)/.test(q);
+ if(/\b(kochar|office|workplace|company|desk|for work)\b/.test(q))return false;
+ if(/\b(from home|work from home|remotely|remote|hybrid|wfh)\b/.test(q))return false; /* v8.6.26 (AA2): work-from-home forms stay workmode */
+ if(/\b(work|working|job|employed)\b/.test(q)&&!/\b(from|based|live|living|hometown|come from)\b/.test(q))return false; /* v8.6.26 (AA2): work-city forms stay kochar */
+ if(/\b(which|what) (city|town|place)\b[^.]*\b(from|based|live|living|come)\b/.test(q))return true;
+ if(/\bwhere (are you|is he|is suryansh|do you|does he)\b[^.]*\b(from|based|live|lives|living|come from|hometown)\b/.test(q))return true;
+ if(/\bwhere are you from\b/.test(q)||/\bwhere do you come from\b/.test(q))return true;
+ if(/\b(your|his) (hometown|home town|native place|home city|city)\b/.test(q))return true;
+ if(/\b(hometown|home town|native place)\b/.test(q))return true;
+ if(/\bcity (are you|do you|is he)\b/.test(q))return true;
+ return false;
+}
+/* v8.6.26 (AA2): kind/type-of-roles and which-roles-interest forms
+   are the roles answer at trust level. */
+function roleTypeContext(q){
+ if(isCJK(q))return /(どんな職種|どんな仕事を探|希望する職種|興味のある職種|どんな職を探)/.test(q);
+ if(/\bwhy\b/.test(q))return false;
+ if(/\b(what|which)\b[^.]*\b(roles?|jobs?|positions?|work|opportunit\w*)\b[^.]*\b(looking|interested|want|seeking|after|applying|searching|hunting|open)\b/.test(q))return true;
+ if(/\b(kind|type|sort) of (roles?|jobs?|positions?)\b/.test(q))return true;
+ if(/\b(roles?|jobs?|positions?) (interest|interests) you\b/.test(q))return true;
+ if(/\b(roles?|jobs?|positions?) (that|which) (interest|interests) you\b/.test(q))return true; /* v8.6.26 (AA2) */
+ if(/\binterested in\b[^.]*\b(roles?|jobs?|positions?|work)\b/.test(q)&&/\b(what|which)\b/.test(q))return true;
+ return false;
+}
+/* v8.6.26 (AA2 opportunistic): brief/short-introduction asks are the
+   pitch60 answer at trust level. */
+function introContext(q){
+ if(isCJK(q))return /(自己紹介をお願い|短く自己紹介|簡単に自己紹介|自己紹介して)/.test(q);
+ if(/\b(give|provide|share|do|start with|begin with)\b[^.]*\b(brief|short|quick|small)?\s*(introduction|intro)\b/.test(q))return true;
+ if(/\b(brief|short|quick) (introduction|intro)\b/.test(q))return true;
+ if(/\bintroduce (yourself|himself|suryansh)\b/.test(q))return true;
+ if(/\bbriefly introduce\b/.test(q))return true;
+ return false;
+}
+function guardScore(e,q,s){
+ var id=e.id;
+ if(countFigurePresent(q))return 0; /* v8.6.9 (J2): a count-figure question belongs to no rule intent (AI-eligible miss / guard fallback) */
+ if(sendFrameFallback(q)||keepNumberContext(q))return 0; /* v8.6.23 (X1): send-frame non-allowlisted objects are AI-eligible fallbacks, never a topic or joining answer */ /* v8.6.22 (W1/W3): document-object and keep-number asks are AI-eligible fallbacks, never a topic or joining answer */
+ if(socialEventFallback(q))return 0; /* v8.6.24 (Y5): social-event objects in join/stative/attend frames are AI-eligible fallbacks, never availability/interview/private */
+ if(codeWritingAsk(q))return 0; /* v8.6.25 (Z5): imperative code-writing asks are beyond-reach, never github */
+ if(translateFrame(q))return 0; /* v8.6.25 (Z5): translate frames are beyond-reach, never greeting */
+ if(isCJK(q)&&/(証明書|証書)/.test(q)&&/送/.test(q))return 0; /* v8.6.24 (Y1): JA certificate-send asks （学歴の証明書を送って) are AI-eligible fallbacks, never the education topic */
+ if(isCJK(q)&&/(大学院|専門学校|大学|卒業|高校|学校|学歴|教育|学位|成績)/.test(q)&&/(書類|証明書|証書)/.test(q)&&!/(身元確認|本人確認|背景確認|経歴確認)/.test(q))return 0; /* v8.6.27 (AB1): JA education-qualifier documents (with or without a send frame) never take a topic answer; sensitiveDocRequest deflects them rule-only; bare 書類 keeps workAuth */
+ if(id==='contact'&&contactObjectAsk(q))return Math.max(s,2.95); /* v8.6.22 (W2): contact-object asks are the contact card at trust level */
+ if(id==='private'&&sensitivePersonalAsk(q))return Math.max(s,2.95);
+ if(id==='workAuth'&&workAuthContext(q))return Math.max(s,2.90); /* v8.6.23 (X2): authorised/legally/eligible-to-work forms are workAuth at trust level */ /* v8.6.22 (W6): sensitive personal asks are the private deflection at trust level */
+ if(id==='workAuth'&&isCJK(q)&&/(身元確認|本人確認|背景確認|経歴確認)/.test(q)&&/(書類|証明書|証書)/.test(q))return Math.max(s,2.90); /* v8.6.27 (AB1): verification-framed JA documents keep workAuth at trust level */
+ if(id==='references'&&/\b(recommendation|reference) letter\b/.test(q))return Math.max(s,2.85); /* v8.6.22 (W1): the references policy answers recommendation-letter asks */
+ /* v8.6.5 (F2): numeric-figure amounts route at trust level even when
+    no salary phrase scored ("is 45000 ok" has no salary token). */
+ if(id==='salary'&&numericSalaryFigure(q))return Math.max(s,2.45);
+ if(id==='freelanceRate'&&numericFreelanceFigure(q))return Math.max(s,2.45);
+ if(id==='whyChange'&&whyChangeContext(q))return Math.max(s,2.90); /* v8.6.25 (Z4) */
+ if(id==='experience'&&whyChangeContext(q))return 0; /* v8.6.25 (Z4): the Route Log never answers why */
+ if(id==='kochar'&&kocharRoleContext(q))return Math.max(s,2.90); /* v8.6.25 (Z4) */
+ if(id==='currentSalary'&&earnContext(q))return Math.max(s,2.90); /* v8.6.25 (Z4): earn forms are the figure-free current-package deflection */
+ if(id==='cv'&&cvObjectContext(q))return Math.max(s,2.95); /* v8.6.25 (Z5): the CV object outranks the email/send frame */
+ if(id==='contact'&&cvObjectContext(q))return 0; /* v8.6.25 (Z5): the contact card never delivers the CV */
+ if(id==='roles'&&(jobHuntingContext(q)||roleTypeContext(q)))return Math.max(s,2.90); /* v8.6.26 (AA2): job-hunting + role-type forms are the roles answer at trust level */
+ if(id==='why'&&goodFitContext(q))return Math.max(s,2.90); /* v8.6.26 (AA2): good-fit/suitable/why-hire variants are the why answer at trust level */
+ if(id==='location'&&cityFromContext(q))return Math.max(s,2.90); /* v8.6.26 (AA2): city-from/based/hometown forms are the location answer at trust level */
+ if(id==='pitch60'&&introContext(q))return Math.max(s,2.90); /* v8.6.26 (AA2): brief-introduction asks are the pitch at trust level */
+ if(id==='teamwork'&&teamworkContext(q)&&!workWithTeamTiming(q)&&!workObjectTiming(q))return Math.max(s,2.85); /* v8.6.6 (G1-G3): teamwork owns internal-people contexts at trust level; v8.6.20 (U1-c): timing + work-action verb is situational */
+ if(id==='experience'&&workHistoryContext(q)&&!teamworkContext(q)&&!shippedContext(q))return Math.max(s,2.85); /* v8.6.7 (H1): previous-employer questions are experience at trust level */
+ if(id==='projects'&&shippedContext(q))return Math.max(s,2.85); /* v8.6.8 (I1): shipped-work questions are projects at trust level */
+ if(id==='kochar'&&officeContext(q))return Math.max(s,2.85); /* v8.6.8 (I3): office-location questions name the Kochar office at trust level */
+ if(id==='availability'&&workWithTeamTiming(q))return Math.max(s,2.85); /* v8.6.19 (T1-d): work-with-team timing is the joining date at trust level */
+ if(id==='availability'&&whenWorkTiming(q)&&!workObjectTiming(q)&&!numericSalaryFigure(q)&&!commTimingContext(q)&&!interviewTimingContext(q))return Math.max(s,2.85); /* v8.6.11 (L3): when-anchored office/work timing is availability at trust level; v8.6.20 (U1): positive joining evidence required */
+ if(id==='interview'&&interviewTimingContext(q))return Math.max(s,2.90);
+ if(id==='availability'&&(joiningEvidenceContext(q)||availabilityStativeContext(q)))return Math.max(s,2.85); /* v8.6.23 (X3): bare joining-evidence/statives are the joining answer at trust level */ /* v8.6.14 (O2 neighbour): interview/call scheduling timing at trust level */
+ if(id==='response'&&commTimingContext(q)==='response')return Math.max(s,2.85); /* v8.6.14 (O2): how-soon communication timing is the response-time answer at trust level */
+ if(id==='response'&&/\bkeep\s+(your\s+|the\s+)?(phone|mobile)\s+(?!number\b)[\w-]+\b/.test(q))return Math.max(s,2.85); /* v8.6.21 (V3): keep-phone/mobile + any state word is reachability (response) with or without a timing anchor */
+ if(id==='contact'&&commTimingContext(q)==='contact')return Math.max(s,2.85); /* v8.6.14 (O2): phoning the office is the contact answer at trust level */
+ if(id==='workmode'&&/\b(come|coming)\b/.test(q)&&/\b(every day|daily|every morning|each day)\b/.test(q)&&/\b(can|could|will|would)\b/.test(q)&&!/\b(what time|do you|does he)\b/.test(q)&&!whenWorkTiming(q))return Math.max(s,2.90); /* v8.6.14 (O1): modal come+daily is attendance capability (workmode), habitual time forms stay workstyle; v8.6.21 (V5): timing-anchor arrival is availability */
+ if(id==='workmode'&&/\b(come|coming)\b/.test(q)&&/\b(office|workplace)\b/.test(q)&&/\b(can|could|will|would)\b/.test(q)&&!/\b(start|starting|begin|beginning|join|joining)\b/.test(q)&&!/\b(what time|do you|does he)\b/.test(q)&&!whenWorkTiming(q))return Math.max(s,2.85); /* v8.6.14 (O1): modal come+office is attendance-mode (workmode), habitual time forms stay workstyle; v8.6.21 (V5): how-soon/when come-to-office is arrival timing (availability), daily forms stay workmode */
+ if(id==='workstyle'&&dailyWorkTiming(q))return Math.max(s,2.85); /* v8.6.12 (M3): daily arrival-time is workstyle at trust level */
+ if(id==='workstyle'&&recurringDayContext(q))return Math.max(s,/\b(office|workplace)\b/.test(q)?2.80:2.90); /* v8.6.15 (P2): recurring-weekday schedule is workstyle at trust level; office-destination forms stay workmode */
+ if(id==='workstyle'&&/\b(which|what)\b[^.]*\b(days|shift|shifts)\b[^.]*\bwork\b/.test(q))return Math.max(s,2.85); /* v8.6.12 (M1 neighbour): which-days/shift schedule questions are workstyle */
+ if(id==='projects'&&/\b(what|where) (do|are) you (work|working) on\b/.test(q))return Math.max(s,2.85); /* v8.6.13 (N1): where-work-on asks for the work itself */ /* v8.6.12 (M1 neighbour): "what do you work on" asks for the work itself */
+ if(s<=0)return s;
+ var self=SELF_CTX.test(q), site=SITE_CTX.test(q), job=JOB_CTX.test(q), code=CODE_CTX.test(q), cjk=isCJK(q);
+ if(id==='salary'||id==='currentSalary'||id==='salaryRange'){
+  if(id==='salary'&&earnContext(q))return 0; /* v8.6.25 (Z4): current-pay earn asks are currentSalary, never expected salary */
+  if(FREELANCE_CTX.test(q)&&MONEY_CTX.test(q)&&!SALARY_CTX.test(q))return 0;
+  if(id==='salaryRange'){ if(!/\b(budget|range|salary|ctc|compensation)\b/.test(q)&&!/(給与の範囲|予算内)/.test(q))return 0; }
+  else if(id==='currentSalary'){ if(!(/\b(current|present)\b/.test(q)&&/\b(salary|pay|ctc|compensation)\b/.test(q))&&!/(現在の給与|現在の年収)/.test(q)&&!earnContext(q))return 0; } /* v8.6.25 (Z4): earn forms belong to currentSalary */
+  else if(!SALARY_CTX.test(q)&&!numericSalaryFigure(q)&&!/^(salary|ctc|compensation)$/.test(q)&&!cjk)return 0;
+  /* v8.6.8 (I4): a k-figure that is a count ("50k lines of code") is
+     never a salary question, even though SALARY_CTX matches the k-form. */
+  if(id==='salary'&&/\b\d{2,3}k\b/.test(q)&&!numericSalaryFigure(q))return 0;
+  /* v8.6.9 (J2): a bare figure that is not a salary figure (a count noun
+     follows it) must never reach the salary deflection on phrase score,
+     even when SALARY_CTX matches the figure form itself ("40000"). */
+  if(id==='salary'&&(/(\b\d{4,6}\b|\b\d{1,3}\s\d{3}\b|\b\d{2,3}k\b)/.test(q))&&!numericSalaryFigure(q)&&!/\b(salary|ctc|compensation|package|budget|offer|offering|offered|pay|per month|monthly|a month|rupees|rs|inr|lakh|lpa|per annum|annual|pa|yearly)\b/.test(q))return 0;
+  /* v8.6.4 (E6): any digit-k figure with ok/work/month context is a salary
+     question — route it to the figure-free deflection at trust level. */
+  if(id==='salary'&&/\b\d{2,3}k\b/.test(q)&&numericSalaryFigure(q)&&/\b(ok|okay|work|works|fine|month|per|salary|pay|budget|acceptable|enough|a month|sound|sounds|alright|good)\b/.test(q))return Math.max(s,2.3); /* v8.6.7 (H3): "how does 50k sound?" */
+ }
+ if(id==='freelanceRate'){
+  if(SALARY_CTX.test(q)&&!FREELANCE_CTX.test(q))return 0;
+  if(/\b(earn|earned|earning|earnings)\b/.test(q)&&!FREELANCE_CTX.test(q)&&!/\b(asn|finserv)\b/.test(q))return 0; /* v8.6.25 (Z4): ASN payment asks stay freelanceRate */ /* v8.6.2: earnings questions are salary territory, not freelance pricing */
+  if(!MONEY_CTX.test(q)&&!cjk)return 0;
+ }
+ if(id==='client.asn'){
+  /* v8.6.2 (ASN KB patch): money questions about the client project route
+     to freelanceRate/salary deflection, never to the build description. */
+  if(MONEY_CTX.test(q)&&/\b(charge|charges|charged|price|cost|pay|paid|payment|payments|amount|fee|fees|quote|quotation|rate)\b/.test(q))return 0;
+ }
+ if(id==='socials'){
+  /* v8.6.2 (R2): bare verb "handle" must not match the "handles" pattern —
+     socials requires an actual social/connect context. */
+  if(!/\b(instagram|insta|social|socials|social media|connect|follow|handles|profiles|linkedin|online presence)\b/.test(q)&&!/(インスタ|ソーシャル|つながる|フォロー)/.test(q))return 0;
+ }
+ if(id==='skills.web'||id==='skills'){
+  /* v8.6.5 (F2): a priced build ask ("build a website for 50000") is
+     freelance pricing, not the capability list */
+  if(numericFreelanceFigure(q))return 0;
+  /* v8.6.2 (F5-R): a named boundary tool asked about with build/use/work
+     context belongs to toolBoundary.*, not the generic skills list. */
+  if(/\b(react|next js|nextjs|node|angular|vue|elementor|woocommerce|shopify|siem|wazuh|splunk|aws|azure|docker|kubernetes|database|mysql|mongodb)\b/.test(q)&&/\b(build|use|using|work|maintain|develop|code|write|experience|know|can you|could you|do you|have you|worked with)\b/.test(q))return 0;
+ }
+ if(id==='workmode'){
+  if(recurringDayContext(q)&&!/\b(office|workplace)\b/.test(q))return 0; /* v8.6.15 (P2): recurring-weekday schedule belongs to workstyle */
+  if(whenWorkTiming(q))return 0; /* v8.6.11 (L3): when-anchored timing is availability (come-to-office forms excluded in whenWorkTiming) */
+  if(dailyWorkTiming(q))return 0; /* v8.6.12 (M3): daily arrival-time is workstyle */
+  /* v8.6.2: commute/distance questions belong to commute, not workmode,
+     unless a remote/hybrid mode is actually named. */
+  if(/\b(distance|how far|commute|travel|reach)\b/.test(q)&&!/\b(remote|remotely|hybrid|wfh|work from home|working from home|onsite|on-site)\b/.test(q))return 0;
+ }
+ if(id==='location'){
+  var personLoc=/\b(where are you|where do you live|where is he|where is suryansh|where is shiv|your location|his location)\b/.test(q)||(self&&/\b(where|based|live|lives|living|located|location|from|relocate|relocation|home|city)\b/.test(q));
+  var jobLoc=job&&/\b(noida|gurgaon|gurugram|delhi|ncr|location|based|office)\b/.test(q);
+  var bareLoc=/^(location|where|based|relocate|relocation|noida|gurgaon|gurugram|delhi)$/.test(q);
+  var jaLoc=/(勤務地|所在地|どこに住んで|住んでいます)/.test(q);
+  if(!(personLoc||jobLoc||bareLoc||jaLoc))return 0;
+ }
+ if(id==='relocationBeyondNCR'){
+  var enOk=/\b(relocate|relocation|move|moving|shift|job|role|work|office|outside ncr|beyond ncr)\b/.test(q);
+  var jaOk=/(転居|引っ越し|仕事|勤務)/.test(q);
+  if(!(enOk||jaOk))return 0;
+ }
+ if(id==='relocation'){
+  if(!self&&!/^(relocate|relocation|relocation possible)$/.test(q)&&!/(転居|引っ越し)/.test(q))return 0;
+ }
+ if(id==='commute'){
+  if(dailyWorkTiming(q))return 0; /* v8.6.12 (M3): daily reach-time is workstyle; distance forms stay commute */
+  if(officeContext(q))return 0; /* v8.6.8 (I3): office-location questions belong to kochar (distance forms excluded in officeContext) */
+  if(!/\b(commute|travel|office|distance|how far|reach|gurugram|gurgaon|noida|delhi)\b/.test(q))return 0;
+  if(/\b(distance|how far)\b/.test(q)&&!/\b(office|gurugram|gurgaon|noida|delhi|you|your|he|his|suryansh|work|job)\b/.test(q))return 0;
+  if(/\b(distance|how far)\b/.test(q)&&/\b(office|workplace|desk|work|job|gurugram|gurgaon|noida|delhi|you|your|he|his)\b/.test(q))return Math.max(s,2.85); /* v8.6.10 (K1 control): "distance to your office" is commute at trust level */
+ }
+ if(id==='language'){
+  if(code&&/\b(code|coding|programming|program)\b/.test(q))return 0;
+  if(cjk&&cjkTopicPresent(q))return s*0.35;
+  if(!/\b(switch|version|site|website|language|japanese|english)\b/.test(q)&&!/(切り替えて|日本語版|英語版|で答えて|にしてください)/.test(q))return 0;
+ }
+ if(id==='languages'){
+  if(/\b(code|coding|programming|program)\b/.test(q))return 0;
+  if(!/\b(speak|spoken|languages|hindi)\b/.test(q)&&!/(話せる|ヒンディー語|何語)/.test(q))return 0;
+ }
+ if(id==='japaneseAbility'){
+  if(!/\b(speak|speaking|ability|jlpt|level|fluency|fluent|converse)\b/.test(q)&&!/(話せ|日本語レベル|jlpt)/.test(q))return 0;
+ }
+ if(id==='japanese'){
+  if(cjk&&cjkTopicPresent(q)&&!/(日本語サイト|履歴書|日本語版)/.test(q))return s*0.35;
+ }
+ if((id==='projects'||id==='skills.web')&&MONEY_CTX.test(q)&&/\b(charge|charges|price|cost|quote|quotation|rate|fee|fees)\b/.test(q))return 0;
+ if(id==='github'){
+  if(/\b(code in|coding|programming languages|program in)\b/.test(q))return 0;
+  /* v8.6.8 (I4): a count-figure question ("50k lines of code") is not a code-location ask */
+  if(/(\b\d{2,3}k\b|\b\d{4,6}\b)/.test(q)&&/\b(lines|code|words|pages|files|commits|bugs|features)\b/.test(q)&&!/\b(github|repo|repos|repository|repositories|follow|profile|profiles|online)\b/.test(q))return 0;
+  /* v8.6.3 (D5): build/code asks naming a boundary tool belong to toolBoundary.* */
+  if(/\b(react|next js|nextjs|node|angular|vue|elementor|woocommerce|shopify|siem|wazuh|splunk|aws|azure|docker|kubernetes|database|mysql|mongodb)\b/.test(q)&&/\b(build|code|coding|develop|write|use|using|maintain|can you|could you|do you|worked with|work with)\b/.test(q))return 0;
+ }
+ if(id==='demoTech'){
+  /* v8.6.3 (D5): "use Node for our backend" is a boundary question, not a demo-stack question */
+  if(/\\b(react|next js|nextjs|node|angular|vue|elementor|woocommerce|shopify|siem|wazuh|splunk|aws|azure|docker|kubernetes|database|mysql|mongodb)\b/.test(q)&&/\b(build|use|using|backend|front end|frontend|code|develop|maintain|can you|could you|do you|worked with|work with|experience)\b/.test(q))return 0;
+ }
+ if(id==='teamwork'&&workWithTeamTiming(q))return 0; /* v8.6.19 (T1-d): work-with-team timing is joining, never the teamwork topic */
+ if(id==='teamwork'&&workObjectTiming(q))return 0; /* v8.6.20 (U1-c): timing + work-action verb (help/brief/train + colleague/teammate) is situational, never the teamwork examples */
+ if(id==='bye'){
+  if(/\b(email|mail|inbox|message|application|dm|text)\b/.test(q))return 0; /* v8.6.21 (V6): "see my email" is a message frame, never a farewell */
+ }
+ if(id==='greeting'){
+  if(workObjectTiming(q))return 0; /* v8.6.20 (U1-g): timing + work object is situational, never the greeting */
+  if(/\bhelp\s+(the|a|an|our|your|that|this|him|her|them|it)\b/.test(q))return 0; /* v8.6.20 (U1-g): bare "help" owns only bare help asks (help / help me / i need help) */
+  if(/\bhelp\s+with\s+(the|a|an|our|your|that|this)\b/.test(q))return 0;
+ }
+ if(id==='availability'){
+  if(workObjectTiming(q))return 0; /* v8.6.18 (S1): timing + work object is situational, never the joining date */
+  if(/\b(show|open|see|view|send|share|give|tell|list|explain|describe)\b[^.]*\b(demo|demos|projects?|skills?|skill set|cv|resume|portfolio|experience|education|certifications?|certificates?|background|crm|phishing|copilot|echo|atlas|soc|seo|toolkit|trainer|planner|workflow|roi|asn|finserv|linkedin|github|instagram|references?|salary|contact details|email address|phone number|mobile number|contact number|whatsapp number|date of birth|home address|your address|your age)\b/.test(q))return 0; /* v8.6.18 (S1) + v8.6.20 (U1) + v8.6.21 (V2): explicit demo/skills/topic asks under a timing anchor keep their topic, never the joining date; v8.6.22 (W2/W6): contact-object and sensitive-personal objects likewise */
+  if(numericSalaryFigure(q))return 0; /* v8.6.6 (G4): join/start for a bare figure is a salary offer, not a notice-period question */
+  if(commTimingContext(q))return 0; /* v8.6.14 (O2): how-soon communication timing belongs to response/contact, never the joining date */
+  if(interviewTimingContext(q))return 0; /* v8.6.14 (O2 neighbour): interview/call scheduling belongs to interview, never the joining date */
+  if(dailyWorkTiming(q))return 0; /* v8.6.14 (O1): daily-frequency arrival belongs to workstyle/workmode, never the joining date */
+  if(recurringDayContext(q))return 0; /* v8.6.15 (P2): recurring-weekday schedule belongs to workstyle, never the joining date */
+  if(/\b(work from home|working from home|remote|remotely|hybrid|wfh|onsite|on-site|from home)\b/.test(q)&&!/\b(start|starting|join|joining|begin|beginning)\b/.test(q))return 0; /* v8.6.20 (U1): workmode-vocab timing asks belong to workmode, never the joining date */
+  if(/\b(demo|site|website|game|product|app)\b/.test(q)&&!self&&!job)return 0;
+ }
+ if(id==='response'){
+  if(/\bhow fast\b/.test(q)&&!/\b(reply|respond|response|you|your|he|his|suryansh)\b/.test(q))return 0;
+ }
+ if(id.indexOf('toolBoundary.')===0){
+  if(/\b(how to|tutorial|install|learn|documentation|docs)\b/.test(q)&&!self)return 0;
+ }
+ /* v8.6.1 (auditor F1–F5): topic-ownership guards so a generic early token
+    ("work", "where", "walk me through") cannot outrank the asked topic. */
+ if(id==='projects'){
+  if(/\b(experience|work experience|work history|jobs|career)\b/.test(q)&&!/\b(project|projects|demo|demos|built|portfolio|workshop|workshops|shipped|delivered|launched)\b/.test(q))return 0;
+  if(officeContext(q))return 0; /* v8.6.9 (J1): "your work location" is kochar, not the demos pitch */
+  if(/\byour work\s+(location|place|address|city|area)\b/.test(q))return 0; /* v8.6.9 (J1): location noun after "your work" */
+ }
+ if(id==='experience'){
+  if(workAuthContext(q))return 0; /* v8.6.23 (X2): work-authorisation asks belong to workAuth, never the Route Log */
+  if(/\b(remote|remotely|onsite|on-site|hybrid|wfh|work from home|work from office|work from the office|from the office|working from home|working remotely|working onsite|working hybrid|from home|into the office|office every day|in office|come to office|daily office)\b/.test(q)&&!/\b(experience|history|years|worked|jobs)\b/.test(q))return 0;
+  /* v8.6.3 (D4): schedule questions (weekends/shifts/hours) belong to workstyle */
+  if(/\b(weekend|weekends|saturdays?|sundays?|mondays?|tuesdays?|wednesdays?|thursdays?|fridays?|weekdays|shift|shifts|night shift|rotational|overtime|working hours|work hours|five day|six day|5 day|6 day|which days|what days|days do you work|days you work)\b/.test(q)&&!/\b(experience|history|years|worked|jobs)\b/.test(q))return 0; /* v8.6.15 (P2-b): all recurring day names belong to workstyle */
+  if(/\bwhat (do|are) you (work|working) on\b/.test(q))return 0; /* v8.6.12 (M1 neighbour): current-work questions belong to projects */
+  if(/\b(react|next js|nextjs|node|angular|vue|elementor|woocommerce|shopify|siem|wazuh|splunk|aws|azure|docker|kubernetes|database|mysql|mongodb)\b/.test(q)&&/\b(work with|know|use|using|experience|can you|could you|do you|worked with|build|develop|maintain|code|write)\b/.test(q))return 0;
+  /* v8.6.4 (E6): figure/budget questions and bare demo follow-ups are not experience */
+  if(/\b\d{2,3}k\b|\b(lpa|lakh|lakhs|per annum|budget)\b/.test(q)&&!/\b(experience|history|years|worked|jobs)\b/.test(q))return 0;
+  /* v8.6.6 (G1-G3): comprehensive teamwork ownership — other-people/
+     teammate/coworker/alongside and past-tense behavioural contexts belong
+     to teamwork; "worked" no longer exempts team-context questions (only
+     explicit history/years/jobs/career/employment asks keep experience) */
+  if(teamworkContext(q)&&!/\b(history|years|jobs|career|employment)\b/.test(q))return 0;
+  if(shippedContext(q)&&!/\b(history|years|jobs|career|employment|experience)\b/.test(q))return 0; /* v8.6.8 (I1): shipped-work questions belong to projects */
+  if(officeContext(q)&&!workHistoryContext(q))return 0; /* v8.6.9 (J1): office/work-location questions belong to kochar */
+  if(/\b(when|how soon|how early)\b[^.]*\b(go to work|start|join|begin)\b/.test(q)&&!/\b(experience|history|years|worked|jobs)\b/.test(q))return 0; /* v8.6.10 (K4 neighbour): when-can-you-go-to-work is availability */
+  if(whenWorkTiming(q)&&!/\b(experience|history|years|worked|jobs)\b/.test(q))return 0; /* v8.6.11 (L3): when-anchored office/work timing is availability, not the Route Log */
+  if(dailyWorkTiming(q)&&!/\b(experience|history|years|worked|jobs)\b/.test(q))return 0; /* v8.6.12 (M3): daily arrival-time is workstyle, not the Route Log */
+  if((numericSalaryFigure(q)||numericFreelanceFigure(q))&&!/\b(experience|history|years|worked|jobs)\b/.test(q))return 0;
+  if(countFigurePresent(q)&&!/\b(experience|history|years|worked|jobs|career)\b/.test(q))return 0; /* v8.6.9 (J2): a count-figure question ("48000 visitors") is not experience */
+  if(/\b(demo|demos)\b/.test(q)&&!/\b(experience|history|years|worked|jobs)\b/.test(q))return 0;
+ }
+ if(id==='location'){
+  if(/\b(graduate|graduated|graduation|college|university|degree|study|studied|school|alma mater|bachelor|bachelors|educated|institution|schooling|complete your|completed your|degree from|btech|b tech|earn|earned|qualification|engineering|studies|bachelor of engineering)\b/.test(q))return 0; /* v8.6.4 (E4): engineering/studies context */
+ }
+ if(id==='location'){
+  /* v8.6.3 (D5): follow/code/online contexts belong to socials/github, not location */
+  if(/\b(follow|code|github|repos|repositories|online|social|socials|instagram|linkedin|connect|profiles)\b/.test(q)&&!/\b(live|lives|living|based|relocate|relocation|located|from|noida|gurgaon|gurugram|delhi)\b/.test(q))return 0;
+ }
+ if(id==='location'){
+  /* v8.6.7 (H1): previous-employer contexts belong to experience, not the home-base answer */
+  if(workHistoryContext(q))return 0;
+ }
+ if(id==='location'){
+  /* v8.6.8 (I3): office/workplace location belongs to kochar, not the home-base answer */
+  if(officeContext(q))return 0;
+  if(whenWorkTiming(q))return 0; /* v8.6.11 (L3): when-anchored timing is availability */
+  if(dailyWorkTiming(q))return 0; /* v8.6.12 (M3): daily arrival-time is workstyle */
+ }
+ if(id==='kochar'){
+  if(whenWorkTiming(q))return 0; /* v8.6.11 (L3): when-anchored office/work timing is availability, never the current-job description */
+  if(dailyWorkTiming(q))return 0; /* v8.6.12 (M3): daily arrival-time is workstyle, never the current-job description */
+  /* v8.6.7 (H1): "before Kochar / previous employer" framings belong to experience */
+  if(workHistoryContext(q)&&/\b(before|previous|previously|earlier|former|past|last)\b/.test(q))return 0;
+  /* v8.6.10 (K1 control): distance/how-far office questions belong to commute, not the office answer */
+  if(/\b(distance|how far|commute)\b/.test(q)&&/\b(office|workplace|desk|work location|job location|gurugram|gurgaon|noida|delhi)\b/.test(q))return 0;
+  if(/\bwork(ing)? on\b/.test(q))return 0; /* v8.6.13 (N1): work-on questions belong to projects */
+  if(teamworkContext(q))return 0; /* v8.6.13 (N1): work-with-people questions belong to teamwork */
+  if(/\b(from home|remotely|remote|hybrid|wfh|work from home|working from home)\b/.test(q)&&!/\b(office|workplace|kochar|gurugram|gurgaon)\b/.test(q))return 0; /* v8.6.13 (N1): remote/home mode questions belong to workmode */
+ }
+ if(id==='who'){
+  /* v8.6.3 (D7): JA client questions belong to client.asn, not self-introduction */
+  if(/クライアント/.test(q))return 0;
+ }
+ if(id==='projectWalkthrough'){
+  if(workObjectTiming(q))return 0; /* v8.6.20 (U1-f): walk-through yields under a timing anchor + work topic (client issue), never the ECHO pitch */
+  if(/\b(background|journey|career path|history|story|yourself|about you|briefly|got here|professional journey|career so far|professionally|how you got|your path|path so far|experience|employment|work history|job history|career|your work|your job)\b/.test(q)&&!/\b(project|projects|demo|demos|echo|built|app|capstone)\b/.test(q))return 0;
+ }
+ if(id==='tour'){
+  if(/\b(background|journey|career path|got here|professional journey|career so far|professionally|how you got|history|experience|employment|work history|job history|career|story|through your|walk me through)\b/.test(q))return 0;
+ }
+ if(id==='strengths'){
+  /* v8.6.4 (E1): "good at X" must not hijack topic X — strengths yields
+     when a specific named topic is being asked about. */
+  if(teamworkContext(q)||/\b(teamwork|team player|team|colleagues?|collaborat\w*|get along|working with others|working with colleagues|working with people|working with difficult|work well with|working in a team|conflict|pressure|stress|difficult customer|difficult people|difficult colleagues|seo|security|cybersecurity|support|sales|marketing|coding|programming|python|javascript|design|communication|leadership|public speaking|debate|debating)\b/.test(q))return 0;
+ }
+ if(id==='personality'){
+  /* v8.6.6 (G1/G5): teamwork-context and pressure/stress/deadline questions
+     belong to teamwork, not the working-manner answer ("how do you work
+     with other people / under pressure"); bare "how do you work" stays */
+  if(teamworkContext(q))return 0;
+  if(/\b(pressure|stress|deadline|deadlines|workload|under pressure|tight deadlines)\b/.test(q))return 0;
+ }
+ if(id==='projects'){
+  /* v8.6.5 (F2): a website/project amount is freelance pricing */
+  if(numericFreelanceFigure(q))return 0;
+ }
+ if(id==='contact'){
+  /* v8.6.12 (M3): reach/arrive + office/work is timing (availability joining / workstyle daily), never the contact card */
+  if(/\b(reach|arrive)\b/.test(q)&&/\b(office|work|workplace)\b/.test(q))return 0;
+  if(/\b(reach|arrive)\b/.test(q)&&/\bhere\b/.test(q)&&(whenWorkTiming(q)||dailyWorkTiming(q)))return 0; /* v8.6.13 (N3): reach+here under a when-anchor is joining timing, never the contact card */
+  if(whenWorkTiming(q)||dailyWorkTiming(q))return 0;
+  /* v8.6.4 (E5): customer-call scenario context is AI territory, not the contact card */
+  if(/\b(customer|client|user|stakeholder|caller|visitor)\b/.test(q)&&/\b(delay|delayed|unhappy|angry|furious|upset|dissatisfied|frustrated|complaint|problem|issue|ticket|incident|explain|handle|deal|respond|calm|apologise|apologize)\b/.test(q))return 0;
+  /* v8.6.21 (V6): open/read/check-email frames ask about the recruiter's
+     message, not for the contact card; reply/answer/send forms keep
+     response timing, bare email/contact asks keep the card. */
+  if(/\b(open|read|check|look at|go through|see|view|browse|scan)\b[^.]*\b(email|mail|inbox|message|application|dm)\b/.test(q)&&!/\b(reply|respond|answer|send|write|forward)\b/.test(q))return 0;
+  if(/\bkeep\s+(your\s+|the\s+)?(phone|mobile)\s+(?!number\b)[\w-]+\b/.test(q))return 0; /* v8.6.21 (V3): keep-phone reachability belongs to response */
+ }
+ return s;
+}
+function isExternalGeneral(q){
+ if(isCJK(q))return false; /* CJK: topic guards + phrase ownership decide */
+ if(countFigurePresent(q))return true; /* v8.6.11 (L4): count-figure questions stay rule-only guard fallbacks even when a salary noun sits in the span ("48000 monthly salary visitors") */
+ var self=SELF_CTX.test(q), site=SITE_CTX.test(q);
+ if(/\b(capital of|population of|president of|prime minister of|weather in|how many people live|tallest|longest river|largest country|how far is|how fast is)\b/.test(q)&&!self&&!site&&!/\b(office|workplace|kochar|gurugram|gurgaon|noida)\b/.test(q))return true; /* v8.6.8 (I3): office-distance questions are commute, not GK */
+ if(/\b(where is|where are|where was|where were)\b/.test(q)&&!/\b(where is he|where is suryansh|where is shiv|where are you|where is your|where is his)\b/.test(q)&&!(/\b(where were you|where did you)\b/.test(q)&&/\b(educated|study|studied|school|college|university|degree|bachelor|graduate|learn|institution|earn|earned|btech|b tech|qualification|engineering|studies)\b/.test(q))&&!workHistoryContext(q)&&!officeContext(q)&&!/\b(kochar|vidyut|youth capital|asn|finserv)\b/.test(q))return true; /* v8.6.4 (E4) + v8.6.7 (H1) + v8.6.8 (I3): work-history, office and named-employer where-questions are profile questions */
+ if(/\b(who is|who was|who were)\b/.test(q)&&!/\b(who is he|who is suryansh|who is shiv|who is rudra|who is neeraj|who is asn)\b/.test(q)&&!/\b(asn|finserv|neeraj|client|sonia|srivastava)\b/.test(q))return true; /* v8.6.3 (D7): ASN/client who-questions are profile questions */
+ if(/\b(when was|when did)\b/.test(q)&&!self&&!site)return true;
+ if(/^(what is|what are|whats|define|explain|meaning of|how does|how do|how to use|how to install|how to learn)\b/.test(q)){
+  if(self||site)return false;
+  if(/\b(echo|atlas runner|soc demo|seo toolkit|phishing trainer|social media planner|crm pipeline|workflow builder|roi planner|support copilot|notice period|salary|degree|education|skills|projects|experience|background|availability)\b/.test(q))return false;
+  if(numericSalaryFigure(q)||(/\b\d{2,3}k\b/.test(q)&&/\b(sound|sounds|ok|okay|work|works|fine|acceptable|good|enough)\b/.test(q)))return false; /* v8.6.7 (H3): bare-figure offers ("how does 48000 sound?") route to the salary guard, not the GK deflection */
+  return true;
+ }
+ var tm=q.match(/^(?:tell me about|about)\s+(.+)$/);
+ if(tm&&!self&&!site){
+  if(/\b(kochar|vidyut|youth capital|rudra|echo|atlas|soc|seo|phishing|social|crm|workflow|roi|copilot|demo|project|projects|skills|experience|education|work|working|worked|team|teams|teamwork|colleagues?|teammates?|team mates?|coworkers?|co workers?|others|other people|people|collaborat\w*|alongside|background|journey|him|he|you|your|his|suryansh|shiv|asn|finserv|neeraj|client)\b/.test(tm[1])||teamworkContext(tm[1])||workHistoryContext(tm[1]))return false; /* v8.6.7 (H2): gerund team framings ("working with a team") are profile questions, not GK */
+  return true;
+ }
+ return false;
+}
+function scoreAllRaw(q){var qt=toks(q);return KB.map(function(e){return{e:e,s:guardScore(e,q,scoreEntry(e,q,qt))};}).sort(function(a,b){return b.s-a.s;});}
+/* v8.6.3 (D1): negation as a pattern SYSTEM — verb families x aside-forms,
+   bare "<topic> aside," openers, period separators. One extractor feeds
+   effectiveQuery (answer the remainder) and negatedIds (suppress the
+   refused topic when extraction alone does not settle it). */
+var NEG_VERB='(?:leave|leaving|put|putting|set|setting|move|moving|park|parking|forget|forgetting|ignore|ignoring|skip|skipping|dismiss|drop|dropping)';
+var NEG_ASIDE='(?:aside|to one side|to the side|on one side|for now|for the moment|for a moment|for a minute|for a second|for a sec|for a bit|a moment|a minute|a second|a sec|a bit)'; /* v8.6.4 (E2/E3): sec/bit + bare durations ("park X a moment") */
+var NEG_SEP='[,;.\\u2014\\u2013:\\-]';
+var QWORD='(?:what|where|when|who|whom|how|why|which|can|could|do|does|are|is|tell|show|give|list|describe)';
+function cleanRest(r){return String(r||'').replace(/^(?:for (?:a )?(?:moment|now|second|sec|minute|bit)\b\s*[,;.\u2014\u2013:\-]?\s*)/,'').replace(/^(?:and|but|so)\s+/,'').trim();}
+function negationSplit(raw){
+ var s=String(raw||'').toLowerCase(),m;
+ m=s.match(new RegExp('^\\s*'+NEG_VERB+'\\s+(.+?)\\s+'+NEG_ASIDE+'\\b\\s*(?:'+NEG_SEP+'\\s*)?(.+)$'));
+ if(m)return{span:m[1].trim(),rest:cleanRest(m[2])};
+ m=s.match(new RegExp('^\\s*'+NEG_VERB+'\\s+aside\\s+(.+?)\\s+(?:and\\s+)?('+QWORD+'\\b.*)$'));
+ if(m)return{span:m[1].trim(),rest:cleanRest(m[2])};
+ m=s.match(new RegExp('^\\s*(.+?)\\s+aside\\s*'+NEG_SEP+'\\s*(.+)$'));
+ if(m&&m[1].trim().split(/\s+/).length<=6)return{span:m[1].trim(),rest:cleanRest(m[2])};
+ m=s.match(new RegExp('^\\s*(.+?)\\s+aside\\s+('+QWORD+'\\b.*)$'));
+ if(m&&m[1].trim().split(/\s+/).length<=6)return{span:m[1].trim(),rest:cleanRest(m[2])};
+ /* v8.6.4 (E2): bare "<topic> aside for a sec/second/moment/bit" openers */
+ m=s.match(new RegExp('^\\s*(.+?)\\s+aside\\s+(?:for\\s+)?(?:a\\s+)?(?:sec|second|moment|minute|bit)\\b\\s*(?:'+NEG_SEP+'\\s*)?(.+)$'));
+ if(m&&m[1].trim().split(/\s+/).length<=6)return{span:m[1].trim(),rest:cleanRest(m[2])};
+ m=s.match(new RegExp('^\\s*(.+?)\\s+aside\\s+for\\s+now\\b\\s*(?:'+NEG_SEP+'\\s*)?(.+)$'));
+ if(m&&m[1].trim().split(/\s+/).length<=6)return{span:m[1].trim(),rest:cleanRest(m[2])};
+ m=s.match(new RegExp('\\b'+NEG_VERB+'\\s+(.+?)\\s+'+NEG_ASIDE+'\\b\\s*(?:'+NEG_SEP+'\\s*)?(.+)$'));
+ if(m)return{span:m[1].trim(),rest:cleanRest(m[2])};
+ return null;
+}
+function negatedIds(q){
+ var cands=[];
+ var ns=negationSplit(q);
+ if(ns&&ns.span)cands.push({span:ns.span.split(' ').slice(0,8).join(' '),rest:ns.rest});
+ var m=q.match(/\b(?:not|never|dont|don t|forget|ignore|skip|dismiss)\b\s+([^,;]+?)(?:[,;]|\bbut\b|\binstead\b|$)/);
+ if(m)cands.push({span:m[1].trim().split(' ').slice(0,8).join(' '),rest:q.replace(m[0],' ').replace(/\s+/g,' ').trim()});
+ for(var ci=0;ci<cands.length;ci++){
+  var span=cands[ci].span,rest=cands[ci].rest;
+  if(!span||rest.length<3)continue;
+  var rs=scoreAllRaw(rest); if(!rs.length||rs[0].s<0.66)continue;
+  var ss=scoreAllRaw(span); var ids={};
+  ss.forEach(function(x){if(x.s>=1.5)ids[x.e.id]=1;});
+  if(ids[rs[0].e.id])delete ids[rs[0].e.id];
+  if(Object.keys(ids).length)return ids;
+ }
+ return null;
+}
+/* v8.6.3 (D6): situational guard. Scenario questions ("how would you
+   handle...", "a customer says...", incident/escalation/pressure
+   framings) are AI territory: rule intents are zeroed so the question
+   reaches the grounded AI layer instead of being hijacked by a demo
+   noun or a stray token (crm/call/meet/respond). Explicit demo/show
+   asks and direct skill-topic asks stay rule. Pressure/stress/team
+   framings without a customer/ticket/incident context keep the
+   grounded teamwork answer. */
+function isSituational(q){
+ if(isCJK(q))return false;
+ if(workObjectComm(q))return true; /* v8.6.15 (P1-c): comms about a ticket/client/complaint are work scenarios for the AI layer */
+ if(/\b(show|open|see|view|demo|demos)\b/.test(q))return false;
+ if(/\b(skills|skill set|expertise)\b/.test(q)&&/\b(what|your|tell|list|which)\b/.test(q))return false;
+ if(kocharRoleContext(q)&&!/\b(customer|client|ticket|incident|complaint|angry|furious|escalation|problem|issue|when|if|stakeholder|user)\b/.test(q))return false; /* v8.6.25 (Z4): what-do-you-do at Kochar/at work is the role question, never a scenario */
+ if(workObjectTiming(q))return true; /* v8.6.18 (S1): timing anchor + work object + non-joining verb is situational regardless of verb */
+ if(/\bhow (would|do|did) you (handle|deal|respond|approach|calm|manage|react|tackle|resolve|prioritise|prioritize|escalate|de-escalate)\b/.test(q))return true;
+ if(/\bwhat (would|do) you do\b/.test(q))return true;
+ if(/\bwhat (is|would be) your (approach|process|first step|first move)\b/.test(q))return true;
+ if(/\b(handle|deal with|respond to|calm down|calm|manage|tackle|resolve|de-escalate)\b/.test(q)&&/\b(customer|client|user|stakeholder|ticket|incident|escalation|phishing|complaint|outage|breach|difficult|angry|furious|upset|pressure|problem|issue|situation|scenario|deadline|conflict)\b/.test(q))return true;
+ /* v8.6.4 (E5): explain/tell/communicate-to-customer frames are situational too */
+ if(/\bhow (would|do|did) you (explain|tell|communicate|break|deliver|present|apologise|apologize|inform|update)\b/.test(q)&&/\b(customer|client|user|stakeholder|visitor|caller|delay|delayed|bad news|problem|issue|complaint|ticket|incident|outage|mistake|error|wrong|unhappy|angry|furious|upset|dissatisfied|frustrated)\b/.test(q))return true;
+ if(/\b(explain|tell|communicate|break the news|deliver|apologise|apologize|inform)\b/.test(q)&&/\b(customer|client|user|stakeholder|visitor|caller)\b/.test(q)&&/\b(delay|delayed|bad news|problem|issue|complaint|ticket|incident|outage|mistake|error|wrong|unhappy|angry|furious|upset|dissatisfied|frustrated|missing|broken|down)\b/.test(q))return true;
+ if(/\b(unhappy|angry|furious|upset|dissatisfied|frustrated) (customer|client|user|caller|visitor)\b/.test(q)&&/\b(how|what|explain|tell|handle|deal|respond|calm|say|apologise|apologize)\b/.test(q))return true;
+ if(/\b(customer|client|user|stakeholder|visitor) (says|reports|complains|is angry|is furious|is upset|called|wrote|emailed)\b/.test(q))return true;
+ if(/\b(if|when) (a|an|the|your|our) (customer|client|user|stakeholder|visitor|manager)\b/.test(q))return true;
+ if(/\b(incident|escalation|outage|breach|furious|angry)\b/.test(q)&&/\b(how|what|first)\b/.test(q))return true;
+ if(/\bfirst (step|thing|move)\b/.test(q)&&/\b(customer|client|ticket|incident|phishing|complaint|problem|issue|missing|wrong)\b/.test(q))return true;
+ return false;
+}
+function scoreAll(q){
+ var scored=scoreAllRaw(q);
+ var neg=negatedIds(q);
+ if(neg){scored.forEach(function(x){if(neg[x.e.id])x.s=0;});}
+ if(isSituational(q)){
+  var pressure=/\b(pressure|stress|deadline|deadlines|conflict|workload|team|teamwork|colleagues?|teammates?|team mates?|coworkers?|co workers?|team members?|other people|others|alongside|collaborat\w*|get along)\b/ /* v8.6.6 (G2): internal-people framings keep the grounded teamwork answer */.test(q)&&!/\b(customer|client|ticket|incident|phishing|complaint|stakeholder|user)\b/.test(q)&&!workObjectTiming(q); /* v8.6.20 (U1-c): timing + work-action verb is situational, never the teamwork examples */
+  scored.forEach(function(x){if(!(pressure&&x.e.id==='teamwork'))x.s=0;});
+ }
+ scored.sort(function(a,b){return b.s-a.s;});
+ return scored;
+}
+function effectiveQuery(raw){
+ var s=String(raw||'');
+ var jm=s.match(/(?:ではなく|じゃなくて|ではなくて)(.+)$/); if(jm&&jm[1].trim().length>=2)return jm[1];
+ var ns=negationSplit(s);
+ if(ns&&ns.rest.length>=3){var nrs=scoreAll(norm(ns.rest));if(nrs.length&&nrs[0].s>=0.66)return ns.rest;}
+ var q=norm(s);
+ var dm=s.toLowerCase().match(/^(?:forget|ignore|skip|dismiss|never mind)\b[^,;.\u2014\u2013:\-]*[,;.\u2014\u2013:\-]\s*(.+)$/); if(dm&&dm[1].length>=3)return dm[1];
+ var dq=q.match(/^(?:forget|ignore|skip|dismiss)\s+(?:the\s+|about\s+)?(?:\S+\s+){0,5}?(what|where|when|who|whom|how|why|which|can|could|do|does|are|is|tell|show|give)\b(.+)$/); if(dq)return dq[1]+dq[2];
+ var m=q.match(/\b(?:not|no|dont|don t|never|forget|ignore|skip|dismiss)\b[^?]*?\b(?:but|instead|rather)\b\s+(.+)$/); if(m&&m[1].length>=3)return m[1];
+ var mc=s.toLowerCase().match(/^(?:not|no|dont|don't|never)\b[^,;.\u2014\u2013:\-]*[,;.\u2014\u2013:\-]\s*(.+)$/); if(mc&&mc[1].length>=3)return mc[1];
+ var mb=q.match(/^(?:not|no)\s+(?:\S+\s+){0,3}?(where|what|when|who|whom|how|why|which|can|could|do|does|are|is|tell|show|give)\b(.+)$/); if(mb)return mb[1]+mb[2];
+ var m2=q.match(/^(.+?)[,;]?\s+(?:not|no)\s+.+$/);
+ if(m2){var head=m2[1];var hs=scoreAll(head);if(hs.length&&hs[0].s>=0.66)return head;}
+ var mn=s.toLowerCase().match(/\b(?:not|never|dont|don't|no longer)\b[^,;.\u2014\u2013:\-]*[,;.\u2014\u2013:\-]\s*(.+)$/);
+ if(mn&&mn[1].length>=3){var rs=scoreAll(norm(mn[1]));if(rs.length&&rs[0].s>=0.66)return mn[1];}
+ var mn2=q.match(/\b(?:not|never|dont|don t)\s+(?:asking\s+)?(?:about\s+)?(?:\S+\s+){0,4}?(tell|show|give|what|where|when|who|how|why|which|can|could|do|does|are|is)\b(.+)$/);
+ if(mn2){var cand=mn2[1]+mn2[2];var rs2=scoreAll(cand);if(rs2.length&&rs2[0].s>=0.66)return cand;}
+ return raw;
+}
+function multiPart(raw,mainId){
+ var q=norm(raw);var segs=q.split(/\s+and\s+|\?+|と|、|・/).map(function(x){return x.trim();}).filter(function(x){return x.length>=3;});
+ if(segs.length<2)return[];
+ var out=[],seen={};seen[mainId]=1;
+ segs.forEach(function(seg){var sc=scoreAll(seg);if(sc.length&&(sc[0].s>=1.5||sc[0].s>=0.99)&&!seen[sc[0].e.id]){seen[sc[0].e.id]=1;out.push({id:sc[0].e.id,entry:sc[0].e,q:seg});}});
+ return out.slice(0,2);
+}
+/* v8.5.3 clean matcher API for the AI layer:
+   matchShivIntent(raw) -> {intent, confidence 0..1, score, source:'rule'|'fallback',
+   entry?, also?, suggestions?, zone?, demo?}. Trust the rule answer when
+   score>=1.5 (phrase match); let AI decide when score<1.5 or source is fallback.
+   matchIntent() below is the legacy shape used by the chat UI. */
+/* v8.6.21 (V2): sensitive-document requests (PAN/ID/bank details...)
+   get the private rule deflection — a guard fallback with no
+   suggestions, so the rule layer answers honestly and nothing
+   private is ever shared or sent to the AI layer as a rule answer. */
+function sensitiveDocRequest(q){
+ if(isCJK(q)){
+  if(/(身元確認|本人確認|背景確認|経歴確認)/.test(q))return false; /* verification-framed JA documents keep workAuth */
+  return /(大学院|専門学校|大学|卒業|高校|学校|学歴|教育|学位|成績)/.test(q)&&/(書類|証明書|証書)/.test(q); /* v8.6.27 (AB1): JA education-document requests are sensitive documents — rule-only deflection, never a topic answer or the AI layer; bare 書類 keeps workAuth */
+ }
+ var noun=/\b(pan card|pan number|aadhaar|aadhar|id proof|id card|identity proof|identity card|bank details|bank account|account number|account details|ifsc|passport|voter id|driving licence|driving license|personal details|salary slip|payslip|pay slip|address proof|bank statement|birth certificate)\b/.test(q)||/\b(your|his)\s+(pan|id)\b/.test(q)||/\b(send|share|give|show|provide|upload|attach)\b[^.]*\b(pan|id)\b/.test(q); /* v8.6.22 (W1 neighbour): address-proof/bank-statement/birth-certificate requests are sensitive documents too */
+ if(!noun)return false;
+ return /\b(send|share|give|show|provide|upload|attach|what|your|his|me|us|copy|number|details|have|need|require|required|please)\b/.test(q)||q.split(' ').length<=4;
+}
+function matchShivIntent(raw){
+ var eff=effectiveQuery(raw);
+ var q=norm(eff),qt=toks(eff);
+ if(!q)return{intent:'fallback',confidence:0,score:0,source:'fallback',suggestions:[]};
+ /* navigation: "take me to X" / "go to X" / 「Xへ行って」 */
+ var navVerb=/(take me|go to|walk|move|jump|行って|移動|案内して)/.test(q)||/(行って|移動|案内して)/.test(eff);
+ if(navVerb&&/\b(background|journey|career path|got here|professional journey|career so far|professionally|how you got|history|experience|employment|work history|job history|career|story|through your|walk me through)\b/.test(q))navVerb=false; /* v8.6.3 (D2): walk-through career questions are chat answers, not navigation */ /* v8.6.1 (F2): "walk me through your background" is a chat answer, not navigation; v8.6.2 (F2-R): professional-journey phrasings likewise */
+ if(navVerb){for(var zi=0;zi<ZONE_NAV.length;zi++){var z=ZONE_NAV[zi];for(var k=0;k<z.keys.length;k++){if(q.indexOf(norm(z.keys[k]))>=0||eff.indexOf(z.keys[k])>=0)return{intent:z.zone.charAt(0)==='#'?'nav':'navhref',confidence:1,score:3,source:'rule',zone:z.zone};}}}
+ /* follow-up link/show */
+ if(/^(link|that one|open it|show me that( one)?|show that( one)?|show it|show me it|show me that one|リンク|それを見せて|それを開いて|開いて)$/.test(q)&&state.lastDemo)return{intent:'followup',confidence:1,score:3,source:'rule',demo:state.lastDemo};
+ if(/^(link|that one|open it|show me that one|リンク)/.test(q)&&state.lastDemo)return{intent:'followup',confidence:1,score:3,source:'rule',demo:state.lastDemo};
+ /* v8.5.3 guards: external/general subjects + creative requests fall back honestly */
+ if(isExternalGeneral(q))return{intent:'fallback',confidence:0,score:0,source:'fallback',suggestions:[]};
+ if(sensitiveDocRequest(q))return{intent:'fallback',confidence:0,score:0,source:'fallback',suggestions:[],sensitive:true}; /* v8.6.21 (V2) + v8.6.26: sensitive-document requests stay rule-only (never sent to the AI layer) */
+ if(/\b(write|compose|create|sing|recite)\b[^.]*\b(poem|poetry|story|song|joke|essay|haiku|rap|rhyme|tale|shayari)\b/.test(q)||/\b(tell me a joke|a poem|a story|a song)\b/.test(q))return{intent:'fallback',confidence:0,score:0,source:'fallback',suggestions:[]};
+ if(/\b(draw|paint|sketch)\b[^.]*\b(picture|image|cat|dog|portrait|drawing)\b/.test(q))return{intent:'fallback',confidence:0,score:0,source:'fallback',suggestions:[]};
+ var scored=scoreAll(q);
+ if(scored.length&&scored[0].s>=0.66){
+  var mainE=scored[0].e,mainS=scored[0].s,alsoList=multiPart(eff,mainE.id);
+  /* v8.6.2 (R1): in a genuine multi-part question the FIRST-asked topic is
+     the main answer and the rest are offered as chips — a later topic with
+     a longer phrase must not steal the main slot ("what are your skills
+     and when could you join" answers skills, offers availability). */
+  if(alsoList.length){
+   var segs0=norm(eff).split(/\s+and\s+|\?+|と|、|・/).map(function(x){return x.trim();}).filter(function(x){return x.length>=3;});
+   if(segs0.length>=2){
+    var fs=scoreAll(segs0[0]);
+    if(fs.length&&fs[0].s>=1.5&&fs[0].e.id!==mainE.id&&fs[0].e.id!=='greeting'&&fs[0].e.id!=='thanks'&&fs[0].e.id!=='bye'){
+     mainE=fs[0].e;mainS=fs[0].s;alsoList=multiPart(eff,mainE.id);
+    }
+   }
+  }
+  return{intent:mainE.id,confidence:Math.min(1,mainS/3),score:mainS,source:'rule',entry:mainE,suggestions:scored.slice(1,4),also:alsoList};
+ }
+ return{intent:'fallback',confidence:scored.length?Math.min(1,scored[0].s/3):0,score:scored.length?scored[0].s:0,source:'fallback',suggestions:scored.slice(0,3)};
+}
+function matchIntent(raw){
+ var m=matchShivIntent(raw);
+ if(!m||m.intent==='fallback')return{id:'fallback',score:m?m.score:0,suggestions:m?(m.suggestions||[]):[],sensitive:!!(m&&m.sensitive)}; /* v8.6.26: sensitive fallbacks stay rule-only in the UI chain */
+ var out={id:m.intent,score:m.score};
+ if(m.entry)out.entry=m.entry;
+ if(m.also)out.also=m.also;
+ if(m.suggestions)out.suggestions=m.suggestions;
+ if(m.zone)out.zone=m.zone;
+ if(m.demo)out.demo=m.demo;
+ return out;
+}
+if(typeof window!=='undefined'){window.ShivMatcher={match:matchShivIntent,matchIntent:matchIntent};}
 
 /* ================= DOM ================= */
 var SHIV_PAGE=!!document.getElementById('shiv-page')||/shiv\.html/.test(location.pathname);
@@ -777,7 +2217,7 @@ var GESTURE_MAP={
  "demoHow":"point",
  "greeting":"wave","who":"wave","background":"present","education":"point",
  "experience":"point","kochar":"point","selfemployed":"point","youthcapital":"point",
- "vidyut":"point","projects":"present",
+ "vidyut":"point","projects":"present","client.asn":"present",
  "demo.echo":"point","demo.seo":"point","demo.phishing":"point","demo.social":"point",
  "demo.crm":"point","demo.workflow":"point","demo.roi":"point","demo.copilot":"point",
  "demo.soc":"point","demo.atlas":"celebrate","demoTech":"point","roles":"present",
@@ -890,7 +2330,9 @@ function answerFor(m){
  if(e.id==='theme')acts=[{label:'act.toggleTheme',fn:'theme'}];
  if(e.id==='language')acts=[{label:'act.switchLang',fn:'lang'}];
  if(e.zone&&!e.demo)acts.push({label:'act.goZone',zone:e.zone});
- return{text:t(e.a),key:e.a,actions:expandActions(acts),entry:e};
+ /* v8.5.1 multi-part: offer the other asked topics as tappable chips */
+ var alsoChips=(m.also||[]).map(function(a){return{label:'chip.who',fn:'ask',q:a.entry.p[0],rawLabel:a.entry.p[0]};});
+ return{text:t(e.a),key:e.a,actions:expandActions(acts),entry:e,suggestions:alsoChips.length?alsoChips:undefined};
 }
 function ask(raw,fromChip,opts){
  var q=String(raw||'').trim().slice(0,300);if(!q)return Promise.resolve(null); /* cap: matcher cost bounded */
@@ -903,12 +2345,56 @@ function ask(raw,fromChip,opts){
  var delay=reduced?60:(state.voiceOn?160+Math.random()*120:550+Math.random()*350);
  return new Promise(function(resolve){
   setTimeout(function(){
-   typing.remove();
    var m=matchIntent(q);
-   var ans=answerFor(m);
+   /* v8.6.2 (R2, trust threshold): rule answers are trusted only at
+      score>=1.5 (phrase match). A sub-1.5 non-fallback match is a
+      low-confidence token guess — it routes to the AI layer as a miss,
+      and if AI returns nothing the honest fallback shows instead of the
+      low-confidence rule answer. Zero-suggestion guard fallbacks
+      (general knowledge / creative requests) stay rule-only. */
+   var lowTrust=m.id!=='fallback'&&m.id!=='nav'&&m.id!=='navhref'&&m.id!=='followup'&&(m.score||0)<1.5;
+   if(lowTrust){
+    var fb={id:'fallback',score:m.score,suggestions:m.suggestions||[]};
+    if(window.ShivAI&&ShivAI.enabled()){
+     ShivAI.ask(q,lang).then(function(aiText){
+      typing.remove();
+      if(aiText){var aiAns2=answerFor(fb);aiAns2.text=aiText;aiAns2.key=null;finish(fb,aiAns2,'ai');}
+      else{finish(fb,answerFor(fb),'fallback');}
+     });
+     return;
+    }
+    typing.remove();
+    finish(fb,answerFor(fb),'fallback');
+    return;
+   }
+   /* Shiv AI chain (v8.6.26 user pivot): trusted rule answers first;
+      every unexpected question goes to the Gemini proxy for a grounded
+      AI answer; only a proxy failure/timeout/rate-limit shows the
+      beyond-reach line + chips. Sensitive-document fallbacks are the
+      one rule-only class (never sent to the AI layer). */
+   var isGuardFallback=m.id==='fallback'&&!!m.sensitive;
+   if(m.id==='fallback'&&!isGuardFallback&&window.ShivAI&&ShivAI.enabled()){
+    ShivAI.ask(q,lang).then(function(aiText){
+     typing.remove();
+     if(aiText){
+      var aiAns=answerFor(m);aiAns.text=aiText;aiAns.key=null;
+      finish(m,aiAns,'ai');
+     }else{
+      finish(m,answerFor(m),m.id);
+     }
+    });
+    return;
+   }
+   typing.remove();
+   finish(m,answerFor(m),m.id);
+   function finish(m,ans,intentId){
    if(m.entry&&m.entry.demo)state.lastDemo=m.entry.demo;
    if(m.id==='followup')state.lastDemo=m.demo;
-   state.lastIntent=m.id;
+   state.lastIntent=intentId;
+   /* Rule answers are NOT noted into AI history: profile-bound rule
+      exchanges make the model deflect situational questions (live-
+      verified 18 Dec). ShivAI.ask() notes AI exchanges itself, so
+      AI follow-ups keep context. */
    var msg=addMsg(ans.text,'bot',ans.actions,ans.key?{key:ans.key,suffix:ans.suffix||'',prefixKey:(hire.mock&&m.id!=='fallback')?'h.mockPrefix':''}:null);
    if(ans.suggestions&&ans.suggestions.length){
     var row=el('div','shiv-actions');var lab=el('span','shiv-suggest-lab',t('ui.suggest'));msg.appendChild(lab);
@@ -923,7 +2409,9 @@ function ask(raw,fromChip,opts){
     msg.appendChild(frow);
    }
    if(ans.zone&&!SHIV_PAGE)moveToZone(ans.zone,true);
-   if(state.voiceOn){
+   /* AI answers are text-only even if voice is re-enabled later:
+      recorded clips only, never TTS (standing voice rule). */
+   if(state.voiceOn&&intentId!=='ai'){
     var clipKey=INTENT_CLIPS[m.id];
     if(m.id==='fallback')playClip('fallback');
     else if(clipKey)playClip(clipKey);
@@ -931,11 +2419,13 @@ function ask(raw,fromChip,opts){
    }else if(lang==='ja'){gentleNod();} /* JA text-only: keep intent gesture + nod */
    /* EN text-only (incl. VOICE_ENABLED=false): intent gesture already played
       via gestureForIntent and expires to idle — no point override, no speak */
-   resolve({intent:m.id,answer:ans.text,actions:ans.actions});
+   resolve({intent:intentId,answer:ans.text,actions:ans.actions});
+   }
   },delay);
  });
 }
 form.addEventListener('submit',function(ev){ev.preventDefault();unlockAudio();ask(input.value,true);});
+if(window.ShivAI)ShivAI.attachNote(panel,lang); /* AI honesty note (only renders when AI_ENABLED) */
 var _suppressGreeting=false;
 function goShivPage(q){
  var url='shiv.html'+(q?'?q='+encodeURIComponent(q):'');
@@ -1771,8 +3261,8 @@ function staticFallbackShiv(){
   if(!_c){canvasHost.textContent='';_c=document.createElement('canvas');_c.width=100;_c.height=180;_c.style.width='100%';_c.style.height='100%';_c.setAttribute('aria-hidden','true');canvasHost.appendChild(_c);}
   var _im=new Image();
   _im.onload=function(){try{var _x=_c.getContext('2d');if(_x)_x.drawImage(_im,0,0,100,180,0,0,100,180);}catch(e){}};
-  _im.onerror=function(){var _p=new Image();_p.onload=function(){try{var _x=_c.getContext('2d');if(_x)_x.drawImage(_p,0,0,_p.width,_p.height,0,0,100,180);}catch(e){}};_p.src='assets/shiv-app/sprites/poster.webp?v=19';};
-  _im.src='assets/shiv-app/sprites/idle.webp?v=19';
+  _im.onerror=function(){var _p=new Image();_p.onload=function(){try{var _x=_c.getContext('2d');if(_x)_x.drawImage(_p,0,0,_p.width,_p.height,0,0,100,180);}catch(e){}};_p.src='assets/shiv-app/sprites/poster.webp?v=51';};
+  _im.src='assets/shiv-app/sprites/idle.webp?v=51';
   webglStatus='static-fallback';
  }catch(e){}
 }
@@ -1885,7 +3375,7 @@ function ensureAnalyser(audio){
 var clipEnvelopes=null,currentClipKey=null;
 function loadEnvelopes(){
  if(clipEnvelopes||typeof fetch!=='function')return;
- try{fetch('assets/voice/envelopes.json?v=19').then(function(r){return r.json();}).then(function(j){
+ try{fetch('assets/voice/envelopes.json?v=51').then(function(r){return r.json();}).then(function(j){
   /* S2: keep only arrays of finite numbers, clamped 0..1 */
   var clean=Object.create(null);
   if(j&&typeof j==='object'){Object.keys(j).forEach(function(k){if(Array.isArray(j[k]))clean[k]=j[k].map(function(v){v=+v;return isFinite(v)?Math.max(0,Math.min(1,v)):0;});});}
