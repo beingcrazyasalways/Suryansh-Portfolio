@@ -1,4 +1,4 @@
-/* Globe hero v8.7 — Orbit-type CSS-3D project globe.
+/* Globe hero v8.8 — denser Orbit-type CSS-3D project globe (34/21/13 tiles).
    CSP-safe: DOM + CSSOM only (no inline style attributes, no eval).
    i18n: static copy via data-i18n; dive copy via AtlasI18n.t('proj.<slug>.*')
    with EN fallbacks so the hero works even if i18n.js is delayed.
@@ -75,12 +75,14 @@ function buildArt(p){
   var wrap=document.createElement('div');wrap.appendChild(art);wrap.appendChild(lab);
   return wrap;
 }
-var RINGS_FULL=[[-58,4],[-30,7],[0,9],[30,7],[58,4]];
-var RINGS_MOB=[[-48,3],[0,6],[48,3]];
-var tiles=[],ry=-18,rx=10,vry=0,vrx=0,auto=reduced?0:5.2,diving=false,R=260,mobile=false,focusIdx=0,visible=true;
+var RINGS_FULL=[[-66,3],[-42,6],[-16,8],[10,8],[36,6],[62,3]];
+var RINGS_TAB=[[-50,3],[-22,5],[4,6],[30,5],[56,2]];
+var RINGS_MOB=[[-48,3],[-16,4],[16,4],[48,2]];
+var tiles=[],ry=-18,rx=10,vry=0,vrx=0,auto=reduced?0:6,diving=false,R=260,mode='full',focusIdx=0,visible=true;
+function pickMode(){var w=window.innerWidth;return w<=640?'mob':(w<=1100?'tab':'full');}
 function build(){
   globe.textContent='';tiles=[];
-  var rings=mobile?RINGS_MOB:RINGS_FULL,pi=0;
+  var rings=mode==='mob'?RINGS_MOB:(mode==='tab'?RINGS_TAB:RINGS_FULL),pi=0;
   rings.forEach(function(rg){
     var lat=rg[0],n=rg[1];
     for(var i=0;i<n;i++){
@@ -91,23 +93,24 @@ function build(){
       el.appendChild(buildArt(p));
       (function(proj,lo,la){el.addEventListener('click',function(){openDive(proj,lo,la);});})(p,lon,lat);
       globe.appendChild(el);
-      tiles.push({el:el,lon:lon,lat:lat,proj:p,idx:P.indexOf(p)});
+      tiles.push({el:el,lon:lon,lat:lat,ringN:n,proj:p,idx:P.indexOf(p)});
     }
   });
   place();
 }
 function place(){
   var W=stage.clientWidth;if(!W)return;
-  R=W*0.44;
+  R=W*0.45;
   tiles.forEach(function(tl){
     var cosLat=Math.cos(tl.lat*Math.PI/180);
-    var ringN=mobile?(tl.lat===0?6:3):(Math.abs(tl.lat)>40?4:(tl.lat===0?9:7));
-    var w=Math.max(52,(2*Math.PI*R*cosLat/ringN)*(mobile?0.62:0.84));
-    if(mobile)w=Math.min(w,122);
-    var h=w*(mobile?0.60:0.72);
+    var fill=mode==='mob'?0.66:(mode==='tab'?0.78:0.82);
+    var w=Math.max(48,(2*Math.PI*R*cosLat/tl.ringN)*fill);
+    if(mode==='mob')w=Math.min(w,122);
+    var h=w*(mode==='mob'?0.60:0.72);
     tl.el.style.width=w+'px';tl.el.style.height=h+'px';
     tl.el.style.margin=(-h/2)+'px 0 0 '+(-w/2)+'px';
-    tl.el.style.transform='rotateY('+tl.lon+'deg) rotateX('+(-tl.lat)+'deg) translateZ('+R+'px)';
+    tl.base='rotateY('+tl.lon+'deg) rotateX('+(-tl.lat)+'deg) translateZ('+R+'px)';
+    tl.el.style.transform=tl.base;
   });
 }
 function facing(tl){
@@ -120,7 +123,9 @@ function draw(){
   var best=-2,bestT=null;
   tiles.forEach(function(tl){
     var f=facing(tl);
-    tl.el.style.opacity=(f<=0?0:Math.min(1,0.18+0.82*f)).toFixed(3);
+    tl.el.style.opacity=(f<=0?0:Math.min(1,0.14+0.86*f)).toFixed(3);
+    if(tl.base)tl.el.style.transform=tl.base+' scale('+(0.82+0.26*Math.max(0,f)).toFixed(3)+')';
+    tl.el.style.filter='brightness('+(0.62+0.5*Math.max(0,f)).toFixed(3)+') saturate('+(0.75+0.35*Math.max(0,f)).toFixed(3)+')';
     tl.el.style.pointerEvents=f>0.45?'auto':'none';
     tl.el.tabIndex=f>0.45?0:-1;
     if(f>best){best=f;bestT=tl;}
@@ -196,15 +201,15 @@ document.addEventListener('keydown',function(e){
   }
 });
 function relayout(){
-  var m=window.innerWidth<=640;
-  if(m!==mobile){mobile=m;build();}
+  var m=pickMode();
+  if(m!==mode){mode=m;build();}
   place();draw();
 }
 if('ResizeObserver' in window)new ResizeObserver(relayout).observe(stage);
 if('IntersectionObserver' in window)new IntersectionObserver(function(es){visible=es[0].isIntersecting;}).observe(stage);
 window.addEventListener('resize',relayout);
 if(window.AtlasI18n&&window.AtlasI18n.onChange){window.AtlasI18n.onChange(function(){if(openProj)fillDive(openProj);});}
-mobile=window.innerWidth<=640;
+mode=pickMode();
 build();draw();
 if(!reduced)requestAnimationFrame(loop);
 })();
