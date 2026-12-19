@@ -356,15 +356,19 @@ var ring=document.getElementById('cursorRing');if(ring){ring.hidden=false;docume
  function loadScript(src,timeoutMs){return new Promise(function(res,rej){var sc=document.createElement('script');sc.src=src;sc.defer=true;var done=false;var to=setTimeout(function(){if(!done){done=true;rej(new Error('timeout '+src));}},timeoutMs||8000);sc.onload=function(){if(!done){done=true;clearTimeout(to);res(true);}};sc.onerror=function(){if(!done){done=true;clearTimeout(to);rej(new Error('script '+src));}};document.body.appendChild(sc);});}
  function loadShiv(openOnLoad){
   if(window.Shiv){state.loaded=true;document.documentElement.classList.add('shiv-loaded');if(pill)pill.remove();if(openOnLoad)window.Shiv.openChat();return Promise.resolve(true);} /* shiv.html loads shiv.js directly */
+  if(document.querySelector('script[src*="shiv.js"]')){ /* page loads shiv.js itself (shiv.html): wait for it, never inject a second copy (duplicate-widget bug) */
+   state.loading=true;if(openOnLoad)window.__shivOpenOnLoad=true;
+   return new Promise(function(res){var tries=0;var iv=setInterval(function(){tries++;if(window.Shiv){clearInterval(iv);state.loaded=true;state.loading=false;document.documentElement.classList.add('shiv-loaded');if(pill)pill.remove();if(openOnLoad)window.Shiv.openChat();res(true);}else if(tries>80){clearInterval(iv);state.loading=false;state.error='shiv.js tag present but Shiv never booted';setPill('paused');res(false);}},100);});
+  }
   if(state.loaded){if(openOnLoad&&window.Shiv)window.Shiv.openChat();return Promise.resolve(true);}
   if(state.loading)return Promise.resolve(false);
   state.loading=true;state.error=null;setPill('loading');
   if(openOnLoad)window.__shivOpenOnLoad=true;
-  return loadStyle('shiv.css?v=59').catch(function(){return true;})
+  return loadStyle('shiv.css?v=60').catch(function(){return true;})
    .then(function(){if(document.getElementById('hero-canvas'))return loadScript('hero.js?v=59',4000).catch(function(){return true;});return true;})
    .then(function(){return loadScript('assets/shiv-app/shiv-engine.js?v=59',8000);})
    .then(function(){return loadScript('shiv-ai-client.js?v=59',4000).catch(function(){return true;});}) /* Shiv AI client (Gemini fallback); failure = rule-only chat */
-   .then(function(){return loadScript('shiv.js?v=59',8000);})
+   .then(function(){return loadScript('shiv.js?v=60',8000);})
    .then(function(){state.loaded=true;state.loading=false;document.documentElement.classList.add('shiv-loaded');if(pill)pill.remove();return true;})
    .catch(function(e){state.loading=false;state.error=String(e&&e.message||e);setPill('paused');return false;});
  }
