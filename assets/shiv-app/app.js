@@ -16,7 +16,7 @@ var engine = ShivEngine.create(document.getElementById('shivCanvas'), {
 });
 if (mq.addEventListener) mq.addEventListener('change', function (e) { engine.setReduced(e.matches); });
 var msgs = document.getElementById('msgs');
-function add(text, who) { var d = document.createElement('div'); d.className = 'm ' + who; d.textContent = text; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; requestAnimationFrame(function () { msgs.scrollTop = msgs.scrollHeight; }); return d; }
+function add(text, who, meta) { var mid = (meta && meta.mid) || newMid(); var existing = msgs.querySelector('[data-mid="' + mid + '"]'); if (existing) return existing; var d = document.createElement('div'); d.className = 'm ' + who; d.setAttribute('data-mid', mid); d.textContent = text; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; requestAnimationFrame(function () { msgs.scrollTop = msgs.scrollHeight; }); if (!(meta && meta.noPersist)) recordMsg({ id: mid, who: who, text: text, ts: (meta && meta.ts) || Date.now() }); return d; }
 function addLinks(parent, links) {
   if (!links || !links.length) return;
   var row = document.createElement('div');
@@ -54,6 +54,7 @@ var T = {
     greet: "Hi! I'm Suryansh — well, Shiv, my virtual self. Ask me anything about my work!",
     fallback: "That's beyond my reach right now.", /* v8.6.24 (user pivot): unexpected questions get the beyond-reach line + suggestion chips */
     thinking: 'Shiv is thinking…',
+    draftRestored: 'Draft restored', restoredDivider: 'Conversation restored', resendAsk: "That one didn't finish — ask again?", resendBtn: 'Ask again', newChat: 'New chat',
     chips: [{ label: 'Who are you?', q: 'who are you' }, { label: 'Show me projects', q: 'show me projects' }, { label: 'Are you available to hire?', q: 'are you available to hire' }, { label: 'Download CV', q: 'download cv' }],
     act: { cv: 'Download CV', cvJa: 'Japanese CV （履歴書）', whatsapp: 'WhatsApp', email: 'Email', github: 'GitHub', linkedin: 'LinkedIn', demo: 'Open demo', hire: 'Hiring page', asn: 'Open live site' }
   },
@@ -61,6 +62,7 @@ var T = {
     greet: 'こんにちは！スーリヤンシュです——シヴ、私のバーチャルな分身です。仕事について何でも聞いてください！',
     fallback: 'それは今の私の範囲を超えています。', /* v8.6.24 (user pivot): JA beyond-reach line */
     thinking: 'シヴが考えています…',
+    draftRestored: '下書きを復元しました', restoredDivider: '会話を復元しました', resendAsk: '前回の質問が完了しませんでした。もう一度聞きますか？', resendBtn: 'もう一度聞く', newChat: '新しいチャット',
     chips: [{ label: 'あなたは誰ですか', q: 'あなたは誰ですか' }, { label: 'プロジェクトを見せて', q: 'プロジェクトを見せて' }, { label: '採用できますか', q: 'いつ入社できますか' }, { label: '履歴書をダウンロード', q: '履歴書を送って' }],
     act: { cv: 'CVをダウンロード', cvJa: '履歴書（日本語）', whatsapp: 'WhatsApp', email: 'メール', github: 'GitHub', linkedin: 'LinkedIn', demo: 'デモを開く', hire: '採用ページ', asn: 'ライブサイトを開く' }
   }
@@ -1602,12 +1604,14 @@ function gestureFor(id, g) {
     setTimeout(function () { engine.setState('idle'); }, 1800);
   }, 500);
 }
-function askShiv(text) {
+function askShiv(text, opts) {
   text = String(text || '').trim().slice(0, 300); if (!text) return;
   if (isCJK(text)) lang = 'ja'; /* answer Japanese questions in Japanese */
-  add(text, 'me');
+  var _mid = (opts && opts.mid) || newMid();
+  clearPending(); setPending(_mid, text); /* kill-mid-send: pending recorded BEFORE the request resolves */
+  if (!(opts && opts.skipUserEcho)) add(text, 'me', { mid: _mid });
   var m = matchIntent(text);
-  var typing = add(tr().thinking, 'bot');
+  var typing = add(tr().thinking, 'bot', { noPersist: true });
   setTimeout(function () {
     var bubble;
     /* v8.6.2 (R2, trust threshold, mirrors shiv.js): sub-1.5 non-fallback
@@ -1620,6 +1624,7 @@ function askShiv(text) {
         ShivAI.ask(text, lang).then(function (aiText) {
           typing.remove();
           if (aiText) {
+            clearPending();
             bubble = add(aiText, 'bot');
             addLinks(bubble, actLinks(['email', 'whatsapp']));
             var sugAi = (m.suggestions || []).filter(function (s) { return s.s >= 0.25; }).slice(0, 3);
@@ -1637,6 +1642,7 @@ function askShiv(text) {
     }
     typing.remove();
     function renderRuleFallback() {
+      clearPending();
       bubble = add(tr().fallback, 'bot');
       addLinks(bubble, actLinks(['email', 'whatsapp']));
       /* v8.5.1: name the 3 closest topics as tappable suggestions */
@@ -1645,6 +1651,7 @@ function askShiv(text) {
       else addChips(bubble, tr().chips);
       gestureFor('fallback', 'think');
     }
+    clearPending();
     if (m.id === 'language') lang = (lang === 'ja' ? 'en' : 'ja');
     /* Rule answers are NOT noted into AI history (see shiv.js note);
        ShivAI.ask() notes AI exchanges itself. */
@@ -1658,12 +1665,88 @@ document.getElementById('askForm').addEventListener('submit', function (ev) {
   ev.preventDefault();
   var q = document.getElementById('q');
   var text = q.value.trim().slice(0, 300); if (!text) return;
-  q.value = '';
+  q.value = ''; clearDraft();
   askShiv(text);
 });
+
+/* ================= Chat persistence (Real-Life fix, 19 Dec 2026) =================
+   Mirrors shiv.js: draft autosave/restore, conversation persistence,
+   kill-mid-send reconciliation, duplicate-render guard. Class-based UI on
+   existing tokens: .shiv-draft-note, .shiv-resend-chip,
+   .shiv-restored-divider, .shiv-newchat-chip. Storage failures degrade
+   silently to pre-fix behaviour. */
+var CK = 'shiv-chat-v1:app:';
+var _midSeq = 0;
+function newMid() { return 'm' + Date.now().toString(36) + '-' + (++_midSeq) + '-' + Math.floor(Math.random() * 1e6).toString(36); }
+function cstore(k, v) { try { if (v === undefined) { var s = localStorage.getItem(CK + k); return s ? JSON.parse(s) : null; } if (v === null) { localStorage.removeItem(CK + k); return null; } localStorage.setItem(CK + k, JSON.stringify(v)); return v; } catch (e) { return null; } }
+var chatHist = [];
+function recordMsg(rec) {
+  for (var i = 0; i < chatHist.length; i++) { if (chatHist[i].id === rec.id) return; }
+  chatHist.push(rec);
+  if (chatHist.length > 50) chatHist = chatHist.slice(chatHist.length - 50);
+  cstore('history', { v: 1, msgs: chatHist });
+}
+function clearPending() { cstore('pending', null); var r = msgs.querySelector('.shiv-resend-row'); if (r) r.remove(); }
+function setPending(mid, q) { cstore('pending', { v: 1, id: mid, q: q, ts: Date.now() }); }
+var qInput = document.getElementById('q');
+var draftNote = document.createElement('div'); draftNote.className = 'shiv-draft-note'; draftNote.hidden = true; draftNote.setAttribute('role', 'status');
+msgs.parentElement.insertBefore(draftNote, document.getElementById('askForm'));
+function clearDraft() { cstore('draft', null); draftNote.hidden = true; }
+var _draftTimer = null;
+function saveDraft() { cstore('draft', { v: 1, text: qInput.value, ts: Date.now() }); }
+qInput.addEventListener('input', function () { if (!draftNote.hidden && qInput.value) draftNote.hidden = true; if (_draftTimer) clearTimeout(_draftTimer); _draftTimer = setTimeout(saveDraft, 250); });
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') saveDraft(); });
+window.addEventListener('pagehide', saveDraft);
+var chatTools = document.createElement('div'); chatTools.className = 'shiv-chat-tools';
+var newChatBtn = document.createElement('button'); newChatBtn.type = 'button'; newChatBtn.className = 'shiv-newchat-chip';
+newChatBtn.addEventListener('click', function () {
+  cstore('history', null); cstore('pending', null); clearDraft(); chatHist = []; qInput.value = '';
+  msgs.textContent = '';
+  add(tr().greet, 'bot', { noPersist: true });
+  qInput.focus();
+});
+chatTools.appendChild(newChatBtn);
+msgs.parentElement.insertBefore(chatTools, document.getElementById('askForm'));
+function syncPersistText() {
+  draftNote.textContent = tr().draftRestored; newChatBtn.textContent = tr().newChat;
+  var rb = msgs.querySelector('.shiv-resend-btn'); if (rb) rb.textContent = tr().resendBtn;
+  var rt = msgs.querySelector('.shiv-resend-text'); if (rt) rt.textContent = tr().resendAsk;
+  var dv = msgs.querySelector('.shiv-restored-divider'); if (dv) dv.textContent = tr().restoredDivider;
+}
+function restoreChat() {
+  var saved = cstore('history');
+  var savedMsgs = (saved && saved.v === 1 && Array.isArray(saved.msgs)) ? saved.msgs : [];
+  if (savedMsgs.length) {
+    var greetEl = msgs.querySelector('.m.bot'); if (greetEl) greetEl.remove(); /* greetings only on true first visit */
+    var dv = document.createElement('div'); dv.className = 'shiv-restored-divider'; dv.setAttribute('role', 'status'); dv.textContent = tr().restoredDivider; msgs.appendChild(dv);
+    savedMsgs.forEach(function (rec) {
+      if (!rec || !rec.id || !rec.text) return;
+      add(rec.text, rec.who === 'me' ? 'me' : 'bot', { mid: rec.id, ts: rec.ts });
+    });
+  }
+  var draft = cstore('draft');
+  if (draft && draft.text) { qInput.value = draft.text; draftNote.hidden = false; }
+  var pend = cstore('pending');
+  if (pend && pend.id && pend.q) {
+    var answered = false, seenQ = false;
+    for (var i = 0; i < chatHist.length; i++) { if (chatHist[i].id === pend.id) seenQ = true; else if (seenQ && chatHist[i].who === 'bot') { answered = true; break; } }
+    if (answered) { cstore('pending', null); }
+    else {
+      if (!seenQ) add(pend.q, 'me', { mid: pend.id, ts: pend.ts });
+      var row = document.createElement('div'); row.className = 'shiv-resend-row';
+      var rt = document.createElement('span'); rt.className = 'shiv-resend-text'; rt.textContent = tr().resendAsk;
+      var rb = document.createElement('button'); rb.type = 'button'; rb.className = 'shiv-resend-chip shiv-resend-btn'; rb.textContent = tr().resendBtn;
+      rb.addEventListener('click', function () { row.remove(); askShiv(pend.q, { skipUserEcho: true, mid: pend.id }); });
+      row.appendChild(rt); row.appendChild(rb); msgs.appendChild(row); msgs.scrollTop = msgs.scrollHeight;
+    }
+  }
+  syncPersistText();
+}
+restoreChat();
+
 /* Localise the opening line + input hint when JA is active. */
 if (lang === 'ja') {
-  var first = msgs.querySelector('.m.bot'); if (first) first.textContent = T.ja.greet;
+  var first = msgs.querySelector('.m.bot'); if (first && !chatHist.length) first.textContent = T.ja.greet;
   var qEl = document.getElementById('q'); if (qEl) qEl.placeholder = 'プロジェクト、スキル、職務経験について聞いてください…';
 }
 if (window.ShivAI) ShivAI.attachNote(msgs.parentElement, lang); /* AI honesty note (only renders when AI_ENABLED) */
