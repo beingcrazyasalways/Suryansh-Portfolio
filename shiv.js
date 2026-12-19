@@ -4,6 +4,7 @@
    CSP-safe: no inline handlers/styles; all text rendered via textContent. */
 (function(){
 "use strict";
+if(window.__shivBooted)return;window.__shivBooted=true; /* duplicate-render guard: shiv.html loads shiv.js directly AND main.js loader may inject it again — boot once only */
 var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(window.matchMedia){try{window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',function(e){reduced=e.matches;_lastSpriteSig='';if(spriteEngine)spriteEngine.setReduced(reduced);});}catch(e){}}
 var isMobile=function(){return window.innerWidth<=700;};
@@ -17,6 +18,7 @@ en:{
  'ui.tapToTalk':'Tap Shiv to talk','ui.stageImg':"Shiv, Suryansh's animated virtual self",
  'ui.greet':"Hi! I'm Suryansh — well, Shiv, my virtual self. Ask me anything about my work!",
  'ui.greetSub':"I can talk about my projects, skills and experience — or walk you around the Atlas. Type your question below.",
+ 'ui.draftRestored':'Draft restored','ui.restoredDivider':'Conversation restored','ui.resendAsk':"That one didn't finish — ask again?",'ui.resendBtn':'Ask again','ui.newChat':'New chat',
  'ui.note':"I'm Shiv — my virtual self, scripted from my verified CV facts. For anything else, talk to the real me on email.",
  'ui.privacy':"Shiv answers in text with gestures. Shiv stores no audio.",
  'ui.voiceOn':'Voice: On','ui.voiceOff':'Voice: Off','ui.modeText':'Chat mode','ui.musicOn':'Background music on','ui.musicOff':'Background music off','ui.music':'Music','ui.modeVoice':'Voice mode','ui.modeHint':'Type your question — Shiv answers in text with gestures.','ui.modeTextNote':'Chat mode: silent, typing only.','ui.voiceHint':'Voice mode is on — tap the mic to speak. Shiv answers in my own recorded voice; questions without a recording get a text answer.','ui.silentTip':'Tip: if you can\u2019t hear Shiv, check your device isn\u2019t on silent.','ui.voiceInputUnsupported':'Voice input isn\u2019t supported in this browser — type your question and Shiv will still answer out loud.','ui.voiceOutputUnsupported':'Spoken answers aren\u2019t available in this browser, so Shiv will reply in text.','ui.audioRetry':'Sound couldn\u2019t start in this browser. Tap retry to enable Shiv\u2019s voice.','ui.retry':'Retry sound','ui.musicTitle':'Background music','ui.mic':'Voice input','ui.listening':'Listening… speak now',
@@ -169,6 +171,7 @@ ja:{
  'ui.tapToTalk':'シヴをタップして話そう','ui.stageImg':'スーリヤンシュのバーチャル版、シヴ',
  'ui.greet':'こんにちは！スーリヤンシュです——シヴ、私のバーチャルな分身です。私の仕事について何でも聞いてください！',
  'ui.greetSub':'プロジェクト、スキル、職務経験についてお答えできます。アトラスの案内もお任せください。下に入力してください。',
+ 'ui.draftRestored':'下書きを復元しました','ui.restoredDivider':'会話を復元しました','ui.resendAsk':'前回の質問が完了しませんでした。もう一度聞きますか？','ui.resendBtn':'もう一度聞く','ui.newChat':'新しいチャット',
  'ui.note':"私はシヴ、私のバーチャルな分身で、確認済みのCV情報に基づいて作られています。その他のご質問はメールでどうぞ。",
  'ui.privacy':"テキストとジェスチャーでお答えします。シヴは音声を保存しません。",
  'ui.voiceOn':'音声：オン','ui.voiceOff':'音声：オフ','ui.modeText':'チャットモード','ui.musicOn':'BGM オン','ui.musicOff':'BGM オフ','ui.music':'音楽','ui.modeVoice':'音声モード','ui.modeHint':'質問を入力してください。シヴはテキストとジェスチャーで答えます。','ui.modeTextNote':'チャットモード：無音、入力のみです。','ui.voiceHint':'音声モードがオンです。マイクをタップして話してください。日本語ではテキストでお答えします。','ui.silentTip':'ヒント：シヴの声が聞こえない場合は、端末が消音になっていないか確認してください。','ui.voiceInputUnsupported':'このブラウザでは音声入力に対応していません。質問を入力してください。テキストでお答えします。','ui.voiceOutputUnsupported':'このブラウザでは音声での回答に対応していないため、シヴはテキストでお答えします。','ui.audioRetry':'このブラウザで音声を開始できませんでした。再試行をタップしてシヴの声を有効にしてください。','ui.retry':'音声を再試行','ui.musicTitle':'BGM','ui.mic':'音声入力','ui.listening':'聞き取り中…話してください',
@@ -2074,6 +2077,7 @@ function renderAllText(){
  canvasHost.setAttribute('aria-label',SHIV_PAGE?t('ui.stageImg'):t('ui.openChat'));avatarBtn.setAttribute('aria-label',t('ui.openChat'));
  if(state.speaking)speakStatus.textContent=t('ui.speaking');else speakStatus.textContent='';
  chatPill.textContent=t('ui.chat');reopenBtn.textContent='✦ '+t('ui.reopen');
+ if(typeof syncPersistText==='function')syncPersistText(); /* persistence UI strings follow language */
  listenNote.textContent=t('ui.listening');
  modeTextLbl.textContent=' '+t('ui.modeText');modeVoiceLbl.textContent=' '+t('ui.modeVoice');
  retryBtn.textContent=t('ui.retryVoice');audioErrorText.textContent=t('ui.audioRetry');
@@ -2097,7 +2101,9 @@ function cvActions(){var en={label:'act.cvEn',href:'resume.pdf',dl:1},ja={label:
 function expandActions(actions){var out=[],seen={};function push(a){if(!a)return;var k=(a.label||'')+'|'+(a.href||'')+'|'+(a.fn||'')+'|'+(a.zone||'')+'|'+(a.q||'');if(seen[k])return;seen[k]=1;out.push(a);}(actions||[]).forEach(function(a){if(a&&a.href==='resume.pdf'&&a.label!=='act.cvEn'&&a.label!=='act.cvJa'){cvActions().forEach(push);}else push(a);});return out;}
 function addMsg(text,who,actions,meta){
  actions=expandActions(actions);
- var m=el('div','shiv-msg '+who);var tn=document.createTextNode(text);m.appendChild(tn);
+ var mid=(meta&&meta.mid)||newMid();
+ if(log.querySelector('[data-mid="'+mid+'"]'))return log.querySelector('[data-mid="'+mid+'"]'); /* duplicate-render guard: one bubble per message id */
+ var m=el('div','shiv-msg '+who);m.setAttribute('data-mid',mid);var tn=document.createTextNode(text);m.appendChild(tn);
  if(who==='bot'&&meta&&meta.key){m._shivMeta=meta;m._shivTextNode=tn;}
  if(actions&&actions.length){var row=el('div','shiv-actions');actions.forEach(function(a){
   var b;
@@ -2105,7 +2111,9 @@ function addMsg(text,who,actions,meta){
   else{b=el('button','shiv-act',t(a.label));b.type='button';b.addEventListener('click',function(){doAction(a);});}
   if(a.label)b.setAttribute('data-i18n-label',a.label);
   row.appendChild(b);});m.appendChild(row);}
- log.appendChild(m);scrollLog(who==='user');return m;
+ log.appendChild(m);scrollLog(who==='user');
+ if(!(meta&&meta.noPersist))recordMsg({id:mid,who:who,text:text,ts:(meta&&meta.ts)||Date.now(),key:(meta&&meta.key)||null,vars:(meta&&meta.vars)||null,suffix:(meta&&meta.suffix)||'',prefixKey:(meta&&meta.prefixKey)||'',actions:actions||null});
+ return m;
 }
 function rerenderHistory(){
  var msgs=log.querySelectorAll('.shiv-msg.bot');
@@ -2124,6 +2132,79 @@ function doAction(a){
  if(a.fn==='lang'){if(window.AtlasI18n)window.AtlasI18n.setLang(lang==='ja'?'en':'ja');return;}
 }
 function addTyping(){var m=el('div','shiv-msg bot');var tp=el('span','shiv-typing');tp.setAttribute('aria-hidden','true');tp.appendChild(el('i'));tp.appendChild(el('i'));tp.appendChild(el('i'));m.appendChild(tp);log.appendChild(m);scrollLog();return m;} /* D8: typing dots are decorative */
+
+/* ================= Chat persistence (Real-Life fix, 19 Dec 2026) =================
+   Draft autosave/restore, conversation persistence, kill-mid-send
+   reconciliation. Storage failures (private mode/quota) degrade silently
+   to the pre-fix behaviour. UI elements are class-based on existing theme
+   tokens: .shiv-draft-note, .shiv-resend-chip, .shiv-restored-divider,
+   .shiv-newchat-chip. */
+var CHAT_SURFACE=SHIV_PAGE?'page':'home';
+var CK='shiv-chat-v1:'+CHAT_SURFACE+':';
+var _midSeq=0;
+function newMid(){return 'm'+Date.now().toString(36)+'-'+(++_midSeq)+'-'+Math.floor(Math.random()*1e6).toString(36);}
+function cstore(k,v){try{if(v===undefined){var s=localStorage.getItem(CK+k);return s?JSON.parse(s):null;}if(v===null){localStorage.removeItem(CK+k);return null;}localStorage.setItem(CK+k,JSON.stringify(v));return v;}catch(e){return null;}}
+var chatHist=[];
+function recordMsg(rec){
+ for(var i=0;i<chatHist.length;i++){if(chatHist[i].id===rec.id)return;} /* idempotent */
+ chatHist.push(rec);
+ if(chatHist.length>50)chatHist=chatHist.slice(chatHist.length-50);
+ cstore('history',{v:1,msgs:chatHist});
+}
+function clearPending(){cstore('pending',null);var r=log.querySelector('.shiv-resend-row');if(r)r.remove();}
+function setPending(mid,q){cstore('pending',{v:1,id:mid,q:q,ts:Date.now()});}
+function clearDraft(){cstore('draft',null);if(draftNote)draftNote.hidden=true;}
+var draftNote=el('div','shiv-draft-note');draftNote.hidden=true;draftNote.setAttribute('role','status');
+panel.insertBefore(draftNote,form);
+var _draftTimer=null;
+function saveDraft(){try{cstore('draft',{v:1,text:input.value,ts:Date.now()});}catch(e){}}
+input.addEventListener('input',function(){if(draftNote&&!draftNote.hidden&&input.value)draftNote.hidden=true;if(_draftTimer)clearTimeout(_draftTimer);_draftTimer=setTimeout(saveDraft,250);});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')saveDraft();});
+window.addEventListener('pagehide',saveDraft);
+var chatTools=el('div','shiv-chat-tools');
+var newChatBtn=el('button','shiv-chip shiv-newchat-chip');newChatBtn.type='button';
+newChatBtn.addEventListener('click',function(){
+ cstore('history',null);cstore('pending',null);clearDraft();chatHist=[];input.value='';
+ log.textContent='';
+ addMsg(t('ui.greet'),'bot',null,{key:'ui.greet',noPersist:true});addMsg(t('ui.greetSub'),'bot',null,{key:'ui.greetSub',noPersist:true});
+ input.focus();
+});
+chatTools.appendChild(newChatBtn);
+panel.insertBefore(chatTools,chips);
+function syncPersistText(){draftNote.textContent=t('ui.draftRestored');newChatBtn.textContent=t('ui.newChat');var rb=log.querySelector('.shiv-resend-btn');if(rb)rb.textContent=t('ui.resendBtn');var rt=log.querySelector('.shiv-resend-text');if(rt)rt.textContent=t('ui.resendAsk');var dv=log.querySelector('.shiv-restored-divider');if(dv)dv.textContent=t('ui.restoredDivider');}
+function restoreChat(){
+ var saved=cstore('history');
+ var msgs=(saved&&saved.v===1&&Array.isArray(saved.msgs))?saved.msgs:[];
+ if(msgs.length){
+  var dv=el('div','shiv-restored-divider',t('ui.restoredDivider'));dv.setAttribute('role','status');log.appendChild(dv);
+  msgs.forEach(function(rec){
+   if(!rec||!rec.id||!rec.text)return;
+   var meta={mid:rec.id,ts:rec.ts,noPersist:false};
+   if(rec.key){meta.key=rec.key;meta.vars=rec.vars;meta.suffix=rec.suffix;meta.prefixKey=rec.prefixKey;}
+   addMsg(rec.text,rec.who==='user'?'user':'bot',rec.actions||null,meta);
+  });
+  rerenderHistory();
+ }
+ var draft=cstore('draft');
+ if(draft&&draft.text){input.value=draft.text;draftNote.hidden=false;}
+ var pend=cstore('pending');
+ if(pend&&pend.id&&pend.q){
+  var answered=false,seenQ=false;
+  for(var i=0;i<chatHist.length;i++){if(chatHist[i].id===pend.id)seenQ=true;else if(seenQ&&chatHist[i].who==='bot'){answered=true;break;}}
+  if(answered){cstore('pending',null);}
+  else{
+   if(!seenQ)addMsg(pend.q,'user',null,{mid:pend.id,ts:pend.ts});
+   var row=el('div','shiv-resend-row');
+   var rt=el('span','shiv-resend-text',t('ui.resendAsk'));
+   var rb=el('button','shiv-chip shiv-resend-chip shiv-resend-btn',t('ui.resendBtn'));rb.type='button';
+   rb.addEventListener('click',function(){row.remove();ask(pend.q,true,{skipUserEcho:true,mid:pend.id});});
+   row.appendChild(rt);row.appendChild(rb);log.appendChild(row);scrollLog(true);
+  }
+ }
+ syncPersistText();
+}
+restoreChat();
+
 
 /* ================= Shared audio (iOS-safe) =================
    One AudioContext for clips-analyser + music, created/resumed only
@@ -2339,7 +2420,9 @@ function ask(raw,fromChip,opts){
  if(isCJK(q)&&lang!=='ja'){if(window.AtlasI18n&&window.AtlasI18n.setLang)window.AtlasI18n.setLang('ja');else setLang('ja');} /* Japanese question -> Japanese answer + UI */
  if(state.voiceOn)unlockAudio();
  _suppressGreeting=true;openChat(true);_suppressGreeting=false;
- if(!opts||!opts.skipUserEcho)addMsg(q,'user');input.value='';
+ var _mid=(opts&&opts.mid)||newMid();
+ clearPending();setPending(_mid,q); /* kill-mid-send: pending recorded BEFORE the request resolves */
+ if(!opts||!opts.skipUserEcho)addMsg(q,'user',null,{mid:_mid});input.value='';clearDraft();
  stopSpeaking();setMode('think');
  var typing=addTyping();
  var delay=reduced?60:(state.voiceOn?160+Math.random()*120:550+Math.random()*350);
@@ -2388,6 +2471,7 @@ function ask(raw,fromChip,opts){
    typing.remove();
    finish(m,answerFor(m),m.id);
    function finish(m,ans,intentId){
+   clearPending(); /* answer landed: pending reconciled */
    if(m.entry&&m.entry.demo)state.lastDemo=m.entry.demo;
    if(m.id==='followup')state.lastDemo=m.demo;
    state.lastIntent=intentId;
@@ -2440,7 +2524,7 @@ function openChat(focus){
  stage.classList.add('talking');
  syncViewportVars();
  if(!SHIV_PAGE&&typeof moveToPanelEdge==='function')moveToPanelEdge(); /* SHIV_PAGE: stage is in-flow in the mount; translating it would clip Shiv out of the card */
- if(!log.children.length){addMsg(t('ui.greet'),'bot',null,{key:'ui.greet'});addMsg(t('ui.greetSub'),'bot',null,{key:'ui.greetSub'});if(VOICE_ENABLED&&state.chatMode==='text')addMsg(t('ui.modeHint'),'bot',null,{key:'ui.modeHint'});}
+ if(!log.children.length){addMsg(t('ui.greet'),'bot',null,{key:'ui.greet',noPersist:true});addMsg(t('ui.greetSub'),'bot',null,{key:'ui.greetSub',noPersist:true});if(VOICE_ENABLED&&state.chatMode==='text')addMsg(t('ui.modeHint'),'bot',null,{key:'ui.modeHint',noPersist:true});}
  if(focus!==false&&!isMobile())input.focus();
  scrollLog(true);
  if(wasHidden&&state.chatMode==='voice'&&!_suppressGreeting){unlockAudio();playClip('greeting',{selfTest:true});}
@@ -3277,8 +3361,7 @@ function start(){
  syncViewportVars();
  if(SHIV_PAGE){
   roam.state='page';renderStage();startFrameLoop();
-  addMsg(t('ui.greet'),'bot',null,{key:'ui.greet'});
-  addMsg(t('ui.greetSub'),'bot',null,{key:'ui.greetSub'});
+  if(!log.children.length){addMsg(t('ui.greet'),'bot',null,{key:'ui.greet',noPersist:true});addMsg(t('ui.greetSub'),'bot',null,{key:'ui.greetSub',noPersist:true});} /* greetings only on true first visit; restored history suppresses them */
   waveAnim();
   var q=null;try{q=new URLSearchParams(location.search).get('q');}catch(e){}
   if(q)setTimeout(function(){ask(q,true);},500);
