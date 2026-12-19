@@ -52,3 +52,14 @@ body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;col
 
 /* Shiv AI honesty note (rendered only when AI_ENABLED) */
 .shiv-ai-note{font-size:.75rem;line-height:1.4;opacity:.75;margin:8px 2px 0}
+
+/* Chat persistence UI (Real-Life fix, 19 Dec 2026) — existing palette only */
+.shiv-draft-note{padding:6px 12px;font-size:13px;color:#9db4d4}
+.shiv-draft-note[hidden]{display:none}
+.shiv-restored-divider{align-self:center;font-size:12px;color:#9db4d4;border:1px solid #2a3c5c;border-radius:999px;padding:3px 12px;background:#16233a}
+.shiv-resend-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;align-self:flex-start;max-width:92%}
+.shiv-resend-text{font-size:14px;color:#9db4d4}
+.shiv-resend-chip,.shiv-newchat-chip{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid #2a3c5c;background:#16233a;color:#e8eefc;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+.shiv-resend-chip{border-color:#2456c8}
+.shiv-chat-tools{display:flex;justify-content:flex-end;padding:0 12px 6px}
+@media (prefers-reduced-motion: reduce){.shiv-draft-note,.shiv-restored-divider,.shiv-resend-row{animation:none;transition:none}}
