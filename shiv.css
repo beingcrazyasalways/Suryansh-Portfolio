@@ -647,3 +647,14 @@ html.holo-hero #shiv-root:not(.panel-open) .shiv-hint-pill{opacity:0;visibility:
 
 /* Shiv AI honesty note (rendered only when AI_ENABLED) */
 .shiv-ai-note{font-size:.75rem;line-height:1.4;opacity:.75;margin:8px 2px 0}
+
+/* Chat persistence UI (Real-Life fix, 19 Dec 2026) — existing theme tokens only */
+.shiv-draft-note{padding:6px 14px;font-size:.78rem;color:var(--muted);border-top:1px solid var(--line)}
+.shiv-draft-note[hidden]{display:none}
+.shiv-restored-divider{align-self:center;font-size:.74rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--bg)}
+.shiv-resend-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;align-self:flex-start;max-width:92%}
+.shiv-resend-text{font-size:.82rem;color:var(--muted)}
+.shiv-resend-chip{border-color:var(--accent);color:var(--accent)}
+.shiv-chat-tools{display:flex;justify-content:flex-end;padding:0 14px 6px}
+.shiv-newchat-chip{font-size:.78rem;min-height:36px;padding:5px 12px}
+@media (prefers-reduced-motion: reduce){.shiv-draft-note,.shiv-restored-divider,.shiv-resend-row{animation:none;transition:none}}
