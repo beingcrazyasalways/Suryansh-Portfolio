@@ -368,7 +368,7 @@ var ring=document.getElementById('cursorRing');if(ring){ring.hidden=false;docume
    .then(function(){if(document.getElementById('hero-canvas'))return loadScript('hero.js?v=59',4000).catch(function(){return true;});return true;})
    .then(function(){return loadScript('assets/shiv-app/shiv-engine.js?v=59',8000);})
    .then(function(){return loadScript('shiv-ai-client.js?v=59',4000).catch(function(){return true;});}) /* Shiv AI client (Gemini fallback); failure = rule-only chat */
-   .then(function(){return loadScript('shiv.js?v=63',8000);})
+   .then(function(){return loadScript('shiv.js?v=64',8000);})
    .then(function(){state.loaded=true;state.loading=false;document.documentElement.classList.add('shiv-loaded');if(pill)pill.remove();return true;})
    .catch(function(e){state.loading=false;state.error=String(e&&e.message||e);setPill('paused');return false;});
  }
