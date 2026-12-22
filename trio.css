@@ -1,71 +1,201 @@
-/* Device-trio selected-work rows (Rang board 22 Dec 2026). DOM/CSS devices,
-   zero image payload, transform/opacity only. Settled poster is the default
-   paint; trio.js enhances with GSAP enter choreography. */
+/* Device-trio showcase v2 (Rang REVISION 22 Dec 16:43 + founder depth cycle).
+   One stage, three angled devices in depth; focus cycles phone -> tablet ->
+   laptop. Design canvas 390x520, scaled with container query units (1cqw =
+   3.9 design px) so proportions hold at every width. Poster = phone-front
+   settled composition; trio.js animates focus/entry/switch. Transform and
+   opacity only. No inline styles (CSP style-src 'self'). */
 .trio-head{margin-top:34px}
-.trio-row{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(18px,4vw,44px);align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}
-.trio-row:last-of-type{border-bottom:none}
-.trio-stage{position:relative;height:360px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:radial-gradient(460px 280px at 68% 26%,rgba(233,161,59,.34),transparent 70%),var(--raised);cursor:pointer;text-align:left;width:100%;padding:0;font:inherit;color:inherit;display:block}
-:root[data-theme="light"] .trio-stage{background:radial-gradient(460px 280px at 68% 26%,rgba(233,161,59,.42),transparent 70%),#F6EEDC}
+.trio-show{max-width:741px;margin:0 auto}
+.trio-stage{position:relative;aspect-ratio:390/520;container-type:inline-size;overflow:hidden;
+  border:1px solid var(--line);border-radius:20px;cursor:grab;touch-action:pan-y;
+  background:radial-gradient(90cqw 62cqw at 50% 42%,rgba(233,161,59,.30),transparent 68%),
+             radial-gradient(120cqw 90cqw at 50% 115%,rgba(233,161,59,.14),transparent 60%),
+             linear-gradient(180deg,#241B13,#171310 72%)}
+:root[data-theme="light"] .trio-stage{
+  background:radial-gradient(90cqw 62cqw at 50% 42%,rgba(233,161,59,.45),transparent 68%),
+             radial-gradient(120cqw 90cqw at 50% 115%,rgba(233,161,59,.22),transparent 60%),
+             linear-gradient(180deg,#FAF6EF,#F1E7D2 78%)}
+.trio-stage:active{cursor:grabbing}
 .trio-stage:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.trio-glow{position:absolute;left:18%;top:16%;width:64%;height:52%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,196,92,.5),transparent);filter:blur(18px);pointer-events:none}
+.trio-tilt{position:absolute;inset:0;perspective:256cqw;transform-style:preserve-3d}
 .trio-dev{position:absolute;will-change:transform}
-.trio-laptop{left:4%;bottom:52px;width:min(56%,430px);z-index:1}
-.trio-lid{display:block;border:7px solid #22242a;border-radius:14px 14px 0 0;background:#fff;overflow:hidden;box-shadow:0 16px 32px var(--shadow)}
-.trio-base{display:block;height:11px;background:#33363d;border-radius:0 0 14px 14px;margin:0 -14px}
-.trio-ipad{right:3%;bottom:66px;width:min(30%,230px);z-index:1}
-.trio-ipad-body{display:block;border:7px solid #26262a;border-radius:18px;background:#fff;overflow:hidden;box-shadow:0 16px 32px var(--shadow)}
-.trio-phone{right:25%;bottom:34px;width:min(21%,158px);z-index:2}
-.trio-lift{display:block;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.trio-stage:hover .trio-lift,.trio-stage:focus-visible .trio-lift{display:block;transform:translateY(-10px)}
-.trio-float{display:block;animation:trioFloat 5s ease-in-out infinite alternate}
-@keyframes trioFloat{from{transform:translateY(0)}to{transform:translateY(-7px)}}
-.trio-phone-body{display:block;border:7px solid #1c1c1e;border-radius:28px;background:#fff;overflow:hidden;box-shadow:0 20px 38px var(--shadow);aspect-ratio:9/18.6}
-.trio-island{display:block;width:38%;height:11px;background:#1c1c1e;border-radius:99px;margin:7px auto 2px}
-.trio-bar{height:24px;background:#171310;color:#F3EBDD;font-size:10px;display:flex;align-items:center;padding:0 9px;gap:6px;font-family:"IBM Plex Mono",monospace;white-space:nowrap;overflow:hidden}
-.trio-dot{width:7px;height:7px;border-radius:50%;flex:none}
+.trio-anim,.trio-lift,.trio-floatwrap{height:100%}
+.trio-laptop{left:2.05cqw;top:17.95cqw;width:76.92cqw;height:48.21cqw;z-index:2}
+.trio-ipad{left:54.87cqw;top:24.62cqw;width:43.08cqw;height:57.44cqw;z-index:3}
+.trio-phone{left:30.26cqw;top:55.90cqw;width:33.85cqw;height:69.74cqw;z-index:5}
+/* Poster state = phone front (JS animates between focus states from here) */
+.trio-phone .trio-anim{transform:translate(2.82cqw,-10.26cqw) scale(1.06) rotateY(-10deg)}
+.trio-laptop .trio-anim{transform:translate(-13.59cqw,6.67cqw) scale(.72) rotateY(14deg) rotateX(2deg);opacity:.8;filter:blur(.15cqw) brightness(.88)}
+.trio-ipad .trio-anim{transform:translate(.51cqw,-.77cqw) scale(.8) rotateY(16deg) rotateX(2deg);opacity:.8;filter:blur(.15cqw) brightness(.88)}
+.trio-show[data-focus="ipad"] .trio-ipad{z-index:5}
+.trio-show[data-focus="ipad"] .trio-phone{z-index:3}
+.trio-show[data-focus="laptop"] .trio-laptop{z-index:5}
+.trio-show[data-focus="laptop"] .trio-phone{z-index:3}
+.trio-float{animation:trioFloat 4.5s ease-in-out infinite alternate}
+@keyframes trioFloat{from{transform:translateY(-1.54cqw)}to{transform:translateY(1.54cqw)}}
+
+/* ---- device bodies: graphite metallic bezels, warm shadows ---- */
+.trio-body{position:relative;height:100%;background:#1E1A17;border:.51cqw solid rgba(243,235,221,.22);
+  box-shadow:0 6cqw 14cqw rgba(0,0,0,.38)}
+.trio-laptop-body{padding:1.03cqw;border-radius:2.56cqw}
+.trio-ipad-body{padding:1.03cqw;border-radius:2.56cqw}
+.trio-phone-body{padding:1.03cqw;border-radius:4.62cqw}
+.trio-screen{position:relative;height:100%;overflow:hidden;background:#FFFDF8;color:#1A1512;
+  }
+.trio-laptop-body .trio-screen{border-radius:1.8cqw}
+.trio-ipad-body .trio-screen{border-radius:1.8cqw}
+.trio-phone-body .trio-screen{border-radius:3.85cqw}
+.trio-base{position:absolute;left:-2.56cqw;right:-2.56cqw;top:100%;height:2.05cqw;
+  background:#26201C;border:.51cqw solid rgba(243,235,221,.18);border-top:none;
+  border-radius:0 0 2.56cqw 2.56cqw;box-shadow:0 4cqw 8cqw rgba(0,0,0,.35)}
+@keyframes trioSheen{from{background-position:110% 0}to{background-position:-10% 0}}
+.trio-index{position:absolute;left:4cqw;top:3.5cqw;z-index:6;font-family:"IBM Plex Mono",monospace;
+  font-size:3cqw;letter-spacing:.14em;color:#F3EBDD;background:rgba(23,19,16,.55);
+  border:1px solid rgba(233,161,59,.5);border-radius:99px;padding:1.2cqw 3cqw}
+.trio-tags{position:absolute;right:4cqw;top:3.5cqw;z-index:6;display:flex;gap:1.54cqw}
+.trio-tagpill{font-family:"IBM Plex Mono",monospace;font-size:2.56cqw;letter-spacing:.08em;
+  text-transform:uppercase;color:#F3EBDD;background:rgba(23,19,16,.55);
+  border:1px solid rgba(243,235,221,.35);border-radius:99px;padding:1.2cqw 2.56cqw}
+:root[data-theme="light"] .trio-index,:root[data-theme="light"] .trio-tagpill{color:#3A2A12;background:rgba(250,246,239,.75)}
+.trio-cardarrow{position:absolute;right:4cqw;bottom:4cqw;z-index:6;width:11.28cqw;height:11.28cqw;
+  min-width:44px;min-height:44px;border-radius:50%;border:1px solid rgba(243,235,221,.4);
+  background:rgba(23,19,16,.55);color:#F3EBDD;font-size:5cqw;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:background .25s,color .25s}
+.trio-stage:hover .trio-cardarrow{background:var(--accent);color:var(--accent-ink)}
+.trio-tilt{transition:filter .4s}
+.trio-stage:hover .trio-tilt{filter:saturate(1.18) brightness(1.06)}
+.trio-show[data-project="1"] .trio-glow{background:radial-gradient(closest-side,rgba(110,150,255,.45),transparent)}
+.trio-show[data-project="2"] .trio-glow{background:radial-gradient(closest-side,rgba(80,200,140,.4),transparent)}
+
+/* ---- screen layers (project crossfade) ---- */
+.trio-layer{position:absolute;left:0;right:0;top:0;height:112%;opacity:0;transition:opacity .25s ease;
+  pointer-events:none;display:flex;flex-direction:column;animation:trioPan 15s ease-in-out infinite alternate}
+.trio-laptop .trio-layer{animation-duration:13s}
+.trio-ipad .trio-layer{animation-duration:19s}
+.trio-phone .trio-layer{animation-duration:16s}
+@keyframes trioPan{0%,18%{transform:translateY(0)}82%,100%{transform:translateY(-10.7%)}}
+.trio-show[data-project="0"] .layer-p0,
+.trio-show[data-project="1"] .layer-p1,
+.trio-show[data-project="2"] .layer-p2{opacity:1}
+
+/* laptop screen: chrome, nav, hero, stats, chart */
+.trio-chrome{display:flex;align-items:center;gap:1.28cqw;height:6.15cqw;padding:0 2.56cqw;background:#171310;flex:none}
+.trio-dot{width:1.79cqw;height:1.79cqw;border-radius:50%;flex:none}
 .trio-dot.r{background:#C6281F}.trio-dot.a{background:#E9A13B}.trio-dot.g{background:#0B6E3C}
-.trio-scr{display:block;padding:12px 14px;color:#1A1512}
-.trio-scr b{font-family:Fraunces,Georgia,serif;font-size:clamp(14px,1.8vw,20px);line-height:1.15;display:block}
-.trio-line{display:block;height:7px;background:#E7DCC6;border-radius:4px;margin:8px 0}
-.trio-line.s{width:58%}
-.trio-chip{display:inline-block;background:#171310;color:#F3EBDD;border-radius:99px;padding:5px 11px;font-size:10px;font-weight:700;margin-top:5px}
-.trio-kpi-num{font-family:Fraunces,Georgia,serif;font-size:clamp(22px,3vw,34px);color:#96600A;font-weight:750;font-variant-numeric:tabular-nums;line-height:1.1}
-.trio-kpi-lbl{font-size:10px;color:#5A5148;font-family:"IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em}
-.trio-msg{background:#F1E8D8;color:#1A1512;border-radius:12px;padding:7px 9px;font-size:11px;line-height:1.35;margin:7px;opacity:.35;transition:opacity .3s}
-.trio-msg.ai{background:#E7EEFC;color:#1D5FD6}
+.trio-url{flex:1;background:rgba(243,235,221,.14);color:#F3EBDD;border-radius:99px;
+  font-family:"IBM Plex Mono",monospace;font-size:2.31cqw;padding:.7cqw 2.56cqw;white-space:nowrap;overflow:hidden}
+.trio-nav{display:flex;align-items:center;gap:3.08cqw;padding:2.3cqw 3.59cqw;border-bottom:1px solid #EDE3CF;
+  font-size:2.56cqw;color:#5A5148;flex:none}
+.trio-logo{font-family:Fraunces,Georgia,serif;font-size:3.59cqw;color:#1A1512;margin-right:auto}
+.trio-hero{padding:3.08cqw 3.59cqw 1.5cqw}
+.trio-hero b{font-family:Fraunces,Georgia,serif;font-size:4.62cqw;line-height:1.12;display:block}
+.trio-chip{display:inline-block;background:#171310;color:#F3EBDD;border-radius:99px;
+  padding:1.28cqw 3.08cqw;font-size:2.56cqw;font-weight:700;margin-top:2.05cqw}
+.trio-stats{display:flex;gap:2.05cqw;padding:2.05cqw 3.59cqw}
+.trio-stat{flex:1;background:#F6EEDC;border:1px solid #EDE3CF;border-radius:2.05cqw;padding:1.79cqw 2.05cqw}
+.trio-stat b{font-family:Fraunces,Georgia,serif;font-size:4.62cqw;line-height:1;color:#96600A;display:block;
+  font-variant-numeric:tabular-nums}
+.trio-stat span{font-size:2.05cqw;color:#5A5148;font-family:"IBM Plex Mono",monospace;
+  text-transform:uppercase;letter-spacing:.04em;display:block;margin-top:.8cqw;line-height:1.3}
+.trio-chart{display:flex;align-items:flex-end;gap:1.54cqw;height:9.23cqw;padding:0 3.59cqw 2.56cqw;margin-top:auto}
+.trio-barcol{flex:1;border-radius:1cqw 1cqw 0 0;background:linear-gradient(180deg,#E9A13B,#C47F1E);
+  transform-origin:bottom;animation:trioBars 6s ease-in-out infinite}
+.trio-barcol.b1{height:38%}.trio-barcol.b2{height:55%;animation-delay:.7s}.trio-barcol.b3{height:46%;animation-delay:1.4s}
+.trio-barcol.b4{height:68%;animation-delay:2.1s}.trio-barcol.b5{height:60%;animation-delay:2.8s}
+.trio-barcol.b6{height:84%;animation-delay:3.5s}.trio-barcol.b7{height:100%;animation-delay:4.2s}
+@keyframes trioBars{0%,88%,100%{transform:scaleY(1)}94%{transform:scaleY(1.12)}}
+
+/* phone screen: status, chat head, bubbles, typing, input */
+.trio-status{display:flex;justify-content:space-between;padding:2.05cqw 4.1cqw 0;
+  font-size:2.56cqw;font-weight:700;flex:none}
+.trio-sig{letter-spacing:.1em}
+.trio-chathead{display:flex;align-items:center;gap:2.05cqw;padding:2.56cqw 3.08cqw;
+  border-bottom:1px solid #EDE3CF;flex:none;margin-top:1.5cqw}
+.trio-avatar{width:6.15cqw;height:6.15cqw;border-radius:50%;flex:none;
+  background:radial-gradient(circle at 35% 30%,#F5C46B,#C47F1E)}
+.trio-chatmeta{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.trio-chatmeta b{font-size:2.56cqw;white-space:nowrap;overflow:hidden}
+.trio-chatmeta small{font-size:2.31cqw;color:#0B6E3C;white-space:nowrap;overflow:hidden}
+.trio-demo{position:absolute;right:2.56cqw;bottom:15cqw;z-index:4;background:#C6281F;color:#fff;
+  font-size:2.05cqw;font-weight:800;border-radius:1.28cqw;padding:.7cqw 1.54cqw;letter-spacing:.08em}
+.trio-msgs{flex:1;padding:2.56cqw;display:flex;flex-direction:column;gap:1.79cqw;overflow:hidden;
+  background:linear-gradient(180deg,#FFFDF8,#F8F1E0)}
+.trio-msg{align-self:flex-end;max-width:86%;background:#EFE6D2;color:#1A1512;border-radius:3.08cqw 3.08cqw .8cqw 3.08cqw;
+  padding:1.79cqw 2.56cqw;font-size:2.82cqw;line-height:1.35;opacity:.28;transform:translateY(1cqw);
+  transition:opacity .3s,transform .3s}
+.trio-msg.ai{align-self:flex-start;background:#E7EEFC;color:#1D5FD6;border-radius:3.08cqw 3.08cqw 3.08cqw .8cqw}
 .trio-msg.ok{background:#E4F3EA;color:#0B6E3C;font-weight:700}
-.trio-stage[data-beat="0"] .trio-msg:nth-of-type(1){opacity:1}
-.trio-stage[data-beat="1"] .trio-msg:nth-of-type(-n+2){opacity:1}
-.trio-stage[data-beat="2"] .trio-msg{opacity:1}
-.trio-ipad-row{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid #EDE3CF;font-size:11px;color:#1A1512;transition:background .3s}
-.trio-ipad-row b{font-size:15px;font-variant-numeric:tabular-nums}
-.trio-stage[data-beat="0"] .trio-ipad-row:nth-of-type(1),
-.trio-stage[data-beat="1"] .trio-ipad-row:nth-of-type(2),
-.trio-stage[data-beat="2"] .trio-ipad-row:nth-of-type(3){background:#F6E7C8}
-.trio-state{margin-top:12px;font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--muted);min-height:1.4em}
+.trio-show[data-beat="0"] .trio-msg.b1{opacity:1;transform:none}
+.trio-show[data-beat="1"] .trio-msg.b1,.trio-show[data-beat="1"] .trio-msg.b2{opacity:1;transform:none}
+.trio-show[data-beat="2"] .trio-msg{opacity:1;transform:none}
+.trio-typing{align-self:flex-start;display:none;gap:1cqw;background:#E7EEFC;border-radius:3.08cqw;
+  padding:2.05cqw 2.56cqw}
+.trio-show[data-beat="1"] .trio-typing{display:flex}
+.trio-typing i{width:1.54cqw;height:1.54cqw;border-radius:50%;background:#1D5FD6;animation:trioType 1s ease-in-out infinite}
+.trio-typing i:nth-child(2){animation-delay:.18s}.trio-typing i:nth-child(3){animation-delay:.36s}
+@keyframes trioType{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-1cqw);opacity:1}}
+.trio-input{display:flex;align-items:center;gap:2.05cqw;margin:2.05cqw;padding:1.79cqw 2.56cqw;flex:none;
+  border:1px solid #E2D5B8;border-radius:99px;font-size:2.56cqw;color:#8A7B63;background:#fff}
+.trio-send{margin-left:auto;width:6.15cqw;height:6.15cqw;border-radius:50%;background:#171310;color:#F3EBDD;
+  display:flex;align-items:center;justify-content:center;font-size:3.08cqw;flex:none}
+
+/* iPad screen: rail, KPI, rows */
+.trio-ipad-flex{display:flex;height:100%}
+.trio-rail{width:9.23cqw;flex:none;background:#171310;display:flex;flex-direction:column;
+  align-items:center;gap:3.59cqw;padding-top:4.62cqw}
+.trio-rail-ic{width:4.62cqw;height:4.62cqw;border-radius:1.54cqw;background:rgba(243,235,221,.22)}
+.trio-rail-ic.on{background:#E9A13B}
+.trio-ipad-main{flex:1;display:flex;flex-direction:column;min-width:0}
+.trio-ipad-head{padding:3.08cqw 3.59cqw 0;font-family:Fraunces,Georgia,serif;font-size:4.1cqw}
+.trio-ipad-kpi{padding:1.5cqw 3.59cqw 2.56cqw;border-bottom:1px solid #EDE3CF}
+.trio-ipad-kpi b{font-family:Fraunces,Georgia,serif;font-size:8.72cqw;line-height:1;color:#96600A;
+  font-variant-numeric:tabular-nums}
+.trio-ipad-kpi span{display:block;font-size:2.31cqw;color:#5A5148;font-family:"IBM Plex Mono",monospace;
+  text-transform:uppercase;letter-spacing:.05em;margin-top:.8cqw}
+.trio-ipad-row{display:flex;align-items:center;gap:2.05cqw;padding:2.56cqw 3.59cqw;
+  border-bottom:1px solid #F0E6D2;font-size:2.82cqw;transition:background .3s}
+.trio-ipad-row b{margin-left:auto;font-size:3.59cqw;font-variant-numeric:tabular-nums}
+.trio-sdot{width:2.05cqw;height:2.05cqw;border-radius:50%;flex:none}
+.trio-sdot.s1{background:#1D5FD6}.trio-sdot.s2{background:#0B6E3C}.trio-sdot.s3{background:#C6281F}
+.trio-sdot.s4{background:#E9A13B}.trio-sdot.s5{background:#7A4FD0}
+.trio-show[data-beat="0"] .trio-ipad-row.rw1,
+.trio-show[data-beat="1"] .trio-ipad-row.rw2,
+.trio-show[data-beat="2"] .trio-ipad-row.rw3{background:#F6E7C8}
+.trio-ripple{position:absolute;width:14cqw;height:14cqw;border-radius:50%;pointer-events:none;z-index:7;
+  border:2px solid rgba(233,161,59,.8);transform:translate(-50%,-50%) scale(.2);opacity:.9;
+  animation:trioRipple .55s ease-out forwards}
+@keyframes trioRipple{to{transform:translate(-50%,-50%) scale(1.6);opacity:0}}
+
+/* ---- controls + meta ---- */
+.trio-controls{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.trio-arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+  background:var(--raised);color:var(--text);font-size:1.4rem;cursor:pointer;flex:none}
+.trio-arrow:hover{border-color:var(--accent)}
+.trio-dots{display:flex;gap:4px}
+.trio-dotbtn{width:44px;height:44px;border:none;background:none;cursor:pointer;position:relative}
+.trio-dotbtn::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:10px;height:10px;border-radius:50%;background:var(--line);transition:background .25s,transform .25s}
+.trio-dotbtn.on::after{background:var(--accent);transform:translate(-50%,-50%) scale(1.35)}
+.trio-devchips{display:flex;gap:6px;margin-left:auto}
+.trio-chipbtn{min-height:44px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);
+  background:none;color:var(--muted);font:inherit;font-size:.85rem;font-weight:600;cursor:pointer}
+.trio-chipbtn.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.trio-state{margin:10px 0 0;font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--muted);min-height:1.4em}
 .trio-state b{color:var(--accent)}
-.trio-copy .wname{font-family:Caveat,cursive;color:var(--accent);font-size:1.3rem}
+.trio-meta{display:grid;margin-top:6px}
+.trio-copy{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s}
+.trio-show[data-project="0"] .copy-p0,
+.trio-show[data-project="1"] .copy-p1,
+.trio-show[data-project="2"] .copy-p2{opacity:1;visibility:visible}
+.trio-copy .wname{font-family:Caveat,cursive;color:var(--accent);font-size:1.3rem;margin:0}
 .trio-copy h3{margin:.15em 0 .35em}
 .trio-copy p{color:var(--muted);margin:0 0 14px}
 .trio-copy .proj-links{display:flex;gap:10px;flex-wrap:wrap}
-.trio-copy details{margin-top:6px}
 .trio-copy details p{margin-top:8px}
-@media (max-width:820px){
-  .trio-row{grid-template-columns:1fr}
-  .trio-stage{height:330px}
-  .trio-laptop{width:58%;left:2%}
-  .trio-ipad{width:31%;right:2%}
-  .trio-phone{width:24%;right:23%}
-}
-@media (max-width:430px){
-  .trio-stage{height:300px}
-  .trio-laptop{bottom:64px}
-  .trio-ipad{bottom:78px}
-  .trio-phone{bottom:26px}
-  .trio-scr{display:block;padding:9px 10px}
-  .trio-msg{font-size:10px;margin:5px}
-}
 @media (prefers-reduced-motion:reduce){
-  .trio-float{display:block;animation:none}
-  .trio-lift{display:block;transition:none}
-  .trio-stage:hover .trio-lift{display:block;transform:none}
+  .trio-float,.trio-barcol,.trio-typing i,.trio-layer{animation:none}
+  .trio-layer,.trio-copy,.trio-msg{transition:none}
 }
+.trio-still .trio-float,.trio-still .trio-barcol,.trio-still .trio-layer{animation:none}
