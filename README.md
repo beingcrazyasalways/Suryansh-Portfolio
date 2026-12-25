@@ -1,40 +1,72 @@
-# Suryansh Thakur — The Builder's Atlas
+<div align="center">
 
-[![Live site](https://img.shields.io/badge/Live%20site-Open%20now-E9A13B?style=flat-square)](https://beingcrazyasalways.github.io/Suryansh-Portfolio/) [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE) ![Last commit](https://img.shields.io/github/last-commit/beingcrazyasalways/Suryansh-Portfolio?style=flat-square)
+`DELHI` &nbsp;─ ─ ─&nbsp; 🟥 &nbsp;─ ─ ─&nbsp; `TOKYO 東京`
 
-A playable portfolio for **Suryansh Thakur** — front-end developer, AI-automation builder and cyber-security graduate based in Delhi NCR. Instead of a static CV page, the site is a map: explore zones, visit workshops, collect stamps and badges, and talk to **Shiv AI**, an animated virtual twin who answers questions about Suryansh's work in English and Japanese.
+# SURYANSH THAKUR
 
-**Live:** https://beingcrazyasalways.github.io/Suryansh-Portfolio/
+### Delhi to Tokyo, on one red thread.
+
+The portfolio of **Suryansh Thakur** — co-founder of **Sahavia**, working in
+cloud support and building websites, AI automation and game-like products.
+
+[![Live site](https://img.shields.io/badge/Live-suryanshthakur.is--a.dev-d92323?style=for-the-badge)](https://suryanshthakur.is-a.dev/)
+[![Licence: MIT](https://img.shields.io/badge/Licence-MIT-111111?style=for-the-badge)](LICENSE)
+
+**Live:** [https://suryanshthakur.is-a.dev/](https://suryanshthakur.is-a.dev/)
+
+</div>
+
+---
+
+## 🟥 The route
+
+The site is a journey, not a static CV page. One red thread runs through every station:
+
+| Station | On the page |
+| --- | --- |
+| **Delhi** | The opening — who I am, where I am based, and where the thread leads. |
+| **Work** | Sahavia, Shiv AI and client work, followed by the project archive. |
+| **Cloud proof** | Lab blueprints drawn from cloud dashboard support work — clearly labelled as labs, not production systems. |
+| **Story** | From the support floor to building products, with certificates as proof on paper. |
+| **Skills** | Cloud support, front-end, AI automation, SEO and cybersecurity. |
+| **Tokyo 東京** | The terminus — open to roles in India, remote and Japan, with live Delhi and Tokyo clocks. |
+
+## Shiv AI — the chibi assistant
+
+Shiv is the little chibi guide who lives in the corner of the site. Tap him and ask about my work — he answers in **English and Japanese**, and he is the thread's companion from Delhi to Tokyo.
 
 ## Highlights
 
-- **3D project globe hero** — "Real Work, In Orbit": 13 real projects as screenshot tiles on a draggable CSS-3D sphere (34 tiles on desktop). Drag to spin, tap a tile to dive into the live project. No WebGL, no libraries — pure CSS 3D transforms + vanilla JS, with a reduced-motion fallback.
-- **Shiv AI** — animated companion on the homepage and a standalone app page (`shiv.html`): sprite-animation engine, Suryansh's own recorded voice with lip-sync, a scripted knowledge base of verified facts, and a hiring flow (call / WhatsApp / email). Repo: [shiv-ai](https://github.com/beingcrazyasalways/shiv-ai).
-- **10 live workshops** — working front-end demos (AI assistant, SEO/GEO audit toolkit, phishing trainer, CRM dashboard, SOC log triage, a 3D endless-runner game and more), each in its own repository with a live GitHub Pages demo.
-- **Client work** — ASN Finserv, a 15-page finance & loans website with EMI calculator, eligibility checker, booking flow and admin panel.
-- **Fully bilingual** — English / 日本語 throughout: 608 i18n keys per language at exact parity, per-language meta/OG tags and JSON-LD (Person + FAQPage), `?lang=ja` deep links.
-- **Dual themes** — "Midnight Atlas" dark (default) and "Daylight Atlas" light, persisted per visitor.
-- **Game layer** — Press Start intro, explorer HUD (zones/workshops progress), 8 unlockable badges, VISITED stamps, keyboard shortcuts. All content remains plain HTML underneath: the site works with JS off.
+- **Red-thread design** — a clean, premium route from Delhi to Tokyo, in English and Japanese.
+- **Sahavia** — the startup I co-founded: websites, systems and growth for businesses.
+- **Cloud support proof** — support and incident thinking shown as honest lab blueprints.
+- **Certificates and CVs** — proof on paper, with English and Japanese CV downloads.
+- **Accessible by default** — responsive, keyboard-friendly and respectful of reduced-motion settings.
 
 ## Tech
 
-Static HTML/CSS/vanilla JavaScript on GitHub Pages. No frameworks, no build step, no tracking. Strict CSP (`script-src 'self'`), responsive from 360 px to ultrawide, `prefers-reduced-motion` respected.
+Static HTML, CSS and vanilla JavaScript on GitHub Pages. No frameworks and no build step.
 
-Key files: `index.html` (Basecamp + zones), `globe.js` / `globe.css` (3D hero), `i18n.js` (EN/JA dictionaries + runtime), `main.js` (game layer), `shiv.html` (Shiv AI app), `hire-me.html`, `certificates.html`, `sitemap.xml`, `robots.txt`.
+Key files: `index.html` (the route), `i18n.js` (English / Japanese), `shiv.html` and `shiv.js` (Shiv AI), `certificates.html`, `sitemap.xml` and `robots.txt`.
 
-## Engineering notes
+## Run it locally
 
-- The globe is a CSS-3D sphere: tiles are positioned with `rotateY/rotateX/translateZ` per ring, back-face culled by opacity, with depth shading computed per frame — chosen over WebGL for instant load and battery friendliness.
-- Canonical IDs (zone names, badge IDs, workshop slugs) stay in English in `localStorage`; only display text localises, so language switching can never corrupt progress.
-- Shiv's answers come from a rule-based knowledge base of verified CV facts first; a Gemini proxy fallback handles open questions, and sensitive topics (salary figures, personal documents) are deflected by design.
-- Every project tile on the globe is a real screenshot of the live demo — the portfolio shows working software, not mock-ups.
+```bash
+git clone https://github.com/beingcrazyasalways/Suryansh-Portfolio.git
+cd Suryansh-Portfolio
+# open index.html, or serve the folder with any static server
+```
 
 ## Licence
 
-MIT — see [LICENSE](LICENSE). Shiv's voice recordings, likeness and character artwork are © Suryansh Thakur and not licensed for reuse.
+MIT — see [LICENSE](LICENSE). Shiv's voice recordings, likeness and character artwork are © Suryansh Thakur and are not licensed for reuse.
 
-## Contact
+---
 
-- Portfolio: https://beingcrazyasalways.github.io/Suryansh-Portfolio/
-- LinkedIn: https://www.linkedin.com/in/suryanshthakur1811
-- Email: suryanshthakurwk@gmail.com
+<div align="center">
+
+`DELHI` &nbsp;─ ─ ─&nbsp; 🟥 &nbsp;─ ─ ─&nbsp; `TOKYO 東京`
+
+[Portfolio](https://suryanshthakur.is-a.dev/) · [Sahavia](https://sahaviahq.vercel.app) · [LinkedIn](https://www.linkedin.com/in/suryanshthakur1811) · [GitHub profile](https://github.com/beingcrazyasalways)
+
+</div>
