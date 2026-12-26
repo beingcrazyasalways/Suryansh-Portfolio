@@ -2241,6 +2241,47 @@
     .shiv-char .shiv-blink,.mini-wrap .shiv-blink,.s-art img.shiv-blink{
       animation:none !important;opacity:0 !important}
   }
+
+  /* View affordance + timeline detail: same rows, same slide design */
+  .a-row.open .a-plus{transform:none}
+  .a-row .a-plus{font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--red-deep);white-space:nowrap}
+  a.panel-cta{text-decoration:none}
+  button.t-row{width:100%;background:transparent;border-left:0;border-right:0;border-top:0;
+    text-align:left;font:inherit;color:inherit;cursor:pointer}
+  .t-row .t-view{display:block;margin-top:8px;font-family:var(--mono);font-size:11px;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--red-deep)}
+  .t-row.open .t-view{color:var(--muted)}
+  .t-row.t-last .node{background:var(--red);border-color:var(--red)}
+  .t-row.t-last .node::after{display:none}
+  .t-detail{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1)}
+  .t-detail p{margin:0;padding:2px 0 22px 142px;color:var(--ink-soft);max-width:58ch;font-size:15.5px;line-height:1.6}
+  .t-detail a{color:var(--red-deep);font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+    text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--red)}
+  @media (max-width:560px){.t-detail p{padding-left:0}}
+
+  /* projects live in the side-scroll; no ugly side peek, one clean panel */
+  .proj-art{width:172px;height:172px;border:1.4px dashed rgba(23,19,16,.45);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;position:relative}
+  .proj-art::after{content:"";position:absolute;inset:14px;border:1.5px solid rgba(221,53,23,.35);border-radius:50%}
+  .proj-art span{font-family:var(--jp);font-weight:900;font-size:76px;color:var(--red);line-height:1}
+  .panel .p-more{display:none;margin-top:12px;color:var(--ink-soft);font-size:15px;line-height:1.6}
+  .panel.more-open .p-more{display:block}
+  .story-grid{grid-template-columns:minmax(0,860px)}
+  /* certificate: the old Japanese paper design, once */
+  .cert-card{background:#fffdf7;border:1.5px solid var(--ink);border-radius:8px;
+    box-shadow:16px 16px 0 rgba(221,53,23,.16);padding:clamp(30px,5vw,54px);overflow:hidden}
+  .cert-card::before{content:"";position:absolute;inset:12px;border:1.5px dashed rgba(23,19,16,.28);
+    border-radius:4px;pointer-events:none;display:block}
+  .cert-seal{position:absolute;right:clamp(20px,5vw,54px);top:clamp(20px,5vw,44px);width:92px;height:92px;
+    border-radius:50%;background:var(--red);color:#fff;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;font-size:26px;line-height:1.1;transform:rotate(9deg);
+    box-shadow:0 20px 40px rgba(221,53,23,.35);padding:0;margin:0}
+  .cert-seal span{font-family:var(--mono);font-size:8px;letter-spacing:.24em}
+  .cert-card h3{max-width:16ch;font-size:clamp(30px,5.2vw,64px)}
+  @media (max-width:640px){.cert-seal{width:72px;height:72px;font-size:20px;right:18px;top:18px}
+    .cert-card{padding:28px 22px;box-shadow:10px 10px 0 rgba(221,53,23,.16)}}
+  body.dark .cert-card{background:rgba(28,17,11,.92)}
 </style>
 <noscript><style>#loader{display:none}.cert-drawer{grid-template-rows:1fr}.cert-item{opacity:1;transform:none}.reveal,.hero-sub,.hero-meta,.portrait{opacity:1;transform:none}h1.name .word{transform:none}.hero-thread path{stroke-dashoffset:0}</style></noscript>
 </head>
@@ -2265,7 +2306,6 @@
   <button class="station-dot" data-go="cloud" aria-label="Station Cloud proof"><em>Cloud proof</em><i></i></button>
   <button class="station-dot" data-go="story" aria-label="Station Story"><em>Story</em><i></i></button>
   <button class="station-dot" data-go="certs" aria-label="Station Certificates"><em>Certificates</em><i></i></button>
-  <button class="station-dot" data-go="skills" aria-label="Station Skills"><em>Skills</em><i></i></button>
   <button class="station-dot" data-go="tokyo" aria-label="Station Tokyo"><em>Tokyo</em><i></i></button>
 </nav>
 
@@ -2396,8 +2436,8 @@
     <div class="wrap cam">
       <div class="station-tag mono"><span data-ja="仕事">Work</span><span class="rule"></span><span>仕事</span></div>
       <div class="work-head">
-        <h2 class="big reveal" data-ja="三つの停車駅が、|一本の糸でつながっています。">Three stops on<br/><span class="out">one thread.</span></h2>
-        <p class="work-note reveal d1" data-ja="パネルをドラッグ、またはスワイプして、スタートアップ、AIガイド、クライアントサイトをご覧ください。">Drag or swipe the panels to move between the startup, the AI guide and the client site.</p>
+        <h2 class="big reveal" data-ja="すべての停車駅が、|一本の糸でつながっています。">Every stop on<br/><span class="out">one thread.</span></h2>
+        <p class="work-note reveal d1" data-ja="パネルをドラッグ、またはスワイプして、スタートアップ、AIガイド、クライアントサイトをご覧ください。">Swipe sideways — the startup, the AI guide, the client site and every project, one clean panel at a time.</p>
       </div>
 
       <div class="stage" id="stage" aria-roledescription="carousel" aria-label="Work carousel">
@@ -2414,7 +2454,7 @@
           </div>
           <h3>Sahavia</h3>
           <p>The startup I co-founded. A complete digital package for businesses — website, systems and growth, tied in one knot.</p>
-          <div class="p-foot mono"><span>Co-founder</span><span class="jp-tag">結び</span></div>
+          <div class="p-foot mono"><a class="panel-cta" href="https://sahaviahq.vercel.app/" target="_blank" rel="noopener">View live ↗</a><span class="jp-tag">結び</span></div>
         </article>
         <article class="panel" data-panel>
           <div class="p-top mono"><span>AI guide</span></div>
@@ -2439,55 +2479,111 @@
           </div>
           <h3>Finance client</h3>
           <p>A premium website for a finance client. The name stays withheld — the craft doesn’t.</p>
-          <div class="p-foot mono"><span>Name withheld</span><span class="jp-tag">金融</span></div>
+          <p class="p-more">Premium, quiet and trustworthy — built for a finance client whose name stays withheld, while the craft speaks for itself.</p>
+          <div class="p-foot mono"><span class="jp-tag">金融</span><button type="button" class="panel-cta" data-panel-view aria-expanded="false">View +</button></div>
+        </article>
+        <article class="panel" data-panel>
+          <div class="p-top mono"><span>Project</span></div>
+          <div class="art"><div class="proj-art" aria-hidden="true"><span>響</span></div></div>
+          <h3>Echo</h3>
+          <p>In the archive — one of the 13 projects built along the thread.</p>
+          <p class="p-more">Echo — in the archive, built along the thread.</p>
+          <div class="p-foot mono"><button type="button" class="panel-cta" data-panel-view aria-expanded="false">View +</button><span class="jp-tag">響</span></div>
+        </article>
+        <article class="panel" data-panel>
+          <div class="p-top mono"><span>SEO tool</span></div>
+          <div class="art"><div class="proj-art" aria-hidden="true"><span>探</span></div></div>
+          <h3>SEO checker</h3>
+          <p>An SEO tool — built to check how a page is found, and how it can be found better.</p>
+          <p class="p-more">SEO checker — built to check how a page is found, and how it can be found better.</p>
+          <div class="p-foot mono"><button type="button" class="panel-cta" data-panel-view aria-expanded="false">View +</button><span class="jp-tag">探</span></div>
+        </article>
+        <article class="panel" data-panel>
+          <div class="p-top mono"><span>Security lab</span></div>
+          <div class="art"><div class="proj-art" aria-hidden="true"><span>罠</span></div></div>
+          <h3>Phishing lab</h3>
+          <p>A security lab for phishing awareness — how the trap works, shown safely.</p>
+          <p class="p-more">Phishing lab — how the trap works, shown safely.</p>
+          <div class="p-foot mono"><button type="button" class="panel-cta" data-panel-view aria-expanded="false">View +</button><span class="jp-tag">罠</span></div>
+        </article>
+        <article class="panel" data-panel>
+          <div class="p-top mono"><span>Social toolkit</span></div>
+          <div class="art"><div class="proj-art" aria-hidden="true"><span>社</span></div></div>
+          <h3>Social kit</h3>
+          <p>A social toolkit — the pieces a small brand needs to show up well.</p>
+          <p class="p-more">Social kit — the pieces a small brand needs to show up well.</p>
+          <div class="p-foot mono"><button type="button" class="panel-cta" data-panel-view aria-expanded="false">View +</button><span class="jp-tag">社</span></div>
+        </article>
+        <article class="panel" data-panel>
+          <div class="p-top mono"><span>Business system</span></div>
+          <div class="art"><div class="proj-art" aria-hidden="true"><span>客</span></div></div>
+          <h3>CRM</h3>
+          <p>A business system for keeping customers, leads and follow-ups in one place.</p>
+          <p class="p-more">CRM — customers, leads and follow-ups in one place.</p>
+          <div class="p-foot mono"><button type="button" class="panel-cta" data-panel-view aria-expanded="false">View +</button><span class="jp-tag">客</span></div>
+        </article>
+        <article class="panel" data-panel>
+          <div class="p-top mono"><span>Automation</span></div>
+          <div class="art"><div class="proj-art" aria-hidden="true"><span>自</span></div></div>
+          <h3>Workflow automation</h3>
+          <p>Automation that takes repetitive work off human hands.</p>
+          <p class="p-more">Workflow automation — repetitive work off human hands.</p>
+          <div class="p-foot mono"><button type="button" class="panel-cta" data-panel-view aria-expanded="false">View +</button><span class="jp-tag">自</span></div>
+        </article>
+        <article class="panel" data-panel>
+          <div class="p-top mono"><span>Business tool</span></div>
+          <div class="art"><div class="proj-art" aria-hidden="true"><span>益</span></div></div>
+          <h3>ROI tool</h3>
+          <p>A business tool for seeing what an investment actually returns.</p>
+          <p class="p-more">ROI tool — what an investment actually returns.</p>
+          <div class="p-foot mono"><button type="button" class="panel-cta" data-panel-view aria-expanded="false">View +</button><span class="jp-tag">益</span></div>
+        </article>
+        <article class="panel" data-panel>
+          <div class="p-top mono"><span>AI assistant</span></div>
+          <div class="art"><div class="proj-art" aria-hidden="true"><span>副</span></div></div>
+          <h3>Copilot</h3>
+          <p>An AI assistant project — help that sits beside the work, not above it.</p>
+          <p class="p-more">Copilot — help that sits beside the work, not above it.</p>
+          <div class="p-foot mono"><button type="button" class="panel-cta" data-panel-view aria-expanded="false">View +</button><span class="jp-tag">副</span></div>
+        </article>
+        <article class="panel" data-panel>
+          <div class="p-top mono"><span>Security lab</span></div>
+          <div class="art"><div class="proj-art" aria-hidden="true"><span>守</span></div></div>
+          <h3>SOC lab</h3>
+          <p>A security operations lab — watching, triaging, responding.</p>
+          <p class="p-more">SOC lab — watching, triaging, responding.</p>
+          <div class="p-foot mono"><button type="button" class="panel-cta" data-panel-view aria-expanded="false">View +</button><span class="jp-tag">守</span></div>
+        </article>
+        <article class="panel" data-panel>
+          <div class="p-top mono"><span>Game</span></div>
+          <div class="art"><div class="proj-art" aria-hidden="true"><span>走</span></div></div>
+          <h3>Runner game</h3>
+          <p>A game — because products people feel are built like games.</p>
+          <p class="p-more">Runner game — products people feel are built like games.</p>
+          <div class="p-foot mono"><button type="button" class="panel-cta" data-panel-view aria-expanded="false">View +</button><span class="jp-tag">走</span></div>
+        </article>
+        <article class="panel" data-panel>
+          <div class="p-top mono"><span>Project</span></div>
+          <div class="art"><div class="proj-art" aria-hidden="true"><span>図</span></div></div>
+          <h3>Atlas</h3>
+          <p>In the archive — one of the projects built along the thread.</p>
+          <p class="p-more">Atlas — in the archive, built along the thread.</p>
+          <div class="p-foot mono"><button type="button" class="panel-cta" data-panel-view aria-expanded="false">View +</button><span class="jp-tag">図</span></div>
         </article>
       </div>
 
       <div class="carousel-ui">
         <button class="arrow-btn" id="prevBtn" aria-label="Previous work">Previous</button>
         <div class="c-tabs" id="cDots" role="group" aria-label="Choose work panel">
-          <button class="on" aria-label="Show Sahavia">Sahavia</button>
-          <button aria-label="Show Shiv AI">Shiv AI</button>
-          <button aria-label="Show finance client">Finance</button>
+          <button class="on" data-idx="0" aria-label="Show Sahavia">Sahavia</button>
+          <button data-idx="1" aria-label="Show Shiv AI">Shiv AI</button>
+          <button data-idx="2" aria-label="Show finance client">Finance</button>
+          <button data-idx="3" aria-label="Show projects">Projects</button>
         </div>
         <button class="arrow-btn" id="nextBtn" aria-label="Next work">Next</button>
       </div>
-      <div class="swipe-hint mono" id="panelLabel">Sahavia — drag or swipe the panels</div>
+      <div class="swipe-hint mono" id="panelLabel">Sahavia — 1 / 14 · swipe sideways</div>
 
-      <div class="archive">
-        <div class="archive-head">
-          <h3 class="reveal" data-ja="プロジェクトの|アーカイブです">The project archive</h3>
-          <span class="mono" style="color:var(--muted)" data-ja="全13プロジェクト">All 13 projects</span>
-        </div>
-        <div class="archive-list reveal d1">
-          <button type="button" class="a-row" aria-expanded="false"><span class="a-name">Shiv AI</span><span class="a-tag">AI guide · EN / 日本語</span><span class="a-plus" aria-hidden="true">+</span></button>
-          <div class="a-detail"><p><b>Shiv AI.</b> My AI guide in English and Japanese — he lives in the corner of this page. Tap him and ask anything, right here.</p></div>
-          <button type="button" class="a-row" aria-expanded="false"><span class="a-name">Finance client</span><span class="a-tag">Client website · anonymised</span><span class="a-plus" aria-hidden="true">+</span></button>
-          <div class="a-detail"><p><b>Finance client.</b> A premium website for a finance client. The name stays withheld — the craft doesn’t.</p></div>
-          <button type="button" class="a-row" aria-expanded="false"><span class="a-name">Echo</span><span class="a-tag">Project</span><span class="a-plus" aria-hidden="true">+</span></button>
-          <div class="a-detail"><p><b>Echo.</b> In the archive — one of the 13 projects built along the thread.</p></div>
-          <button type="button" class="a-row" aria-expanded="false"><span class="a-name">SEO checker</span><span class="a-tag">SEO tool</span><span class="a-plus" aria-hidden="true">+</span></button>
-          <div class="a-detail"><p><b>SEO checker.</b> An SEO tool — built to check how a page is found, and how it can be found better.</p></div>
-          <button type="button" class="a-row" aria-expanded="false"><span class="a-name">Phishing lab</span><span class="a-tag">Security lab</span><span class="a-plus" aria-hidden="true">+</span></button>
-          <div class="a-detail"><p><b>Phishing lab.</b> A security lab for phishing awareness — how the trap works, shown safely.</p></div>
-          <button type="button" class="a-row" aria-expanded="false"><span class="a-name">Social kit</span><span class="a-tag">Social toolkit</span><span class="a-plus" aria-hidden="true">+</span></button>
-          <div class="a-detail"><p><b>Social kit.</b> A social toolkit — the pieces a small brand needs to show up well.</p></div>
-          <button type="button" class="a-row" aria-expanded="false"><span class="a-name">CRM</span><span class="a-tag">Business system</span><span class="a-plus" aria-hidden="true">+</span></button>
-          <div class="a-detail"><p><b>CRM.</b> A business system for keeping customers, leads and follow-ups in one place.</p></div>
-          <button type="button" class="a-row" aria-expanded="false"><span class="a-name">Workflow automation</span><span class="a-tag">Automation</span><span class="a-plus" aria-hidden="true">+</span></button>
-          <div class="a-detail"><p><b>Workflow automation.</b> Automation that takes repetitive work off human hands.</p></div>
-          <button type="button" class="a-row" aria-expanded="false"><span class="a-name">ROI tool</span><span class="a-tag">Business tool</span><span class="a-plus" aria-hidden="true">+</span></button>
-          <div class="a-detail"><p><b>ROI tool.</b> A business tool for seeing what an investment actually returns.</p></div>
-          <button type="button" class="a-row" aria-expanded="false"><span class="a-name">Copilot</span><span class="a-tag">AI assistant</span><span class="a-plus" aria-hidden="true">+</span></button>
-          <div class="a-detail"><p><b>Copilot.</b> An AI assistant project — help that sits beside the work, not above it.</p></div>
-          <button type="button" class="a-row" aria-expanded="false"><span class="a-name">SOC lab</span><span class="a-tag">Security lab</span><span class="a-plus" aria-hidden="true">+</span></button>
-          <div class="a-detail"><p><b>SOC lab.</b> A security operations lab — watching, triaging, responding.</p></div>
-          <button type="button" class="a-row" aria-expanded="false"><span class="a-name">Runner game</span><span class="a-tag">Game</span><span class="a-plus" aria-hidden="true">+</span></button>
-          <div class="a-detail"><p><b>Runner game.</b> A game — because products people feel are built like games.</p></div>
-          <button type="button" class="a-row" aria-expanded="false"><span class="a-name">Atlas</span><span class="a-tag">Project</span><span class="a-plus" aria-hidden="true">+</span></button>
-          <div class="a-detail"><p><b>Atlas.</b> In the archive — one of the 13 projects built along the thread.</p></div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -2514,44 +2610,34 @@
   <section id="story" data-station="3">
     <div class="ghost" data-parallax="0.08" aria-hidden="true">物語</div>
     <div class="wrap cam">
-      <div class="station-tag mono"><span data-ja="物語と実績">Story and achievements</span><span class="rule"></span><span>物語</span></div>
+      <div class="station-tag mono"><span data-ja="物語">Story</span><span class="rule"></span><span>物語</span></div>
       <h2 class="big reveal" data-ja="サポートの現場から、|作り手へ。">Support floor<br/>to <span class="red">builder.</span></h2>
       <div class="story-grid" style="margin-top:clamp(34px,6vh,60px)">
         <div>
           <p class="story-copy reveal" data-ja="Kochar Techで、クラウドダッシュボードのサポート担当として働いています。毎日、ユーザーの問題をその場で解決しています。その現場が、ユーザーが本当に必要とするものを教えてくれました。今は、その道具を作っています。">At <strong>Kochar Tech</strong> I work as a <span class="hl">Customer Support Executive</span> on cloud dashboard support, solving problems for people on live dashboards every day. That floor taught me what users actually need from the tools in front of them, and building those tools is the work I do now.</p>
           <div class="timeline reveal d1">
-            <div class="t-row">
-              <div class="when mono">Aug 2026</div><div class="node"></div>
-              <div><h4>Kochar Tech</h4><p>Customer Support Executive — cloud dashboard support, joined August 2026.</p></div>
-            </div>
-            <div class="t-row">
-              <div class="when mono">Degree</div><div class="node"></div>
-              <div><h4>B.Tech, CSE — Cyber Security</h4><p>Lovely Professional University. CGPA 7.67.</p></div>
-            </div>
-            <div class="t-row">
-              <div class="when mono">Now</div><div class="node"></div>
-              <div><h4>Co-founder, Sahavia</h4><p>Building websites, AI automation and game-like products. Learning Japanese, aimed at Tokyo.</p></div>
-            </div>
+            <button type="button" class="t-row" aria-expanded="false">
+              <span class="when mono">Aug 2022 — Jul 2026</span><span class="node"></span>
+              <span><h4>B.Tech, CSE — Cyber Security</h4><p>Lovely Professional University, Jalandhar. CGPA 7.67 / 10.</p><span class="t-view">View +</span></span>
+            </button>
+            <div class="t-detail"><p>August 2022 to July 2026. B.Tech in Computer Science with Cyber Security at Lovely Professional University — the security foundation behind every build since. <a href="#certs">View certificates</a></p></div>
+            <button type="button" class="t-row" aria-expanded="false">
+              <span class="when mono">Nov 2025 — Present</span><span class="node"></span>
+              <span><h4>Web &amp; security developer</h4><p>Self-employed — WordPress, websites, SEO and security for clients.</p><span class="t-view">View +</span></span>
+            </button>
+            <div class="t-detail"><p>November 2025 to present. Building and securing websites for clients — the client work in the projects above comes from this lane. <a href="#work">View projects</a></p></div>
+            <button type="button" class="t-row" aria-expanded="false">
+              <span class="when mono">2026 — Present</span><span class="node"></span>
+              <span><h4>Co-founder, Sahavia</h4><p>Leading the tech side — websites, AI automation and game-like products for businesses.</p><span class="t-view">View +</span></span>
+            </button>
+            <div class="t-detail"><p>2026 to present. Co-founder of Sahavia, the complete digital package for small and medium businesses — website, systems and growth, tied in one knot. <a href="https://sahaviahq.vercel.app/" target="_blank" rel="noopener">View Sahavia live</a></p></div>
+            <button type="button" class="t-row t-last" aria-expanded="false">
+              <span class="when mono">16 Aug 2026 — Present</span><span class="node"></span>
+              <span><h4>Kochar Tech, Gurugram</h4><p>Customer Support Executive — cloud dashboard support since 16 August 2026.</p><span class="t-view">View +</span></span>
+            </button>
+            <div class="t-detail"><p>16 August 2026 to present. Customer Support Executive on cloud dashboard support at Kochar Tech, Gurugram — solving problems for people on live dashboards every day. The six cloud lab blueprints above are drawn from this floor. <a href="#cloud">View cloud proof</a></p></div>
           </div>
         </div>
-        <div class="stats reveal d2">
-          <div class="stat"><div class="lab mono">Degree</div><div class="num">B.Tech CSE</div><p>Cyber Security, Lovely Professional University. CGPA 7.67.</p></div>
-          <div class="stat"><div class="lab mono">Employer</div><div class="num">Kochar Tech</div><p>Customer Support Executive on cloud dashboard support since August 2026.</p></div>
-          <div class="stat"><div class="lab mono">Startup</div><div class="num">Sahavia</div><p>Co-founder, leading the tech side of the complete package for businesses.</p></div>
-        </div>
-      </div>
-
-      <div class="trophy-head">
-        <h3 class="reveal" data-ja="これまでの実績です">The record so far</h3>
-        <span class="mono" style="color:var(--muted)" data-ja="実績">Achievements</span>
-      </div>
-      <div class="trophies reveal d1">
-        <div class="trophy"><span class="t-jp" aria-hidden="true">学</span><h4>B.Tech CSE, Cyber Security</h4><p>Lovely Professional University, with a CGPA of 7.67.</p></div>
-        <div class="trophy"><span class="t-jp" aria-hidden="true">守</span><h4>Google Cybersecurity</h4><p>Google Cybersecurity Professional Certificate.</p></div>
-        <div class="trophy"><span class="t-jp" aria-hidden="true">印</span><h4>GitHub badges</h4><p>Pull Shark, Quickdraw and YOLO.</p></div>
-        <div class="trophy"><span class="t-jp" aria-hidden="true">発</span><h4>Product Hunt launch</h4><p>Shiv AI launched on Product Hunt.</p></div>
-        <div class="trophy"><span class="t-jp" aria-hidden="true">結</span><h4>Sahavia co-founder</h4><p>Building the complete digital package for small and medium businesses.</p></div>
-        <div class="trophy"><span class="t-jp" aria-hidden="true">案</span><h4>Shiv, in two languages</h4><p>An AI guide on this page, answering in English and Japanese.</p></div>
       </div>
     </div>
   </section>
@@ -2569,7 +2655,7 @@
         <p data-ja="セキュリティの土台は、学位とこの資格の両方で裏付けられています。残りの7つの証明書も、このページでそのままご覧いただけます。">The security foundation behind every build, backed by my cyber-security degree and this certificate. Seven more certificates sit right below — open them here, on this page.</p>
         <div class="btn-row">
           <button type="button" class="btn-dark cert-toggle" id="certToggle" aria-expanded="false" aria-controls="certDrawer">
-            <span id="certToggleLabel" data-ja="証明書をもっと見る">More certificates</span>
+            <span id="certToggleLabel" data-ja="証明書をもっと見る">View certificates</span>
             <span class="cert-count mono">Seven more</span>
           </button>
         </div>
@@ -2626,28 +2712,9 @@
   </section>
 
   
-  <section id="skills" data-station="5">
-    <div class="ghost" data-parallax="0.08" aria-hidden="true">技術</div>
-    <div class="wrap cam">
-      <div class="station-tag mono"><span data-ja="スキル">Skills</span><span class="rule"></span><span>技術</span></div>
-      <h2 class="big reveal" style="margin-bottom:clamp(34px,6vh,56px)" data-ja="糸が運ぶもの。">What the<br/>thread carries.</h2>
-      <div class="skill-list reveal d1">
-        <button class="skill" aria-expanded="false"><span class="word">Cloud support</span><span class="jp-s">クラウドサポート</span><span class="plus">+</span></button>
-        <div class="skill-desc"><p>Cloud dashboard support at Kochar Tech, handling live user problems with calm and clarity when the dashboard is under pressure.</p></div>
-        <button class="skill" aria-expanded="false"><span class="word">Front-end</span><span class="jp-s">フロントエンド</span><span class="plus">+</span></button>
-        <div class="skill-desc"><p>Websites people can feel — fast, premium, alive with motion, and smooth on a phone first.</p></div>
-        <button class="skill" aria-expanded="false"><span class="word">AI automation</span><span class="jp-s">自動化</span><span class="plus">+</span></button>
-        <div class="skill-desc"><p>AI guides and automated flows that answer, guide and save hours — like Shiv, living on this site.</p></div>
-        <button class="skill" aria-expanded="false"><span class="word">SEO</span><span class="jp-s">検索</span><span class="plus">+</span></button>
-        <div class="skill-desc"><p>Built to be found. Structure, speed and content that search engines — and people — trust.</p></div>
-        <button class="skill" aria-expanded="false"><span class="word">Cybersecurity</span><span class="jp-s">安全</span><span class="plus">+</span></button>
-        <div class="skill-desc"><p>A cyber-security degree and the Google Cybersecurity Professional Certificate behind every build. Safe by design, not by patch.</p></div>
-      </div>
-    </div>
-  </section>
 
   
-  <section id="tokyo" data-station="6">
+  <section id="tokyo" data-station="5">
     <div class="ghost" data-parallax="0.06" aria-hidden="true">東京</div>
     <div class="wrap tokyo-inner cam">
       <div class="station-tag mono"><span data-ja="東京と採用">Tokyo and hiring</span><span class="rule"></span><span>終点</span></div>
@@ -3175,28 +3242,29 @@
   var panels = Array.prototype.slice.call(document.querySelectorAll("[data-panel]"));
   var cDots = Array.prototype.slice.call(document.querySelectorAll("#cDots button"));
   var label = document.getElementById("panelLabel");
-  var names = ["Sahavia — drag or swipe the panels", "Shiv AI — drag or swipe the panels", "Finance client — drag or swipe the panels"];
+  var names = panels.map(function(p){ return p.querySelector("h3").textContent; });
   var idx = 0;
   var stageFloor = document.getElementById("stageFloor");
   function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
   function renderCarousel(dragX){
-    var spread = Math.min(window.innerWidth * 0.52, 430);
+    var spread = Math.min(window.innerWidth * 0.92, 540);
     var dx = dragX || 0;
-    var tilt = clamp(dx * -0.055, -26, 26);              /* centre panel turns with the swipe */
-    var lift = clamp(Math.abs(dx) * 0.012, 0, 5);        /* and tips back a touch */
+    var tilt = clamp(dx * -0.055, -26, 26);
     panels.forEach(function(panel, i){
       var off = i - idx;
-      if (off > 1) off -= panels.length;
-      if (off < -1) off += panels.length;
-      var x = off * spread + dx * (off === 0 ? 0.55 : 0.3);
-      var z = off === 0 ? -Math.abs(dx) * 0.22 : -230 + clamp(dx * off * 0.35, -70, 90);
-      var ry = off === 0 ? tilt : (off < 0 ? 42 : -42) + clamp(dx * 0.045, -18, 18);
-      var rx = off === 0 ? lift : 0;
-      var sc = off === 0 ? 1 : 0.86;
-      panel.style.transform = "translateX(" + x.toFixed(1) + "px) translateZ(" + z.toFixed(1) +
-        "px) rotateY(" + ry.toFixed(2) + "deg) rotateX(" + rx.toFixed(2) + "deg) scale(" + sc + ")";
-      panel.style.opacity = off === 0 ? "1" : String(0.5 + clamp(dx * off * 0.0012, -0.18, 0.3));
+      var half = Math.floor(panels.length / 2);
+      if (off > half) off -= panels.length;
+      if (off < -half) off += panels.length;
+      var x = off * spread + dx * (off === 0 ? 0.55 : 0.85);
+      var ry = off === 0 ? tilt : (off < 0 ? 18 : -18);
+      panel.style.transform = "translateX(" + x.toFixed(1) + "px) rotateY(" + ry.toFixed(2) + "deg)";
+      /* one clean panel: neighbours stay hidden until a swipe brings them in */
+      panel.style.opacity = off === 0 ? "1"
+        : (Math.abs(off) === 1 ? String(clamp(Math.abs(dx) / 240, 0, 0.92)) : "0");
       panel.style.zIndex = off === 0 ? "3" : "1";
+      panel.style.pointerEvents = off === 0 ? "auto" : "none";
+      if ("inert" in panel) panel.inert = off !== 0;
+      panel.setAttribute("aria-hidden", off === 0 ? "false" : "true");
       panel.classList.toggle("center", off === 0);
     });
     if (stageFloor){
@@ -3204,13 +3272,13 @@
         "px)) scaleX(" + (1 - clamp(Math.abs(dx) * 0.0006, 0, 0.22)).toFixed(3) + ")";
       stageFloor.style.opacity = String(1 - clamp(Math.abs(dx) * 0.0016, 0, 0.45));
     }
-    cDots.forEach(function(d, i){ d.classList.toggle("on", i === idx); });
-    label.textContent = names[idx];
+    cDots.forEach(function(d){ var t = +d.getAttribute("data-idx"); d.classList.toggle("on", t === idx || (t === 3 && idx >= 3)); });
+    label.textContent = names[idx] + " — " + (idx + 1) + " / " + panels.length + " · swipe sideways";
   }
   function go(n){ idx = (n + panels.length) % panels.length; renderCarousel(0); }
   document.getElementById("prevBtn").addEventListener("click", function(){ go(idx - 1); });
   document.getElementById("nextBtn").addEventListener("click", function(){ go(idx + 1); });
-  cDots.forEach(function(d, i){ d.addEventListener("click", function(){ go(i); }); });
+  cDots.forEach(function(d){ d.addEventListener("click", function(){ go(+d.getAttribute("data-idx")); }); });
   document.addEventListener("keydown", function(e){
     if (document.getElementById("lightbox").classList.contains("open")) return;
     if (document.getElementById("shivPanel").classList.contains("open")) return;
@@ -3248,10 +3316,48 @@
       if (i !== idx) go(i);                      /* tap a side panel to bring it centre */
     });
   });
+  /* View actions inside a side panel first bring that panel to centre */
+  panels.forEach(function(panel, i){
+    panel.querySelectorAll("a,button").forEach(function(el){
+      el.addEventListener("click", function(e){
+        if (i !== idx){ e.preventDefault(); e.stopPropagation(); go(i); }
+      }, true);
+    });
+  });
+  document.querySelectorAll("[data-panel-view]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var panel = btn.closest(".panel");
+      var open = panel.classList.toggle("more-open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? "Close −" : "View +";
+      if (window.__pauseAuto) window.__pauseAuto();
+    });
+  });
   stage.addEventListener("pointerup", endDrag);
   stage.addEventListener("pointercancel", endDrag);
   window.addEventListener("resize", function(){ renderCarousel(0); });
   renderCarousel(0);
+  /* the panels keep sliding on their own; any touch, hover or swipe pauses them */
+  (function(){
+    if (reduced) return;
+    var stageInView = false, pausedUntil = 0;
+    if ("IntersectionObserver" in window){
+      new IntersectionObserver(function(es){ stageInView = es[0].isIntersecting; },
+        { threshold: 0.35 }).observe(stage);
+    } else { stageInView = true; }
+    function pause(){ pausedUntil = Date.now() + 12000; }
+    window.__pauseAuto = pause;
+    stage.addEventListener("pointerdown", pause);
+    stage.addEventListener("pointerenter", pause);
+    document.getElementById("prevBtn").addEventListener("click", pause);
+    document.getElementById("nextBtn").addEventListener("click", pause);
+    cDots.forEach(function(d){ d.addEventListener("click", pause); });
+    setInterval(function(){
+      if (!stageInView || document.hidden || dragging) return;
+      if (Date.now() < pausedUntil) return;
+      go(idx + 1);
+    }, 4200);
+  })();
 
   /* ACCORDIONS (skills + FAQ) */
   function accordion(selector){
@@ -3278,6 +3384,26 @@
         });
         if (!wasOpen){
           btn.classList.add("open"); btn.setAttribute("aria-expanded", "true");
+          desc.style.maxHeight = desc.scrollHeight + "px";
+        }
+      });
+    });
+  })();
+
+  (function(){
+    var trows = Array.prototype.slice.call(document.querySelectorAll(".t-row"));
+    trows.forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var desc = btn.nextElementSibling;
+        var wasOpen = btn.classList.contains("open");
+        trows.forEach(function(b){
+          b.classList.remove("open"); b.setAttribute("aria-expanded", "false");
+          b.querySelector(".t-view").textContent = "View +";
+          b.nextElementSibling.style.maxHeight = "0px";
+        });
+        if (!wasOpen){
+          btn.classList.add("open"); btn.setAttribute("aria-expanded", "true");
+          btn.querySelector(".t-view").textContent = "Close −";
           desc.style.maxHeight = desc.scrollHeight + "px";
         }
       });
@@ -3316,7 +3442,7 @@
       certToggle.setAttribute("aria-expanded", open ? "true" : "false");
       var ja = document.body.classList.contains("ja");
       certLabel.textContent = open ? (ja ? "閉じる" : "Show less")
-                                   : (ja ? "証明書をもっと見る" : "More certificates");
+                                   : (ja ? "証明書をもっと見る" : "View certificates");
       if (open) setTimeout(onScroll, 780);
     });
   }
@@ -3888,7 +4014,7 @@
         who: "Suryansh Thakur — co-founder of Sahavia, based in Delhi, India. He works in cloud support at Kochar Tech and builds websites, AI automation and game-like products. He is learning Japanese, aimed at Tokyo.",
         work: "Start with the work: Sahavia, the startup he co-founded; Shiv AI (that’s me); and a premium website for a finance client. Below that sits the full 13-project archive, and the cloud section holds six cloud lab blueprints built from his support work.",
         sahavia: "Sahavia is the startup Suryansh co-founded — a complete digital package for businesses: website, systems and growth, tied in one knot. You can see it in the work section on this page.",
-        skills: "Cloud support first, from his work at Kochar Tech. Then front-end development, AI automation, SEO and cybersecurity, backed by a cyber-security degree and the Google Cybersecurity Professional Certificate. The skills section has the full list.",
+        skills: "Cloud support first, from his work at Kochar Tech. Then front-end development, AI automation, SEO and cybersecurity, backed by a cyber-security degree and the Google Cybersecurity Professional Certificate. The Tokyo section lists the roles he is open to.",
         hire: "He is open to tech roles in India, remote, and Japan. Cloud support first, then front-end development, AI automation, SEO and cybersecurity. CVs in English and Japanese are in the Tokyo section — or write to suryanshthakurwk@gmail.com.",
         location: "He is based in Delhi, India, and open to roles in India, remote roles, and roles in Japan. The route on this page runs Delhi to Tokyo for a reason.",
         japanese: "He is learning Japanese, and there is a Japanese CV in the Tokyo section. I already guide in English and Japanese — tap 日本語 above and I’ll switch.",
@@ -3928,7 +4054,7 @@
         who: "スリヤンシュ・タクールです。Sahaviaの共同創業者で、インドのデリー在住です。Kochar Techでクラウドサポートを担当し、ウェブサイト、AI自動化、ゲームのようなプロダクトを作っています。日本語を勉強中で、東京を目指しています。",
         work: "仕事のセクションからどうぞ。共同創業したスタートアップSahavia、AIガイドの私シブ、そして金融クライアント向けのプレミアムなウェブサイトです。その下に全13プロジェクトのアーカイブ、クラウドのセクションにはサポート経験をもとにした6つのクラウド・ラボ設計図があります。",
         sahavia: "Sahaviaはスリヤンシュが共同創業したスタートアップです。ウェブサイト、システム、成長支援を一つに結んだ、ビジネスのための完全なデジタルパッケージです。仕事のセクションでご覧いただけます。",
-        skills: "第一にクラウドサポートです。Kochar Techでの仕事がその土台です。次にフロントエンド開発、AI自動化、SEO、サイバーセキュリティ。サイバーセキュリティの学位とGoogle Cybersecurity Professional Certificateが裏付けです。詳しくはスキルのセクションへ。",
+        skills: "第一にクラウドサポートです。Kochar Techでの仕事がその土台です。次にフロントエンド開発、AI自動化、SEO、サイバーセキュリティ。サイバーセキュリティの学位とGoogle Cybersecurity Professional Certificateが裏付けです。東京のセクションに希望職種があります。",
         hire: "インド国内、リモート、そして日本のテック職に開かれています。クラウドサポートを第一に、フロントエンド開発、AI自動化、SEO、サイバーセキュリティです。英語と日本語の履歴書は東京のセクションにあります。メールは suryanshthakurwk@gmail.com です。",
         location: "インドのデリー在住です。インド国内、リモート、そして日本の職に開かれています。このページの路線がデリーから東京へ向かうのには、理由があります。",
         japanese: "日本語を勉強中です。日本語の履歴書が東京のセクションにあります。私は英語と日本語の両方で案内できます。上のENを押すと英語に切り替わります。",
@@ -3964,7 +4090,7 @@
     work: "Kaam se shuru karo: Sahavia, uska co-founded startup; Shiv AI, matlab main; aur ek finance client ke liye premium website. Neeche poora 13-project archive hai, aur cloud section mein support experience se bane 6 cloud lab blueprints hain.",
     sahavia: "Sahavia Suryansh ka co-founded startup hai — businesses ke liye complete digital package: website, systems aur growth, ek hi knot mein bandha. Work section mein dikhega.",
     team: "Sahavia ke teen founders hain: Suryansh tech side lead karta hai, Rudra Pratap Mehla non-tech side, aur Divesh Business Founder hai. Teeno milkar businesses ko complete package dete hain.",
-    skills: "Sabse pehle cloud support, Kochar Tech ke kaam se. Phir front-end development, AI automation, SEO aur cybersecurity — cyber-security degree aur Google Cybersecurity Professional Certificate ke saath. Skills section mein poori list hai.",
+    skills: "Sabse pehle cloud support, Kochar Tech ke kaam se. Phir front-end development, AI automation, SEO aur cybersecurity — cyber-security degree aur Google Cybersecurity Professional Certificate ke saath. Tokyo section mein roles ki list hai.",
     hire: "Woh India, remote aur Japan ke tech roles ke liye open hai. Pehle cloud support, phir front-end, AI automation, SEO aur cybersecurity. English aur Japanese CV Tokyo section mein hain — ya seedha likho: suryanshthakurwk@gmail.com.",
     location: "Woh Delhi, India mein based hai, aur India, remote aur Japan ke roles ke liye open hai. Is page ki route Delhi se Tokyo tak isiliye jaati hai.",
     japanese: "Woh Japanese seekh raha hai, aur Tokyo section mein Japanese CV bhi hai. Main English, Hinglish aur Japanese teeno mein guide karta hoon — Japanese mein poochho, Japanese mein jawab milega.",
