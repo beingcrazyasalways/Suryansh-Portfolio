@@ -2284,6 +2284,105 @@
   body.dark .cert-card{background:rgba(28,17,11,.92)}
 </style>
 <noscript><style>#loader{display:none}.cert-drawer{grid-template-rows:1fr}.cert-item{opacity:1;transform:none}.reveal,.hero-sub,.hero-meta,.portrait{opacity:1;transform:none}h1.name .word{transform:none}.hero-thread path{stroke-dashoffset:0}</style></noscript>
+<style>
+/* FOUNDER FIX 26 Dec iPad — compact dock, tidy footer, premium contact */
+:root{--dock-w:min(560px,calc(100vw - 20px));--dock-b:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body{padding-bottom:calc(98px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#dockBar{left:50%;right:auto;transform:translateX(-50%);width:var(--dock-w);height:58px;bottom:var(--dock-b);border-radius:999px;background:rgba(255,255,255,.82);border:1px solid rgba(120,60,80,.22);box-shadow:0 18px 44px rgba(60,25,35,.20),inset 0 1px 0 rgba(255,255,255,.9);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5)}
+body.dark #dockBar{background:rgba(28,16,12,.78);border-color:rgba(255,170,120,.28);box-shadow:0 18px 44px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,220,190,.14)}
+#langToggle{left:calc(50% - var(--dock-w)/2 + 10px);bottom:calc(var(--dock-b) + 7px)}
+#langToggle button{min-height:44px;padding:10px 13px}
+#musicToggle{left:calc(50% - var(--dock-w)/2 + 118px);bottom:calc(var(--dock-b) + 7px);min-height:44px;padding:10px 13px}
+#themeToggle{left:calc(50% - var(--dock-w)/2 + 302px);bottom:calc(var(--dock-b) + 7px);min-height:44px;padding:10px 14px}
+#shiv{right:calc(50% - var(--dock-w)/2 + 8px);bottom:calc(var(--dock-b) + 5px)}
+#shivBtn{min-height:48px;padding:3px 13px 3px 6px;gap:8px;border-radius:999px}
+#shivBtn .face{width:34px;height:48px}
+#shivBtn .face .char-btn{width:34px;height:48px}
+#shivBtn>span:last-child{font-size:15px}
+#shivBtn small{font-size:9.5px;white-space:nowrap}
+@media (max-width:640px){
+ :root{--dock-w:calc(100vw - 16px)}
+ #dockBar{height:56px}
+ #langToggle{left:calc(50% - var(--dock-w)/2 + 7px)}
+ #langToggle button{padding:10px 9px;font-size:10.5px}
+ #musicToggle{left:calc(50% - var(--dock-w)/2 + 102px);padding:10px 10px;gap:6px}
+ #musicLabel{display:none}
+ #themeToggle{left:calc(50% - var(--dock-w)/2 + 172px);padding:10px 11px}
+ #themeLabel{display:none}
+ #shivBtn{padding:3px 11px 3px 5px}
+ #shivBtn small{display:none}
+}
+@media (max-width:380px){#musicToggle{left:calc(50% - var(--dock-w)/2 + 96px)}#themeToggle{left:calc(50% - var(--dock-w)/2 + 160px)}#shivBtn>span:last-child{font-size:14px}}
+/* contact — Delhi to Tokyo */
+.hire-actions{margin-top:38px;padding:clamp(18px,3vw,28px);border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.62);box-shadow:0 24px 60px rgba(120,50,80,.10)}
+body.dark .hire-actions{background:rgba(255,240,230,.055);border-color:rgba(255,170,120,.22);box-shadow:none}
+.hire-actions .btn-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hire-actions .btn-dark,.hire-actions .btn-light{justify-content:space-between;min-height:64px;padding:14px 16px;border-radius:14px;text-align:left;line-height:1.25}
+.hire-actions .ext-note{white-space:nowrap;opacity:.72}
+.email-row{display:grid;grid-template-columns:1fr auto;gap:12px;margin-top:12px}
+.email-row .btn-dark{justify-content:center;border-radius:14px;min-height:58px;overflow-wrap:anywhere}
+.copy-btn{border-radius:14px;min-height:58px;padding:14px 22px}
+.socials{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;border:0;max-width:none}
+.socials a,.socials .social-chip{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.72);padding:15px 16px;min-height:54px;color:var(--ink)}
+body.dark .btn-dark{background:var(--red);border-color:var(--red);color:#fff}
+body.dark .btn-light{background:transparent;border:1.5px solid rgba(246,234,217,.55);color:var(--ink)}
+body.dark .copy-btn{background:transparent;border-color:rgba(246,234,217,.55);color:var(--ink)}
+body.dark .socials a,body.dark .socials .social-chip{background:rgba(255,255,255,.06);border-color:rgba(255,170,120,.25);color:var(--ink)}
+@media (max-width:760px){.hire-actions .btn-row{grid-template-columns:1fr}.email-row{grid-template-columns:1fr}.socials{grid-template-columns:1fr}}
+/* footer finale — one tidy terminus card */
+footer.finale{margin-bottom:10px}
+.finale-top{font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.finale-title{font-size:clamp(42px,7vw,88px)}
+.clocks{grid-template-columns:1fr auto 1fr}
+.clock-card{min-width:0;padding:20px}
+.clock-time{font-size:clamp(24px,3.6vw,36px)}
+.finale-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.finale-credit{max-width:64ch}
+#returnDelhi{white-space:nowrap;min-height:56px}
+@media (max-width:760px){.clocks{grid-template-columns:1fr}.finale-bottom{grid-template-columns:1fr}#returnDelhi{justify-content:center}}
+</style>
+<style>
+.hire-actions .btn-dark,.hire-actions .btn-light{flex-direction:column;align-items:flex-start;justify-content:center;gap:5px}
+h2.big{padding-bottom:.1em}
+@media (max-width:900px){.analog{width:64px;height:64px}.clock-card{gap:14px;padding:16px}.clock-city{font-size:22px}.clock-time{font-size:24px}.clock-date{font-size:10px;line-height:1.5}.clock-mid .ahead{font-size:22px}}
+@media (max-width:760px){.analog{width:78px;height:78px}.clock-city{font-size:26px}.clock-time{font-size:30px}}
+</style>
+
+<style>
+/* BAKI KAAM 26 Dec — stats proof wapas, phone par font saaf (glow kam),
+   loading screen phone-proof. Side-scroll design untouched. */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:clamp(36px,6vh,56px);
+  border-top:2px solid var(--ink);background:transparent;box-shadow:none}
+.stat{padding:26px 2px 30px;border-bottom:1px solid var(--line)}
+.stat .lab{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--red-deep);margin:0 0 10px}
+.stat .num{font-weight:900;letter-spacing:-.03em;font-size:clamp(52px,7vw,84px);line-height:.95}
+.stat .num sup{font-size:.45em;color:var(--red);font-style:normal}
+.stat p{margin:12px 0 0;color:var(--ink-soft);max-width:34ch;line-height:1.6}
+body:not(.dark) .stats{background:transparent;border-color:var(--ink)}
+@media (max-width:640px){
+  .stats{grid-template-columns:1fr 1fr;gap:0 20px}
+  .stat .num{font-size:clamp(40px,13vw,56px)}
+  .stat p{font-size:14px}
+  /* font glow phone par saaf: text par koi shadow/glow nahi,
+     peeche wala fire-glow halka, taaki akshar crisp dikhen */
+  body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  h1.name,h2.big,.loader-name,.journey-title,.finale-title{text-shadow:none}
+  .journey-jp{text-shadow:0 1px 6px rgba(10,10,40,.55)}
+  body.dark .ribbon-core{filter:drop-shadow(0 0 3px rgba(255,90,42,.8))}
+  body.dark .lily{filter:drop-shadow(0 0 4px rgba(255,74,38,.55))}
+  body.dark .thread-seg .t-main{filter:drop-shadow(0 0 3px rgba(255,90,42,.8))}
+  body.dark .sun{box-shadow:0 0 44px 8px rgba(255,74,38,.32)}
+  .ghost{-webkit-text-stroke-width:1px;opacity:.75}
+  /* loading screen phone-proof: naam kate nahi, sab center, tap bada */
+  #loader{padding:24px 18px;gap:20px}
+  .loader-route{font-size:10px;letter-spacing:.18em;gap:10px;flex-wrap:wrap;justify-content:center}
+  .loader-thread{width:min(340px,84vw);height:48px}
+  .loader-name{font-size:clamp(30px,8.8vw,40px);letter-spacing:-.02em;white-space:nowrap;max-width:100%}
+  .loader-sub{font-size:12px;letter-spacing:.08em;text-align:center}
+  #skipLoad{min-height:44px;padding:12px 26px}
+}
+</style>
 </head>
 <body>
 
@@ -2636,6 +2735,18 @@
               <span><h4>Kochar Tech, Gurugram</h4><p>Customer Support Executive — cloud dashboard support since 16 August 2026.</p><span class="t-view">View +</span></span>
             </button>
             <div class="t-detail"><p>16 August 2026 to present. Customer Support Executive on cloud dashboard support at Kochar Tech, Gurugram — solving problems for people on live dashboards every day. The six cloud lab blueprints above are drawn from this floor. <a href="#cloud">View cloud proof</a></p></div>
+          </div>
+          <div class="stats reveal d1" aria-label="Support floor results">
+            <div class="stat">
+              <p class="lab mono" data-ja="初月の成約率">Conversion, first month</p>
+              <div class="num">60<sup>%+</sup></div>
+              <p data-ja="Kochar Techのサポート現場で、入社初月に達成した成約率です。">Conversion achieved in my first month on the Kochar Tech support floor.</p>
+            </div>
+            <div class="stat">
+              <p class="lab mono" data-ja="顧客満足度 CSAT">Customer satisfaction</p>
+              <div class="num">100<sup>%</sup></div>
+              <p data-ja="CSAT 100%を維持。丁寧で分かりやすい技術サポートの結果です。">100% CSAT maintained through clear, patient technical troubleshooting.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -4358,9 +4469,10 @@
      never ship in this page). Empty = the built-in rule brain answers,
      exactly as now. When set, free-text questions go to Gemini first
      and any error or timeout falls back to the rule brain, so Shiv
-     never goes silent. Expected: POST {message, lang, history}
-     -> JSON {reply}. */
-  var SHIV_GEMINI_ENDPOINT = "";
+     never goes silent. Live contract: POST {question, lang, history:[{role,text}]}
+     -> JSON {answer, ai:true}, or {fallback:true} which drops
+     straight back to the rule brain below. */
+  var SHIV_GEMINI_ENDPOINT = "https://shiv-ai-proxy.vercel.app/api/shiv-ai";
   function shivGemini(questionText, lang){
     if (!SHIV_GEMINI_ENDPOINT || !window.fetch) return Promise.reject(new Error("no endpoint"));
     var ctrl = ("AbortController" in window) ? new AbortController() : null;
@@ -4368,15 +4480,20 @@
     return fetch(SHIV_GEMINI_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: questionText, lang: lang,
-        history: (typeof shivHistory !== "undefined" ? shivHistory.slice(-6) : []) }),
+      body: JSON.stringify({ question: questionText,
+        lang: lang === "ja" ? "ja" : "en",
+        history: (typeof shivHistory !== "undefined" ? shivHistory.slice(-4) : [])
+          .map(function(h){ return { role: h.who === "me" ? "user" : "assistant",
+            text: String(h.text || "").slice(0, 300) }; })
+          .filter(function(h){ return h.text; }) }),
       signal: ctrl ? ctrl.signal : undefined
     }).then(function(r){
       if (timer) clearTimeout(timer);
       if (!r.ok) throw new Error("proxy " + r.status);
       return r.json();
     }).then(function(data){
-      var reply = data && (data.reply || data.text || data.answer);
+      if (data && data.fallback) throw new Error("proxy fallback: " + (data.reason || ""));
+      var reply = data && (data.answer || data.reply || data.text);
       if (!reply || !String(reply).trim()) throw new Error("empty reply");
       return String(reply).trim();
     });
