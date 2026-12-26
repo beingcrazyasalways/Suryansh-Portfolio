@@ -1430,7 +1430,7 @@
   }
 
   /* THEME TOGGLE — sits in the dock beside music */
-  #themeToggle{position:fixed;left:292px;z-index:120;
+  #themeToggle{position:fixed;left:352px;z-index:120;
     bottom:calc(23px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     display:flex;align-items:center;gap:8px;min-height:44px;padding:10px 15px;
     border:0;border-radius:999px;background:transparent;color:var(--ink);
@@ -2361,9 +2361,9 @@
   <button type="button" id="langJa" class="jp-b" aria-pressed="false">日本語</button>
 </div>
 
-<button type="button" id="musicToggle" aria-pressed="false" aria-label="Play the original cinematic anime score">
+<button type="button" id="musicToggle" aria-pressed="false" aria-label="Play a copyright-free original track with a Suzume-like feel" title="Copyright-free original track with a Suzume-like feel">
   <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-  <span id="musicLabel">Score</span><span class="m-state" id="musicState">Off</span>
+  <span id="musicLabel">Suzume feel</span><span class="m-state" id="musicState">Off</span>
 </button>
 <button type="button" id="themeToggle" aria-pressed="false" aria-label="Turn dark mode on">
   <svg class="theme-ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
@@ -2802,7 +2802,7 @@
         <div class="finale-bottom">
           <div class="finale-credit">
             <b>Suryansh Thakur</b> — Delhi, India<br/>
-            <span data-ja="Sahavia 共同創業者">Co-founder, Sahavia</span> · <span data-ja="日本語勉強中">Learning Japanese</span> · © <span id="finaleYear">2026</span><br/><span data-ja="音楽：オリジナルのアニメ風トラック。ボタンで再生、自動再生なし。">Music: an original cinematic anime score, composed for this page. Plays only on tap.</span>
+            <span data-ja="Sahavia 共同創業者">Co-founder, Sahavia</span> · <span data-ja="日本語勉強中">Learning Japanese</span> · © <span id="finaleYear">2026</span><br/><span data-ja="音楽：すずめ風の雰囲気を持つ、著作権フリーのオリジナル曲。映画の曲そのものではありません。ボタンで再生、自動再生なし。">Music: a copyright-free original track with a Suzume-like feel, composed for this page — not the film song. Plays only on tap.</span>
           </div>
           <button type="button" id="returnDelhi">
             <span><span data-ja="デリーへ戻る">Return to Delhi</span><small data-ja="路線の最初に戻ります">Back to the start of the route</small></span>
@@ -2861,9 +2861,9 @@
       <button type="button" id="shivClose" aria-label="Back to the portfolio"><span aria-hidden="true">←</span> <span id="shivBackLabel">Back</span></button>
       <span class="s-head-title mono">SHIV <span class="red">·</span> AI GUIDE <span class="s-head-jp">シブ</span></span>
       <span class="s-head-tools">
-        <button type="button" id="shivMusic" class="s-tool" aria-pressed="false" aria-label="Play the original cinematic anime score">
+        <button type="button" id="shivMusic" class="s-tool" aria-pressed="false" aria-label="Play a copyright-free original track with a Suzume-like feel" title="Copyright-free original track with a Suzume-like feel">
           <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          <span id="shivMusicLabel">Score</span><span class="m-state" id="shivMusicState">Off</span>
+          <span id="shivMusicLabel">Suzume feel</span><span class="m-state" id="shivMusicState">Off</span>
         </button>
         <button type="button" id="shivTheme" class="s-tool" aria-pressed="false" aria-label="Turn dark mode on">
           <svg class="theme-ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
@@ -3475,36 +3475,35 @@
   });
 
 
-  /* CINEMATIC ANIME SCORE — an original instrumental composed for this
-     page and generated live with WebAudio, in the tuning of epic anime
-     film scores: deep taiko, string ostinato, low piano, choir pads,
-     koto plucks and a breathy flute lead over a D-minor epic
-     progression (i-VI-III-VII), building in four waves across a
-     16-bar loop. It is not a recording and not any existing song, so
-     there is no copyrighted track and no external licence involved.
-     Off by default; nothing plays until the visitor taps the music
-     button, and the same button stops it. */
+  /* SUZUME-FEEL SCORE — a copyright-free ORIGINAL instrumental composed
+     for this page and generated live with WebAudio. It borrows only the
+     mood of a Suzume-style film song: slow flowing piano arpeggios, a
+     breathy wordless hum, soft string swells, wind and a gentle
+     heartbeat under an A-minor add9 progression, building in four waves
+     across a 16-bar loop. The melody is written for this page; it is
+     not the film song, not a recording of it, and uses no copyrighted
+     track or external licence. Off by default; nothing plays until the
+     visitor taps the music button, and the same button stops it. */
   var musicBtn = document.getElementById("musicToggle");
   var musicLabel = document.getElementById("musicLabel");
   var musicState = document.getElementById("musicState");
   var music = { ctx: null, master: null, delay: null, verb: null, noise: null,
     on: false, timer: null, step: 0, nextTime: 0 };
-  var BPM = 96, STEP = 60 / BPM / 4;
-  /* D minor epic loop: Dm  Bb  F  C  Dm  Bb  Gm  A (twice = 16 bars) */
-  var ROOTS = [38, 34, 41, 36, 38, 34, 43, 45];
+  var BPM = 74, STEP = 60 / BPM / 4;
+  /* A-minor loop: Am9  Fmaj7  Cadd9  G6  Am9  Em7  Fmaj7  E7 (twice) */
+  var ROOTS = [33, 29, 24, 31, 33, 28, 29, 28];
   var CHORDS = [
-    [50, 53, 57], [46, 50, 53], [53, 57, 60], [48, 52, 55],
-    [50, 53, 57], [46, 50, 53], [55, 58, 62], [49, 52, 57]
+    [57, 60, 64, 71], [53, 57, 60, 64], [52, 55, 60, 62], [50, 55, 59, 64],
+    [57, 60, 64, 71], [52, 55, 59, 62], [53, 57, 60, 64], [52, 56, 59, 62]
   ];
-  /* original flute melody, [step, midi, length in steps] per bar */
+  /* original wordless-hum melody, [step, midi, length in steps] per bar */
   var LEAD = [
-    [[0,74,10],[12,69,4]], [[0,77,8],[10,74,6]], [[0,72,8],[10,69,6]],
-    [[0,76,10],[12,74,4]], [[0,77,6],[8,81,8]], [[0,79,8],[10,77,6]],
-    [[0,74,8],[10,70,6]], [[0,73,8],[10,76,6]],
-    [[0,74,4],[6,77,4],[12,81,4]], [[0,82,8],[10,81,6]],
-    [[0,79,6],[8,81,8]], [[0,76,6],[8,79,8]],
-    [[0,81,8],[10,77,6]], [[0,74,6],[8,77,8]],
-    [[0,79,6],[8,82,8]], [[0,81,8],[10,73,6]]
+    [[0,76,10],[12,74,4]], [[0,72,8],[10,76,6]], [[0,74,8],[10,71,6]],
+    [[0,69,10],[12,71,4]], [[0,72,6],[8,71,4],[13,69,3]],
+    [[0,67,8],[10,71,6]], [[0,69,10],[12,67,4]], [[0,68,8],[10,71,6]],
+    [[0,81,8],[10,79,6]], [[0,76,6],[8,77,8]], [[0,79,8],[10,76,6]],
+    [[0,74,8],[10,71,6]], [[0,76,10],[12,74,4]], [[0,71,6],[8,74,8]],
+    [[0,72,8],[10,69,6]], [[0,71,8],[10,68,6]]
   ];
   function mf(m){ return 440 * Math.pow(2, (m - 69) / 12); }
   function tone(type, freq, t, dur, vol, dest, slideTo, attack){
@@ -3530,15 +3529,15 @@
     src.start(t); src.stop(t + dur + 0.05);
   }
   function pianoNote(midi, t, vol){
-    tone("triangle", mf(midi), t, 1.9, vol);
-    tone("sine", mf(midi + 12), t, 1.1, vol * 0.35);
-    tone("sine", mf(midi + 19), t, 0.5, vol * 0.12);
+    tone("triangle", mf(midi), t, 1.5, vol);
+    tone("sine", mf(midi + 12), t, 0.9, vol * 0.30);
+    tone("sine", mf(midi + 19), t, 0.4, vol * 0.10);
   }
   function padChord(chord, t, dur, vol){
     var ctx = music.ctx, flt = ctx.createBiquadFilter(), g = ctx.createGain();
-    flt.type = "lowpass"; flt.frequency.value = 950;
+    flt.type = "lowpass"; flt.frequency.value = 760;
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(vol, t + 0.9);
+    g.gain.linearRampToValueAtTime(vol, t + 1.2);
     g.gain.setValueAtTime(vol, t + dur - 0.7);
     g.gain.linearRampToValueAtTime(0.0001, t + dur + 0.4);
     flt.connect(g); g.connect(music.master);
@@ -3565,30 +3564,47 @@
     if (music.verb) g.connect(music.verb);
     osc.start(t); osc.stop(t + STEP * 1.7);
   }
-  function fluteNote(midi, t, len, vol){
+  function humNote(midi, t, len, vol){
+    /* wordless voice: soft fundamental, a whisper of octave, slow
+       vibrato that blooms late, and a breath of air underneath */
     var ctx = music.ctx, dur = len * STEP * 0.98,
         g = ctx.createGain(), osc = ctx.createOscillator(),
         harm = ctx.createOscillator(), hg = ctx.createGain(),
         lfo = ctx.createOscillator(), lfoG = ctx.createGain();
     osc.type = "sine";
-    osc.frequency.setValueAtTime(mf(midi) * 0.965, t);
-    osc.frequency.exponentialRampToValueAtTime(mf(midi), t + Math.min(0.22, dur * 0.4));
-    harm.type = "triangle"; harm.frequency.value = mf(midi + 12);
-    hg.gain.value = 0.16;
-    lfo.frequency.value = 5.2; lfoG.gain.value = 0;
+    osc.frequency.setValueAtTime(mf(midi) * 0.988, t);
+    osc.frequency.exponentialRampToValueAtTime(mf(midi), t + Math.min(0.3, dur * 0.45));
+    harm.type = "sine"; harm.frequency.value = mf(midi + 12);
+    hg.gain.value = 0.07;
+    lfo.frequency.value = 4.6; lfoG.gain.value = 0;
     lfoG.gain.setValueAtTime(0, t);
-    lfoG.gain.linearRampToValueAtTime(mf(midi) * 0.006, t + Math.min(0.7, dur * 0.6));
+    lfoG.gain.linearRampToValueAtTime(mf(midi) * 0.005, t + Math.min(0.9, dur * 0.7));
     lfo.connect(lfoG); lfoG.connect(osc.frequency);
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(vol, t + 0.14);
-    g.gain.setValueAtTime(vol, t + Math.max(0.16, dur - 0.22));
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.22);
+    g.gain.setValueAtTime(vol, t + Math.max(0.24, dur - 0.3));
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     osc.connect(g); harm.connect(hg); hg.connect(g);
     g.connect(music.master); g.connect(music.delay);
     if (music.verb) g.connect(music.verb);
     osc.start(t); harm.start(t); lfo.start(t);
     osc.stop(t + dur + 0.05); harm.stop(t + dur + 0.05); lfo.stop(t + dur + 0.05);
-    noiseHit(t, Math.min(dur, 0.6), 0.011, "bandpass", 3000); /* shakuhachi breath */
+    noiseHit(t, Math.min(dur, 0.8), 0.006, "bandpass", 2400); /* breath */
+  }
+  function windSwell(t, dur, vol){
+    var ctx = music.ctx, src = ctx.createBufferSource(), g = ctx.createGain(),
+        flt = ctx.createBiquadFilter();
+    src.buffer = music.noise; src.loop = true;
+    flt.type = "bandpass"; flt.Q.value = 0.7;
+    flt.frequency.setValueAtTime(420, t);
+    flt.frequency.linearRampToValueAtTime(880, t + dur * 0.55);
+    flt.frequency.linearRampToValueAtTime(460, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vol, t + dur * 0.5);
+    g.gain.linearRampToValueAtTime(0.0001, t + dur);
+    src.connect(flt); flt.connect(g); g.connect(music.master);
+    if (music.verb) g.connect(music.verb);
+    src.start(t); src.stop(t + dur + 0.05);
   }
   function pluck(midi, t, accent){
     tone("triangle", mf(midi), t, 0.5, accent ? 0.045 : 0.030);
@@ -3600,56 +3616,36 @@
   }
   function scheduleStep(step, t){
     var bar = Math.floor(step / 16) % 16, s16 = step % 16;
-    var ci = bar % 8, phase = Math.floor(bar / 4); /* 0 sparse .. 3 climax */
+    var ci = bar % 8, phase = Math.floor(bar / 4); /* 0 sparse .. 3 full */
     var root = ROOTS[ci], chord = CHORDS[ci];
     if (s16 === 0){
-      padChord(chord, t, STEP * 16, 0.016 + phase * 0.007);
-      pianoNote(root + 12, t, 0.11);
-      pianoNote(root + 24, t, 0.045);
-      if (phase === 0 && bar === 0) tone("sine", mf(86), t, 2.4, 0.020); /* opening bell */
-      if (bar === 12){ /* climax crash */
-        noiseHit(t, 1.6, 0.055, "highpass", 5200);
-        taiko(t, 0.30, true);
-      }
+      padChord(chord, t, STEP * 16, 0.010 + phase * 0.0045);
+      pianoNote(root + 12, t, 0.10);
+      pianoNote(root + 19, t, 0.038);
+      if (bar % 4 === 0) windSwell(t, STEP * 16, 0.011 + phase * 0.004);
+      if (bar === 0 || bar === 8) tone("sine", mf(88), t, 2.6, 0.016); /* door chime */
     }
-    if (s16 === 8) pianoNote(root + 12, t, 0.075);
-    if (phase === 0){ /* piano arpeggio only, cinematic and sparse */
-      var arp0 = { 4: 0, 7: 1, 10: 2, 13: 1 };
-      if (s16 in arp0) pianoNote(chord[arp0[s16]] + 12, t, 0.050);
+    /* flowing piano arpeggio, eighth notes like water over stones */
+    var arpIdx = [0, 1, 2, 3, 2, 1, 2, 3];
+    if (s16 % 2 === 0){
+      var eighth = s16 / 2;
+      if (phase > 0 || eighth !== 1 && eighth !== 5)
+        pianoNote(chord[arpIdx[eighth]] + (eighth >= 6 ? 12 : 0), t,
+          (s16 === 0 ? 0.052 : 0.036) + phase * 0.004);
     }
-    if (phase >= 1){ /* taiko heartbeat */
-      if (s16 === 0 || s16 === 8) taiko(t, 0.20 + phase * 0.035, true);
-      if (s16 === 11) taiko(t, 0.11 + phase * 0.02, false);
-      if (phase >= 2 && (s16 === 3 || s16 === 14)) taiko(t, 0.13, false);
-      if (phase >= 2 && s16 % 4 === 2) noiseHit(t, 0.05, 0.020, "highpass", 7000);
+    if (phase >= 1){ /* gentle heartbeat, never a drum kit */
+      if (s16 === 0) taiko(t, 0.075 + phase * 0.016, true);
+      if (s16 === 8) taiko(t, 0.052 + phase * 0.012, true);
+      if (phase >= 3 && s16 === 11) taiko(t, 0.045, false);
     }
-    if (phase >= 1){ /* string ostinato: root, fifth, octave, fifth */
-      var pat = [0, 7, 12, 7, 0, 7, 12, 15, 0, 7, 12, 7, 0, 7, 10, 7];
-      var base = chord[0] + 12;
-      stringNote(base + pat[s16] - 12, t, (s16 % 4 === 0 ? 0.034 : 0.024) + phase * 0.004);
-      if (phase >= 3 && s16 % 2 === 0)
-        stringNote(chord[1] + 12, t, 0.016);
-    }
-    if (phase >= 2 && s16 % 2 === 0){ /* low pulse under the strings */
-      tone("sine", mf(root), t, STEP * 1.7, 0.10);
-      tone("square", mf(root), t, STEP * 0.9, 0.020);
-    }
-    if (phase >= 3 && (s16 === 4 || s16 === 12)){ /* shamisen snap */
-      tone("square", mf(chord[2] + 12), t, 0.16, 0.016);
-      pluck(chord[2] + 12, t, true);
-      noiseHit(t, 0.04, 0.018, "bandpass", 2400);
-    }
-    if (phase >= 1){ /* koto plucks on the off-beats */
-      var koto = { 2: 2, 6: 1, 10: 2, 14: 0 };
-      if (s16 in koto) pluck(chord[koto[s16]] + 24, t, s16 === 10);
-    }
-    if (bar === 15 && s16 >= 8){ /* drum fill rolling back to the top */
-      if (s16 % 2 === 0) taiko(t, 0.10 + (s16 - 8) * 0.016, s16 % 4 === 0);
-      if (s16 === 12) noiseHit(t, 0.9, 0.028, "bandpass", 1400);
-    }
+    if (phase >= 2 && s16 % 4 === 2) /* string pulse under the hum */
+      stringNote(chord[(s16 / 2) % 4], t, 0.013 + phase * 0.003);
+    if (phase >= 2 && (s16 === 6 || s16 === 14)) /* wind-chime sparkle */
+      pluck(chord[3] + 12, t, s16 === 14);
+    if (bar === 15 && s16 === 12) windSwell(t, STEP * 8, 0.014); /* back to the top */
     LEAD[bar].forEach(function(n){
       if (n[0] === s16)
-        fluteNote(n[1], t, n[2], phase === 0 ? 0.052 : 0.068 + phase * 0.008);
+        humNote(n[1], t, n[2], phase === 0 ? 0.050 : 0.060 + phase * 0.007);
     });
   }
   function musicTick(){
@@ -3667,9 +3663,9 @@
     musicBtn.classList.toggle("on", music.on);
     musicBtn.setAttribute("aria-pressed", music.on ? "true" : "false");
     musicBtn.setAttribute("aria-label", music.on
-      ? (ja ? "オリジナルの映画風アニメ音楽を止める" : "Stop the original cinematic anime score")
-      : (ja ? "オリジナルの映画風アニメ音楽を再生する" : "Play the original cinematic anime score"));
-    musicLabel.textContent = ja ? "音楽" : "Score";
+      ? (ja ? "すずめ風のオリジナル曲を止める" : "Stop the copyright-free Suzume-feel track")
+      : (ja ? "すずめ風の著作権フリー・オリジナル曲を再生する" : "Play a copyright-free original track with a Suzume-like feel"));
+    musicLabel.textContent = ja ? "すずめ風" : "Suzume feel";
     musicState.textContent = music.on ? (ja ? "オン" : "On") : (ja ? "オフ" : "Off");
   }
   function startMusic(){
@@ -3691,12 +3687,12 @@
           d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / verbLen, 2.6);
       }
       var conv = music.ctx.createConvolver(); conv.buffer = impulse;
-      var verbWet = music.ctx.createGain(); verbWet.gain.value = 0.34;
+      var verbWet = music.ctx.createGain(); verbWet.gain.value = 0.42;
       music.verb = music.ctx.createGain(); music.verb.gain.value = 1;
       music.verb.connect(conv); conv.connect(verbWet); verbWet.connect(music.master);
       music.delay = music.ctx.createDelay(1);
       music.delay.delayTime.value = STEP * 3;
-      var fb = music.ctx.createGain(); fb.gain.value = 0.22;
+      var fb = music.ctx.createGain(); fb.gain.value = 0.28;
       var wet = music.ctx.createGain(); wet.gain.value = 0.16;
       var damp = music.ctx.createBiquadFilter();
       damp.type = "lowpass"; damp.frequency.value = 2200;
@@ -3714,7 +3710,7 @@
     var t = music.ctx.currentTime;
     music.master.gain.cancelScheduledValues(t);
     music.master.gain.setValueAtTime(music.master.gain.value, t);
-    music.master.gain.linearRampToValueAtTime(0.9, t + 0.6);
+    music.master.gain.linearRampToValueAtTime(0.85, t + 0.6);
     clearInterval(music.timer);
     music.timer = setInterval(musicTick, 27);
     musicTick();
@@ -4502,9 +4498,9 @@
       shivMusicBtn.classList.toggle("on", musicOn);
       shivMusicBtn.setAttribute("aria-pressed", musicOn ? "true" : "false");
       shivMusicBtn.setAttribute("aria-label", musicOn
-        ? (ja ? "日本のアニメ音楽を止める" : "Stop the original cinematic anime score")
-        : (ja ? "日本のアニメ音楽を再生する" : "Play the original cinematic anime score"));
-      document.getElementById("shivMusicLabel").textContent = ja ? "音楽" : "Score";
+        ? (ja ? "すずめ風のオリジナル曲を止める" : "Stop the copyright-free Suzume-feel track")
+        : (ja ? "すずめ風の著作権フリー・オリジナル曲を再生する" : "Play a copyright-free original track with a Suzume-like feel"));
+      document.getElementById("shivMusicLabel").textContent = ja ? "すずめ風" : "Suzume feel";
       document.getElementById("shivMusicState").textContent = musicOn ? (ja ? "オン" : "On") : (ja ? "オフ" : "Off");
     }
     if (shivThemeBtn){
