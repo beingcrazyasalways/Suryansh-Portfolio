@@ -2567,7 +2567,13 @@ h1.name .word{font-size:clamp(58px,11.4vw,178px)}
 .hero-work i{color:var(--red);font-style:normal;padding:0 4px}
 body.ja .hero-work{font-family:var(--jp),var(--sans)}
 .hero-sub{margin-top:14px;max-width:46ch}
-.hero-hobbies{margin:20px 0 0;color:var(--muted);letter-spacing:.12em;line-height:1.8}
+.hero-hobbies{margin:16px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;
+  gap:4px 16px;font-size:15px;font-weight:500;color:var(--ink-soft);
+  letter-spacing:.01em;line-height:1.75}
+.hero-hobbies .hh-label{font-family:var(--mono);font-size:11px;font-weight:500;
+  letter-spacing:.24em;text-transform:uppercase;color:var(--red);flex:none}
+.hero-hobbies i{color:var(--red);font-style:normal;padding:0 3px}
+body.ja .hero-hobbies{font-family:var(--jp),var(--sans)}
 .hero-meta{margin-top:32px}
 .portrait{width:min(302px,24vw);top:18%}
 .hero-jp{opacity:.78}
@@ -2589,9 +2595,9 @@ body.dark .hero-shiv-label{background:rgba(36,19,9,.94);border-color:rgba(255,17
   h1.name .word{font-size:clamp(46px,14.6vw,80px)}
   .hero-thread{order:3;margin-top:16px}
   .hero-work{order:4;margin-top:16px;font-size:16.5px;line-height:1.45}
-  .portrait{order:5;align-self:flex-end;width:min(212px,54vw);margin:30px 2px 78px 0}
-  .hero-sub{order:6;margin-top:0;font-size:17px}
-  .hero-hobbies{order:7;margin-top:16px}
+  .hero-hobbies{order:5;margin-top:14px;font-size:14.5px;line-height:1.85}
+  .portrait{order:6;align-self:flex-end;width:min(212px,54vw);margin:30px 2px 78px 0}
+  .hero-sub{order:7;margin-top:0;font-size:17px}
   .hero-meta{order:8;margin-top:26px;row-gap:14px}
   .meta-item{padding-right:16px;margin-right:16px}
   .hero-shiv-label{bottom:-14px;padding:7px 12px;font-size:10px}
@@ -2723,8 +2729,8 @@ body.dark .hero-shiv-label{background:rgba(36,19,9,.94);border-color:rgba(255,17
           <rect x="-2" y="24" width="12" height="12"/><rect x="658" y="18" width="12" height="12"/>
         </svg>
         <p class="hero-work" data-ja="クラウドサポート <i>·</i> フロントエンド <i>·</i> AI自動化">Cloud Support <i>·</i> Front-End <i>·</i> AI Automation</p>
+        <p class="hero-hobbies"><span class="hh-label" data-ja="趣味">Hobbies</span><span data-ja="宇宙 <i>·</i> アニメ <i>·</i> 音楽 <i>·</i> 日本語 <i>·</i> テクノロジー <i>·</i> AI自動化 <i>·</i> ゲーム開発">Space <i>·</i> Anime <i>·</i> Music <i>·</i> Japanese <i>·</i> Tech <i>·</i> AI Automation <i>·</i> Game Development</span></p>
         <p class="hero-sub" data-ja="クラウドダッシュボードで人を支え、欲しかった道具を自分で作っています。デリーから東京へ、一本の赤い糸で。">I help people on cloud dashboards, then build the tools I wish they had. Delhi now, Tokyo next — one red thread between.</p>
-        <p class="hero-hobbies mono" data-ja="趣味 — 宇宙、アニメ、音楽、日本語、ゲーム">Off the clock — space, anime, music, Japanese, games</p>
         <div class="hero-meta">
           <span class="meta-item"><span data-ja="拠点">Based in</span> <b data-ja="デリー">Delhi</b></span>
           <span class="meta-item"><span data-ja="目指す先">Aimed at</span> <b data-ja="東京">Tokyo</b></span>
