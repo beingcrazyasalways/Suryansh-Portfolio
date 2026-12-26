@@ -70,3 +70,9 @@ MIT — see [LICENSE](LICENSE). Shiv's voice recordings, likeness and character 
 [Portfolio](https://suryanshthakur.is-a.dev/) · [Sahavia](https://sahaviahq.vercel.app) · [LinkedIn](https://www.linkedin.com/in/suryanshthakur1811) · [GitHub profile](https://github.com/beingcrazyasalways)
 
 </div>
+
+<div align="center">
+
+**Portfolio:** [suryanshthakur.is-a.dev](https://suryanshthakur.is-a.dev/) · **CV (PDF):** [Suryansh_Thakur.pdf](Suryansh_Thakur.pdf)
+
+</div>
